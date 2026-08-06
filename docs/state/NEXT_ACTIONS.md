@@ -12,7 +12,88 @@
 
 ---
 
-## 0. ✅ Batch 14 is closed — 6 of 6. Batch 13's remainder is done.
+## 0. ⚠️ Batch 15 is closed — 6 of 6 written, but only 2 of 6 cleared the bar.
+
+**Six 3-bottle producers, approved explicitly by Akio** (`D-2026-08-06-09`): **Eric Rodez,
+Lignier-Michelot, Pierre Gonon, Maison Chanterêves, Ultramarine, Robert Moncuit**. Run at
+**2 concurrent agents**, Medium effort. **No cache existed for any of the six** — all were full
+research passes. Coverage **539 → 557 / 704 (76.6% → 79.1%)** across **90 dossiers**. Remaining:
+**92 producers / 147 bottles**. Binding producer criterion: **90 / 182 (49.5%)**.
+
+🔴 **Cleared: 2.** Eric Rodez ~72% / Medium-High, Lignier-Michelot ~72% / Medium-High.
+🔴 **Sub-bar: 4.** Pierre Gonon ~55% / Medium, Robert Moncuit ~55% / Medium, Ultramarine ~45% / Low,
+Maison Chanterêves ~40% / Low.
+
+**This is the first batch since 11 to miss the bar, and the first ever to miss by a majority — and
+it is the correct result.** In every case the absence of producer-authored material was **proved**,
+not assumed: RDAP over every plausible domain, Internet Archive CDX across full site history,
+sitemap enumeration, and explicit `✅` / `📄` source counts. **Nothing was padded.** Under the Phase
+15 execution policy a sub-bar dossier is valid when producer-authored material is demonstrably
+unavailable. Full detail in `CURRENT_STATE.md` §"Batch 15 notes".
+
+### 🔴 The finding that should shape Phase 16
+
+🔴🔴 **`match_state` is orthogonal to correctness, and the *resolved* rows are the dangerous ones.**
+Half this batch's rows arrived already resolved — **Chanterêves 3× `exact` / `confidence 1.0`**,
+**Moncuit 3× `alias` / `0.9`** — and **canonical was wrong on two of them**. The `evidence` array
+checks only token-set equality and vintage existence; **nothing validates whether the stored value
+is lawful**. `confidence 1.0` means *canonical was matched*, **not** *canonical is correct*.
+
+**The concrete harm is customer-facing.** Canonical's `chantereves-godeaux-2022` stores
+`subregion = "Savigny-lès-Beaune Premier Cru"` while its own `classification` says village level.
+🏛 INAO lists **`Petits Godeaux`** in the Savigny premier-cru table, and the 🏛 DGFiP cadastre for
+commune **21590** holds **`LES GODEAUX` and `PETIT GODEAUX` as two distinct lieux-dits**. **The menu
+is right and canonical is wrong: a $280 village wine presents to a guest as Premier Cru.**
+
+🔴 **And the second harm is provenance.** Moncuit's canonical body text maps **verbatim** onto the US
+importer **Grand Cru Selections** and **contradicts the estate's own archived material** (canonical:
+350L oak, full malo; the estate: `cuves inox thermo-régulées`, dosages 12 / 4 / 8 g/L, barrels never
+mentioned). **Canonical has no provenance or source-layer field**, so importer marketing copy and
+producer statement carry equal weight — and the importer won.
+
+⚠️ **Corollary: the measured conflict rate is a FLOOR.** Gonon's canonical record asserts
+`aging: "18 months barrel"`, `grapes: ["Syrah 100%"]` and a "quartzite" terroir **with no verifiable
+source and no producer counterpart to contradict it**. Every `CDX-5` found to date was detectable
+*because* a producer statement disagreed. **That is a sampling bias, not an estimate.**
+
+### 🔴🔴 TWO RULINGS REQUIRED FROM AKIO BEFORE PHASE 16 BRIEFS ARE WRITTEN
+
+1. 🔴 **Producer `robots.txt` that disallows AI agents by name.** Ultramarine's `robots.txt`
+   (Cloudflare Managed) **disallows ClaudeBot and GPTBot** and declares
+   `Content-Signal: search=yes, ai-train=no, use=reference`. The agent logged it as **data**, stayed
+   within reference scope and did **no bulk transcription** — but **the `Disallow` directive was not
+   honoured**. First occurrence in the Research Layer; ~92 producers remain and some fraction will
+   carry the same directive. **Ruling needed:** honour `Disallow` and mark the producer
+   *unreachable*, or treat `Content-Signal: use=reference` as governing. **Not decided
+   unilaterally.**
+2. ⚠️ **Does a founder's social feed count as producer-authored material?** Tomoko Kuriyama's X
+   account (~7.9K posts) is the single highest-value route to lift Chanterêves out of Low, and it is
+   **JS-gated rather than absent**. Same question will recur for other small producers who have
+   abandoned their websites in favour of social accounts. **Not pursued pending a ruling.**
+
+### Recommended Phase 16
+
+**The 3-bottle tier has exactly six producers left, and the 2-bottle tier begins immediately after.**
+By restaurant value: **René Geoffroy** ($1,015), **Paul Pillot** ($1,015), **Gaston Chiquet** ($945),
+**Darioush** ($930), **Eyrie Vineyards** ($805), **Kazumi** ($605).
+
+⚠️ **Expect a similar or worse clear rate than Batch 15.** Three of the six are grower Champagne
+(Geoffroy, Chiquet) or a small Burgundy domaine (Pillot) — the profile that produced four sub-bar
+dossiers this batch. **No cache exists for any of the six.** Two are unusual and worth flagging in
+advance: **Darioush** is the producer whose `'Signature,'` rows collide with Chappellet's designation
+(the producer-scope label-token problem recorded in the Chappellet dossier), and **Kazumi** is the
+lowest-value producer in the tier at $605 — the point at which selection-by-value stops separating
+candidates and the tie-break should be stated explicitly.
+
+📈 **Bottle coverage crosses 80% mid-Batch-16** (it is 79.1% now; ~7 bottles short). 🔴 **The
+producer criterion will still be near half (~53%).** Akio has stated that Research >80% triggers
+parallel **Restaurant Beta Planning** — **confirm which of the two figures is meant** before that
+trigger fires, because they differ by ~27 points and only the producer criterion is binding under
+`D-2026-08-06-05`.
+
+---
+
+## 0a. ✅ (Historical) Batch 14 — closed, 6 of 6. Batch 13's remainder is done.
 
 **Batch 14 ran the four producers Batch 13 had left, plus two added on restaurant value**
 (`D-2026-08-06-07`): **Dom Pérignon, Turley, Dominus Estate, Chappellet, Château-Figeac,
@@ -136,7 +217,13 @@ canonical repair addresses any of them.**
     byte-identical gate shell — so its product material comes from **Wayback captures of the house's
     own pages**, tagged `📄` and authenticated by embedded mentions légales.
 
-### Recommended Phase 15
+### ✅ Recommended Phase 15 — EXECUTED as Batch 15 (`D-2026-08-06-09`). See §0.
+
+> ⚠️ **The prediction below was half right and is worth keeping for calibration.** It predicted the
+> sub-bar rate would rise — it did, to **4 of 6**, the worst in the project's history. But it framed
+> the risk as *publishing depth*, which is independent of *match state*; in the event, the batch's
+> most serious finding came from the rows that were **already resolved**, not from the thin ones.
+> **Ultramarine's absence was correctly anticipated.**
 
 **Twelve producers remain in the 3-bottle tier and the 2-bottle tier begins immediately after.**
 The bottle curve is flat; the **producer** criterion is what moves. On the standing selection

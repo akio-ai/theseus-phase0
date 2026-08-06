@@ -13,6 +13,114 @@
 
 ---
 
+## D-2026-08-06-10 — Batch 14 pushed to the remote; Batch 15 deliberately not pushed; ARIADNE deferred
+
+**Date** 2026-08-06 · **Authority** Akio · **Status** Done · **Scope** `theseus-phase0` remote, and the ARIADNE decision queue
+
+**Decision.** Akio authorised pushing the completed Batch 14 commits to the **existing** remote
+branch `research/producer-layer-batch1-3`, with three explicit prohibitions: **do not open a new
+pull request, do not change PR #5's base, do not merge.** All three were observed.
+
+**Executed and verified.** `df8e8d4..4cb92f9`, **fast-forward, 15 commits**, no force. Verified
+*after* the push by re-fetching and testing ancestry rather than trusting the push output:
+`git merge-base --is-ancestor` confirms **both `7507f05` and `4cb92f9` are present on the remote**,
+`git ls-remote` shows the remote tip is `4cb92f9`, and divergence is **0/0**. PR #5 remains open
+against its original base; no PR was created; nothing was merged.
+
+🔴 **The Batch 15 commit is NOT pushed.** The authorisation above was explicitly scoped to the
+Batch 14 commits, and Akio's Phase 15 instruction states *do not push the Phase 15 commit unless
+separately approved*. **The Batch 15 commit therefore sits local until separately authorised.**
+Under `D-2026-07-27` (autonomy) remote git is a stop point regardless.
+
+**Deferred entirely, to a separate ARIADNE decision session** — not abandoned, and **not to be
+picked up opportunistically**: ① the **hero image** decision, ② the **PR #10 schema** changes,
+③ **Fruit Basket** adoption. PR #10 has been blocked on ② since 2026-08-03 and remains the
+longest-standing block on the board.
+
+---
+
+## D-2026-08-06-09 — Batch 15 ran an explicitly approved six-producer list; 4 of 6 came in sub-bar, and that was accepted
+
+**Date** 2026-08-06 · **Authority** Akio · **Status** Done · **Scope** Batch 15 only
+
+**Decision.** Unlike Batch 14 — where execution selected two additional producers itself under
+`D-2026-08-06-07` — Akio approved an **explicit, closed list of six**: **Eric Rodez,
+Lignier-Michelot, Pierre Gonon, Maison Chanterêves, Ultramarine, Robert Moncuit**. 🔒 **The list was
+treated as closed.** When a slot freed after the sixth launch it was **left empty rather than
+backfilled**, which is the opposite of the Batch 14 behaviour and is the correct reading of an
+enumerated approval.
+
+**Execution policy, as instructed.** Opus · **Medium** effort · **maximum 2 concurrent agents** ·
+no producer padded to reach 70% · **a sub-bar dossier is valid when producer-authored material is
+demonstrably unavailable** · reuse any cache created during the run · engineering findings recorded
+**once** in `CODEX_TASKS.md` and then research resumed immediately · **`CDX-1` not investigated
+further** · **Shape C not begun** · no modification to matcher, intake, canonical, `REGISTER.md`,
+`migration/` or ARIADNE. **All observed.** No cache existed for any of the six, so all were full
+research passes.
+
+**Result. 6 of 6 written; only 2 of 6 cleared the bar.** Cleared: Eric Rodez ~72% / Medium-High,
+Lignier-Michelot ~72% / Medium-High. Sub-bar: Pierre Gonon ~55% / Medium, Robert Moncuit ~55% /
+Medium, Ultramarine ~45% / Low, Maison Chanterêves ~40% / Low. Coverage **539 → 557 / 704
+(76.6% → 79.1%)**; dossiers **84 → 90**; binding producer criterion **84/182 → 90/182 (46.2% →
+49.5%)**.
+
+🔴 **The first batch since 11 to miss the bar, and the first ever to miss by a majority — recorded
+here as an accepted outcome, not a regression.** In every sub-bar case the absence of
+producer-authored material was **proved** (RDAP over every plausible domain, Internet Archive CDX
+across full site history, sitemap enumeration, explicit `✅` / `📄` source counts). **Nothing was
+padded**; sections without evidence were left near-empty deliberately. Three distinct shapes were
+separated: **absence** (Gonon has no site; Chanterêves' entire Archive history is 8 URLs),
+**silence** (Ultramarine's site is authentic but has zero product pages and a 0-byte sitemap), and
+**lapsed-and-reoccupied** (Moncuit's former domain is now a content farm).
+
+**Why this matters beyond Batch 15.** The batch's most serious findings came from the rows that
+were **already resolved**, not the thin ones: canonical was **legally wrong** on a Chanterêves row
+at `confidence 1.0` (a $280 village wine presenting as Premier Cru) and **carried importer marketing
+copy contradicting the producer** on Moncuit rows at `0.9`. **`match_state` is orthogonal to
+correctness.** See `CURRENT_STATE.md` §"Batch 15 notes" and `CODEX_TASKS.md` §"Batch 15 additions".
+
+**Two rulings were raised to Akio rather than decided by execution** — recorded in
+`NEXT_ACTIONS.md` §0: whether a producer `robots.txt` that **disallows ClaudeBot by name** should be
+honoured (first occurrence, at Ultramarine), and whether **a founder's social feed** counts as
+producer-authored material. **Neither was decided unilaterally.**
+
+---
+
+## D-2026-08-06-08 — Resource Awareness Policy: never estimate remaining usage, credits or execution budget
+
+**Date** 2026-08-06 · **Authority** Akio · **Status** Standing · **Scope** All work, all sessions
+
+**Decision.** Akio's text, recorded verbatim:
+
+```text
+Resource Awareness Policy
+
+The assistant must never estimate
+remaining usage,
+remaining credits,
+or remaining execution budget.
+
+If the platform does not expose the value,
+state that it is unknown.
+
+Never fabricate resource estimates.
+```
+
+**Prohibited.** Quantifying what is left ("about 20% remaining", "enough for two more producers");
+asserting uncleared headroom ("usage should be fine"); and **back-calculating** a remaining budget
+from observed token consumption.
+
+**Required instead.** State plainly that the value is **unknown** when the platform does not expose
+it, and offer the variables execution *does* control — **concurrency, batch size, and the stop
+point**. Akio holds the actual figure; ask for it rather than inferring it.
+
+**Origin.** Raised by Akio on 2026-08-06 after Phase 15's usage-protection instruction was
+acknowledged **without** a fabricated estimate. It is the resource-side form of the project's
+evidence rule: an invented number is worse than an absent one, because a fabricated remaining-budget
+figure corrupts the **stop decision** itself.
+
+---
+
 ## D-2026-08-06-07 — Batch 14 closed Batch 13's remainder and extended by two on restaurant value
 
 **Date** 2026-08-06 · **Authority** Execution · **Status** Done · **Scope** Batch 14 only

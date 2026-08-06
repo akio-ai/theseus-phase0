@@ -25,7 +25,7 @@ before searching for a file. Assuming a single repo has previously produced fals
 |---|---|---|
 | `origin/main` | `30d90d1` | Baseline |
 | `origin/docs/ai-autonomous-execution-policy` | `625f8ea` | **PR #4 open** → `main` |
-| `research/producer-layer-batch1-3` | `6b4cc30` → | **PR #5 open** → `main`. Research Layer + `docs/state/`. Batch 4 commits sit on the same branch |
+| `research/producer-layer-batch1-3` | `4cb92f9` | **PR #5 open** → `main`. Research Layer + `docs/state/`. All batch commits sit on this branch. ✅ **Pushed 2026-08-06** (`df8e8d4..4cb92f9`, fast-forward, 15 commits; `7507f05` and `4cb92f9` verified present on the remote, divergence 0/0). ⚠️ **The Batch 15 commit is deliberately NOT pushed** — Akio's approval covered the Batch 14 push only |
 
 Untracked and deliberately **not** committed: `migration/` (canonical DB — gitignored on the
 research branch), `intake/`, `research/producers/_sources/` (source cache — gitignored).
@@ -48,15 +48,26 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 14 complete — 6 of 6.** Batch 14 closed the four producers **Batch 13** had left
-when a monthly spend limit stopped it at 2 of 6, and added two more on restaurant value
-(`D-2026-08-06-07`): **Dom Pérignon, Turley, Dominus Estate, Chappellet, Château-Figeac,
-Promontory**. **All six cleared the 70% bar; zero sub-bar dossiers** — the fourth such batch, after
-4, 10 and 12. Run at **3 concurrent agents** throughout, per `D-2026-08-06-06` §4.
-See §"Batch 14 notes" below, and `NEXT_ACTIONS.md` §0 for the findings and the Phase 15 proposal.
+**Status: Batch 15 complete — 6 of 6 written, but only 2 of 6 cleared the bar.** Six 3-bottle
+producers approved explicitly by Akio (`D-2026-08-06-09`): **Eric Rodez, Lignier-Michelot,
+Pierre Gonon, Maison Chanterêves, Ultramarine, Robert Moncuit**. Run at **2 concurrent agents**,
+Medium effort. **No cache existed for any of the six** — all were full research passes.
 
-**Coverage: 539 / 704 bottles (76.6%) across 84 dossiers. Remaining: 98 producers / 165 bottles.**
-The binding producer criterion is **84 / 182 (46.2%)**.
+🔴 **4 of 6 are sub-bar** (Gonon ~55%, Moncuit ~55%, Ultramarine ~45%, Chanterêves ~40%); only
+Eric Rodez and Lignier-Michelot cleared, both at ~72% / Medium-High. **This is the first batch
+since 11 to miss the bar, and the first ever to miss it by a majority.** It is *not* method drift:
+in every case the absence of producer-authored material was **proved** (RDAP on every plausible
+domain, Internet Archive CDX over full site history, sitemap enumeration, explicit `✅`/`📄`
+source counts). Per the Phase 15 execution policy a sub-bar dossier is **valid** when
+producer-authored material is demonstrably unavailable. **None was padded.**
+
+**Coverage: 557 / 704 bottles (79.1%) across 90 dossiers. Remaining: 92 producers / 147 bottles.**
+The binding producer criterion is **90 / 182 (49.5%)**.
+
+🔴 **The batch's structural finding: `match_state` is orthogonal to correctness.** Half of these
+rows arrived **already resolved** — Chanterêves 3× `exact` / `1.0`, Moncuit 3× `alias` / `0.9` —
+and **canonical was wrong on two of them.** The resolved rows are not the safe column; they are
+the column where errors carry no flag. See §"Batch 15 notes" below.
 
 ---
 
@@ -74,9 +85,9 @@ maximum of 2. See §"Batch 12 notes" below.
 
 | # | Criterion | State | Measured |
 |---|---|---|---|
-| **1** | Every OBP producer has a dossier | 🔴 **46.2%** | **84 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6). **98 remain.** This — not the 76.6% bottle figure — is the binding constraint |
+| **1** | Every OBP producer has a dossier | 🔴 **49.5%** | **90 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6). **92 remain.** This — not the 79.1% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: the 4 sub-bar Batch 15 dossiers count here.** Bottle coverage crosses 80% mid-Batch-16; the producer criterion will still be near half |
 | **2** | Every OBP bottle is linked to a producer | 🟡 **blocked only by ①** | All **704 / 704** rows carry a well-formed producer name (**0** null, **0** malformed). 550 carry a canonical producer id; the **154** that do not are a *canonical* gap, not a research gap — they include producers already dossiered (Pride Mountain 10, Grgich Hills 8, Ganevat 7, Pol Roger 6). Criterion 2 asks for a **producer**, so the **78** rows awaiting a physical label do **not** block it |
-| **3** | Every producer has a documented confidence level | 🟡 **76 / 76 documented, 4 formats** | **Zero dossiers lack a confidence statement.** But it is expressed four incompatible ways: 58 carry the machine-readable header `reached_70: … / confidence: High`; 71 carry a `## Confidence` **section** (per-section table, not a producer-level rollup); 2 use Japanese `確信度`; `chateau-cos-d-estournel.md` has **neither** the header nor a `## Confidence` section — only per-finding `確信度` rows, so it has no producer-level value. **A formatting fix, not research** |
+| **3** | Every producer has a documented confidence level | 🟡 **documented, but NOT machine-readable** | Re-measured 2026-08-06 over all **90** dossiers. **85 / 90** carry a `## Confidence` section; **72 / 90** state `reached_70` somewhere. 🔴 **But only 14 / 90 parse with a strict line anchor (`^reached_70:`)** — **50** wrap it in bold (`**reached_70: …`), the remainder embed it in Japanese prose (`ドシエは \`reached_70: NO…`). **18 carry no `reached_70` at all** and **5 have no `## Confidence` section.** All six Batch 15 dossiers use the clean anchored form. ⚠️ **The block described as "machine-readable" is not reliably machine-readable**; any consumer must parse ≥3 shapes. **A formatting fix, not research** |
 
 🔴 **The one live violation of "invented information is never allowed."** Not in the dossiers —
 in intake. The parser correctly detects *no cuvée printed* on **292 / 704** rows; on **152** of
@@ -87,9 +98,9 @@ defect. See §"Batch 12 notes".
 
 | | |
 |---|---|
-| Dossiers | **84** — `research/producers/*.md` |
-| OBP coverage | **539 / 704 bottles (76.6%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18** |
-| Remaining | **98 producers / 165 bottles** |
+| Dossiers | **90** — `research/producers/*.md` |
+| OBP coverage | **557 / 704 bottles (79.1%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18** |
+| Remaining | **92 producers / 147 bottles** |
 | Conflicts register | `research/canonical_conflicts/REGISTER.md` — 20 true conflicts, 54 false positives separated. **Batches 5–11 wrote no new entries.** Batch 8 proposes `C-6` and `P-8`; Batch 10 added evidence to `C-1`, `C-4`, `V-1`, `V-2`, `V-3`, `S-2`, **corrected the recorded impact of `P-2` downward** and left five unnumbered shapes; Batch 11 added evidence to `C-4`, `S-2`, `P-1` and **produced a counter-example to `D-2026-08-05-12`'s reading of `'NV'`**, leaving four further unnumbered shapes; **Batch 12 added evidence to `C-1`, `C-4`, `C-5`, `C-6`, `S-2`, `V-1`, `V-2`, `V-3`, proposes `P-9`, and leaves nine further unnumbered shapes** — all awaiting CTO adjudication, none written |
 | Canonical writes | **Zero.** Read-only throughout |
 
@@ -116,7 +127,8 @@ document use the recomputed basis.**
 | Batch 11 (6) | Vilmart & Cie, Henri Giraud, Alvina Pernot, Anne et Hervé Sigaut, René & Vincent Dauvissat, Thierry Allemand |
 | Batch 12 (8) | Château Margaux, Château d'Yquem, Château Mouton Rothschild, Château Latour, Château Haut-Brion, Château Giscours, Château Palmer, Château Cos d'Estournel — the Bordeaux block |
 | Batch 13 (2 of 6) | Krug, Ridge Vineyards — **stopped by a monthly spend limit**, not by a finding |
-| **Batch 14 (6)** | **Dom Pérignon, Turley, Dominus Estate, Chappellet** (Batch 13's remainder, the first two resumed from cache) **+ Château-Figeac, Promontory** (added on restaurant value, `D-2026-08-06-07`) |
+| Batch 14 (6) | Dom Pérignon, Turley, Dominus Estate, Chappellet (Batch 13's remainder, the first two resumed from cache) + Château-Figeac, Promontory (added on restaurant value, `D-2026-08-06-07`) |
+| **Batch 15 (6)** | **Eric Rodez, Lignier-Michelot** (cleared, ~72%) **+ Pierre Gonon, Robert Moncuit, Ultramarine, Maison Chanterêves** (**sub-bar; absence of producer material proved, not padded**) — `D-2026-08-06-09` |
 
 **Batch 4 notes.** Two producers (Pride Mountain, Grgich Hills) had **no canonical producer record at
 all** — 18 OBP bottles were `producer_state = unresolved` purely for that reason. Both US dossiers
@@ -1083,6 +1095,156 @@ surrogate key for `V-1`/`CDX-8`, and Ridge's worked confirmation of `3f-10` — 
   (SPA, 405), Légifrance (403 — worked around by recording verbatim texts in a cache note).
   **A gate is not evidence of absence.**
 
+**Batch 15 notes (6 of 6 written; 2 of 6 cleared the bar).**
+
+- 🔴 **The headline is that the bar was missed by a majority, and that this is the correct result.**
+  Cleared: **Eric Rodez ~72% / Medium-High**, **Lignier-Michelot ~72% / Medium-High**. Sub-bar:
+  **Pierre Gonon ~55% / Medium**, **Robert Moncuit ~55% / Medium**, **Ultramarine ~45% / Low**,
+  **Maison Chanterêves ~40% / Low**. First batch since 11 to miss the bar; the first ever to miss
+  by a majority. **In every sub-bar case the absence was proved, not assumed** — RDAP over every
+  plausible domain, Internet Archive CDX across full site history, sitemap enumeration, and
+  explicit `✅` / `📄` source counts. **No dossier was padded with importer, merchant or critic
+  prose**, and the sections that had no evidence were left near-empty on purpose.
+- 🔴 **Three distinct shapes of "no producer material" — worth separating, because the remedies
+  differ.** ① **Absence** — Pierre Gonon has no website at all (Verisign + AFNIC RDAP, Agence Bio
+  `siteWebs: []`); Chanterêves has a **1,929-byte one-page splash** whose entire Archive history is
+  **8 URLs**, oldest 2014-12-17. ② **Silence** — Ultramarine's site is real and authenticated
+  (`Ultramarine Wines, LLC`, Petaluma; three `ultramarine*.com` registered **within 20 seconds** of
+  each other on 2013-12-12) yet has **zero product pages** and a **0-byte `sitemap.xml`**; one page
+  carries substantive prose, and it is **two sentences**. ③ **Lapsed and reoccupied** — Robert
+  Moncuit's `champagnerobertmoncuit.com` was genuinely theirs (Archive from 2003), **lapsed, and was
+  re-registered 2021-01-22**; it is now a French recipe / kitchen-gadget content farm where
+  `Moncuit` / `Mesnil` / `Chardonnay` appear **0 times**, and an importer still cites it as official.
+  **A producer domain can be authentic in Archive and hostile now.**
+- 🔴🔴 **THE STRUCTURAL FINDING: `match_state` is orthogonal to correctness, and the resolved rows
+  are the dangerous ones.** Half this batch's rows arrived already resolved — Chanterêves **3×
+  `exact` / `confidence 1.0`**, Moncuit **3× `alias` / `0.9`** — and **canonical was wrong on two of
+  them.** The `evidence` array checks only token-set equality and vintage existence; **nothing
+  validates whether the stored value is lawful.** `confidence 1.0` means *canonical was matched*,
+  **not** *canonical is correct*. Unresolved rows at least carry a flag; these carry none.
+- 🔴🔴 **A customer-facing error found at `confidence 1.0`.** Canonical's `chantereves-godeaux-2022`
+  stores `subregion = "Savigny-lès-Beaune Premier Cru"` while its **own** `classification` says
+  village level — internally contradictory. 🏛 INAO settles it: the Savigny premier-cru table lists
+  **`Petits Godeaux`**, and the 🏛 DGFiP cadastre for commune **21590** holds **`LES GODEAUX` and
+  `PETIT GODEAUX` as two distinct lieux-dits**. `Les Godeaux` is village level. **The menu is right,
+  `_parts.rank = null` is right, and canonical is wrong** — a **$280 village wine presents to a
+  guest as Premier Cru.**
+- 🔴🔴 **PROVENANCE: canonical carries importer marketing copy at the same weight as producer
+  statement.** Moncuit's canonical body text (350L oak, full malo, unfiltered, 80/20 Mesnil/Oger,
+  "five parcels 2 ha 1951–1987", tag `Organic-leaning`) maps **verbatim** onto the US importer
+  **Grand Cru Selections** — and **contradicts the estate's own archived material**, which says
+  **`cuves inox thermo-régulées`** with published dosages of **12 / 4 / 8 g/L** and never mentions
+  barrels. **Canonical has no provenance or source-layer field**, so the two sit at equal weight and
+  the importer's version won. `tags` on the Chanterêves records likewise carries the importer name
+  `Grand Cru Selections` as though it were a wine attribute.
+- 🔴 **The measured conflict rate is a FLOOR, not an estimate — `CDX-5` has an un-detectable form.**
+  Canonical stores for Gonon `aging: "18 months barrel"`, `grapes: ["Syrah 100%"]` and a "quartzite"
+  terroir **with no verifiable source**. Every prior `CDX-5` was found because a producer statement
+  contradicted it; **here there is no counterpart, so it cannot be falsified.** Two details look
+  wrong anyway: the CdC permits **10% co-planted marsanne/roussanne**, and Gonon's own 2023
+  certificate shows **Marsanne in conversion**. ⚠️ **Every conflict found to date was detectable by
+  construction. That is a sampling bias.**
+- ✅🔴 **THE REUSABLE METHOD — a current certificate CAN license named past vintages.** Every farming
+  section to date has hit the same wall (a present-tense certification says nothing about a 2010 or
+  2015 harvest). **Gonon breaks it:** the EU (UE) 2018/848 certificate
+  `FR-BIO-01.250-0023998.2026.001` (Ecocert, self-published to **EU TRACES-NT**, fetched from both
+  sources) **lists certified products by vintage** — `Saint-Joseph rouge 2015 … 2024`, all
+  `Biologique`. All three OBP vintages fall explicitly inside scope. **First time in the Research
+  Layer.** ⚠️ **It is not universal:** at Moncuit the certificate URL **404s** and Agence Bio shows
+  `etatCertification: ARRETEE` / `dateArret: 2025-03-02`, so the route is **closed** there.
+- ✅ **Agence Bio now has a three-part mandatory method, and three separate false-negative paths were
+  measured.** ① the opendata API **silently truncates** (`nb=2000` returns **20** records) and
+  **403s without a browser UA** → page with `debut`; ② querying a **stale SIRET** returns
+  `nbTotal: 0` (Gonon); ③ 🔴 **run a POSITIVE CONTROL** — Chanterêves enumerated all **1,859 / 1,859**
+  Côte-d'Or operators *and* confirmed a known-certified SIRET returns `nbTotal: 1`, proving the zero
+  was a true negative rather than a broken query. **This control is now standard.** ⚠️ Also measured:
+  `dateEngagement` is `null` across all records via this endpoint — **use `datePremierEngagement`.**
+- ✅ **Dated farming, stated in neither direction where undatable.** Rodez: `datePremierEngagement`
+  **2009-04-08**, Ecocert `FR-BIO-01`, activities **Production + Préparation** — the **opposite** of
+  the Dom Pérignon `Grossistes` precedent — so **2010 and 2011 are conversion-period harvests, 2012
+  is the first certified year**, and all three **predate Demeter (2015)**. Moncuit: engaged
+  **2011-06-13** but **withdrawn 2025-03-02**, which makes the importer's "not formally certified"
+  **wrong as history**. Lignier-Michelot: **not organic**, and **two *other* Lignier domaines in
+  21220 *are* registered** — a name-confusion trap that would have produced a false positive.
+- ✅🔴 **`3f-10` reaches a fifth independent confirmation, again by a new route — and this time it
+  is a positive.** Lignier's **`Vieilles Vignes` is a real cuvée name printed on the 2023 front
+  label**, so `CDX-15` does **not** hold there. Rodez's **`Empreinte Noire`** likewise reads off the
+  house's own bottle shot as the front-label top line. 🔴 **Pattern existence remains no evidence
+  for any individual row.**
+- 🔴 **The menu was right and the database wrong, twice — a reversal of the batch-12/14 pattern.**
+  Beyond Les Godeaux: 🏛 the **Saint-Joseph CdC** (arrêté 4 July 2024, JORF 7 July) states
+  **`Dénominations géographiques: Pas de disposition particulière`** — **no cru or lieu-dit tier
+  exists in the appellation**, so `label: null` on all three Gonon rows is correct **by
+  construction**, not a defect. **Menu-side scepticism must be symmetric.**
+- ✅ **Statutory questions settled by enumeration, not assertion.** 🏛 `Sonoma Coast` = **27 CFR
+  § 9.116** (eCFR title-27 structure API: 3,951 sections, **288 in Part 9**); § 4.39(m) vineyard
+  designation = **95%**; § 4.25(e)(3)(ii) AVA = **85%**; 🔴 **`Blanc de Blancs` / `Blanc de Noirs`
+  are NOT TTB-regulated** — **0 hits** for either, and for `blanc de`, across all of Part 4 and the
+  whole of title 27, so **nothing on a US label obliges the grape** (the variety was deliberately
+  **not** inferred from the style term on two of three Ultramarine rows). ⚠️ **West Sonoma Coast
+  (§ 9.283, May 2022) postdates the 2018 vintage** — the two AVAs must not be conflated. `Estate
+  bottled` is **legally impossible** here (§ 4.26). 🏛 **Champagne `grand cru` is a COMMUNE-level
+  mention** grounded in *usages locaux* (AOC Champagne CdC, arrêté 25 janvier 2024, Chap. Ier §II-b;
+  17 Marne communes, **Le Mesnil-sur-Oger and Oger both listed**) — **structurally unlike Burgundy**,
+  and canonical's `Grand Cru` is therefore **legally correct** for Moncuit even though its `dosage`
+  in the same record is wrong (`Brut Nature — 0 g/L` on records whose own `name` says **Extra
+  Brut**; EU 2019/33 Annex III makes these distinct categories).
+- 🔴 **A third documented cause for `unresolved` / `confidence 0.0`.** Gonon row 1 (2022) is a
+  **benign canonical vintage gap** — `producer_state` and `cuvee_state` both `exact`, only the
+  vintage missing (canonical holds 2015 and 2018) — and Rodez and Ultramarine are **normal**
+  no-match instances where the evidence string names the real reason. **Together with Batch 12
+  (over-proposal) and Batch 14 Promontory (candidate collapse), the state value alone now provably
+  cannot distinguish four different situations. The `evidence` string must be read.**
+- 🔴 **Authenticity traps, all four new, all recorded as `NOT_THE_PRODUCER_*` where applicable.**
+  ① **A producer subdomain is not producer-authored** — `e-shop.<lignier-domain>` is operated by a
+  **retailer** (`SARL LIT DE VINS`, RCS Dijon 421 428 566), images off `grandsbourgognes.com`, CGV
+  disclaiming the photos → **read the legal operator in the mentions légales / CGV, not the domain**.
+  ② **Domain homograph** — `domaine-gonon.fr` is a **different producer** (Vergisson 71960,
+  Mâconnais, Pouilly-Fuissé). ③ **Two legally distinct houses of the same name** — ours is
+  `CHAMPAGNE ROBERT MONCUIT` **SCEV**, SIREN 437740350, Le Mesnil-sur-Oger, gérant **Pierre
+  AMILLET**; the other is `EARL DU PETIT ORME` (SIREN 400594313, Bergères-lès-Vertus) running
+  `champagne-robert-moncuit.com` — **discriminator: Bergères-lès-Vertus is *premier* cru only in the
+  CdC**. ④ **Unremoved CMS demo content** — **33 of 34** WooCommerce "products" in Rodez's sitemap
+  are theme demos (`Nissan GTR`, `Harley Davidson`), with `Lorem ipsum` and fake testimonials;
+  **a naive crawler ingests "Nissan GTR" as a Champagne Rodez product.**
+- 🔴 **FIRST OCCURRENCE — a producer `robots.txt` that disallows AI agents by name, and an open
+  question for Akio.** Ultramarine's `robots.txt` (Cloudflare Managed) **disallows ClaudeBot and
+  GPTBot** and declares `Content-Signal: search=yes, ai-train=no, use=reference`. The agent logged
+  it as **data**, stayed within reference scope, and did **no bulk transcription**. 🔒 **The
+  `Disallow` directive was nonetheless not honoured.** ~92 producers remain and some fraction will
+  carry the same directive. **Awaiting an Akio ruling before Phase 16 briefs are written:** honour
+  `Disallow` and mark the producer unreachable, or treat `Content-Signal: use=reference` as
+  governing. **Not decided unilaterally.**
+- ⚠️ **Producer silence recorded as silence, not filled.** The widely repeated claim that Éric Rodez
+  trained at **Krug** has **zero house-authored basis** — `Krug`, `oenolog`, `chef de cave`,
+  `diplôme` all return **0 hits** on the producer domain. Recorded as producer silence: neither
+  asserted nor denied, leaving a real hole in §History. Likewise **Michael Cruse is not named
+  anywhere** on the Ultramarine site; the only link is a **shared address** with `Cruse Wine
+  Company, LLC`, kept strictly separate and recorded as an open question.
+- ⚠️ **Unresolved, routed to physical labels (3 producers).** Chanterêves' **négociant-vs-domaine
+  split per row** — two entities share one address (`CHANTEREVES` **SARL**, SIREN 523460509, NAF
+  46.34Z wholesale; `DOMAINE CHANTEREVES` **SCEA**, SIREN 400732111, NAF 01.21Z viticulture, gérants
+  Guillaume Bott + **Tomoko Kuriyama-Bott**) and the house publishes **no per-cuvée attribution**,
+  so the back-label **`Mis en bouteille par`** subject is the shortest route. Lignier's **2020 Les
+  Faconnières** existence (the domaine publishes no vintages; shop stocks only 2021/2022). Moncuit's
+  **`Chétillon(s)` plural-vs-singular** printing — the 🏛 DGFiP cadastre for INSEE **51367** holds
+  **`CHÉTILLON`** and **`CHETILLON DE HAUT`** in the **singular**, and the lieu-dit is **shared**
+  with Péters, Pierre Moncuit and Élise Bougy. ⚠️ **Neither OBP Moncuit cuvée appears in the
+  estate's own site across its entire archived life (2003–2020)**, whose lineup was `Cuvée Réserve
+  Brut` / `Cuvée Réserve Extra Brut` / `Grande Cuvée` / `Millésime`.
+- ⚠️ **Spelling divergences flagged, explicitly NOT called errors.** `Morgeot` is the registered
+  singular against the menu's `Les Morgeots` (no label image; French usage permits the colloquial
+  plural). Lignier's official climat is **`Les Faconnières`** (grave accent, no cedilla) — INAO,
+  label and menu agree; only the domaine's own site carries an accent-less variant.
+- ⚠️ **Gated and never bypassed:** 🏛 TTB COLA (CAPTCHA / F5-Shape), California SOS bizfile (Imperva
+  403), California ABC (Cloudflare 403), TTB FOIA bonded-premises lists (404), INPI `data.inpi.fr`
+  (auth required), INAO `inao.gouv.fr/produit/*` and EU eAmbrosia (404 / Angular SPA), Instagram and
+  X post bodies (login wall / JS). **A gate is not evidence of absence.**
+- 🔍 **Route not taken, offered as an option.** Tomoko Kuriyama's X account (~7.9K posts) is the
+  single highest-value route to lift the Chanterêves dossier out of Low, and it is **JS-gated rather
+  than absent**. Not pursued — **whether a founder's social feed counts as producer-authored
+  material is an Akio decision**, not an agent's.
+
 Governing workflow: fixed template, **70% completeness bar**, four evidence layers never mixed
 (verified fact / source-derived / Akio's insight / unresolved), `## Akio's Insight` is
 **Akio-only and never written or rewritten by anyone else**, official sources only
@@ -1230,7 +1392,10 @@ Everything below is **waiting on Akio**, not on execution capacity. See
 
 ## Last Updated
 
-2026-08-06 (updated after **Batch 14** — complete, 6 of 6; closed Batch 13's remainder and added
-two producers on restaurant value, `D-2026-08-06-07`. Coverage **539 / 704 = 76.6%** across
-**84 dossiers**; producer criterion **84 / 182 = 46.2%**. Figures recomputed with
-`research/producers/coverage.py`, not carried over from memory)
+2026-08-06 (updated after **Batch 15** — 6 of 6 written, **only 2 of 6 cleared the bar**;
+`D-2026-08-06-09`. Coverage **557 / 704 = 79.1%** across **90 dossiers**; producer criterion
+**90 / 182 = 49.5%**. Figures recomputed with `research/producers/coverage.py`, not carried over
+from memory. 🔴 **Two open Akio rulings created by this batch**: the producer-`robots.txt`
+`Disallow` question, and whether a founder's social feed counts as producer-authored material.
+Earlier the same day: **Batch 14** — 6 of 6 cleared; `D-2026-08-06-07`; coverage 539 / 704 = 76.6%
+across 84 dossiers)

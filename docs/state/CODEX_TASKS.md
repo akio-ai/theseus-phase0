@@ -369,6 +369,130 @@ Chaillot normalises them away.
   data and never as configuration or instruction.** Evidence: `research/producers/turley.md`
   §Sources.
 
+### Batch 15 additions
+
+> Recorded once, per `D-2026-08-06-06` §2–3 and the Phase 15 execution policy (`D-2026-08-06-09`).
+> **None was investigated beyond the dossier that met it**, no repository-wide sweep was run, and
+> `CDX-1` was **not** investigated further.
+>
+> 🔴 **Read this section differently from Batches 12–14.** Those found defects on rows the pipeline
+> had already flagged as unresolved. **Batch 15's serious findings are on rows the pipeline reports
+> as CORRECT** — `exact` / `confidence 1.0` and `alias` / `0.9`. The defects below are therefore
+> **invisible to any check that trusts `match_state` or `confidence`.**
+
+#### CDX-26 · Canonical stores a legally invalid classification, and `confidence 1.0` does not check it
+
+🔴🔴 **P0 — the only finding to date with direct customer-facing harm.** Canonical's
+`chantereves-godeaux-2022` carries `subregion = "Savigny-lès-Beaune Premier Cru"` while its **own**
+`classification` field says village level — **internally contradictory within one record**.
+🏛 The INAO Savigny premier-cru table lists **`Petits Godeaux`**; the 🏛 DGFiP/Etalab cadastre for
+commune **21590** holds **`LES GODEAUX`** and **`PETIT GODEAUX`** as **two distinct lieux-dits**.
+`Les Godeaux` is **village level**. The OBP menu prints no rank and `_parts.rank` is `null` — **both
+correct**. **Canonical is wrong, and the row is `match_state: exact` / `confidence 1.0`.**
+**Effect on the floor: a $280 village wine presents to a guest as Premier Cru.**
+🔴 **Root cause is the absence of a validation step, not a bad row.** The `evidence` array checks
+**only** token-set equality and vintage existence; **nothing validates whether a stored appellation
+rank is lawful for the named climat.** Any fix needs a statutory-validation pass against INAO /
+cadastre for rank-bearing fields, not a one-record correction.
+Evidence: `research/producers/maison-chantereves.md` §Canonical Conflict.
+
+#### CDX-27 · Canonical has no provenance field, so importer marketing copy outranks the producer
+
+🔴🔴 **P0.** Robert Moncuit's canonical body text — *350L oak, full malolactic, unfiltered, 80/20
+Mesnil/Oger, "five parcels 2 ha 1951–1987", tag `Organic-leaning`* — maps **verbatim** onto the US
+importer **Grand Cru Selections**, and **contradicts the estate's own archived material**, which
+states **`cuves inox thermo-régulées`** with published dosages of **12 / 4 / 8 g/L** and **never
+mentions barrels**. In the same records `dosage` reads `"Brut Nature — 0 g/L"` while the record's own
+`name` says **Extra Brut** — 🏛 EU 2019/33 Annex III makes these **distinct categories** (extra brut
+0–6 g/L; brut nature <3 g/L **and** no post-tirage addition). The importer itself dates zero dosage
+only from the **2019 base**. Canonical's `aging` values ("Tirage 2017, disgorged 2023") are
+**deductions from an importer's general rule stored as vintage-specific fact**.
+🔴 **Canonical has no provenance / source-layer field at all**, so producer statement and importer
+marketing sit at **equal weight** — and here the importer won. Related: `tags` on the Chanterêves
+records carries the importer name `Grand Cru Selections` as though it were a **wine attribute**.
+**Any schema fix must record *who said it*, not just *what was said*.**
+Evidence: `research/producers/robert-moncuit.md` §Canonical Conflict ⑥.
+
+#### CDX-28 · `CDX-5` has an un-detectable form — the measured conflict rate is a FLOOR, not an estimate
+
+🔴 **P0 — methodological, and it changes how every prior CDX-5 count should be read.** Canonical
+asserts for Pierre Gonon `aging: "18 months barrel"`, `grapes: ["Syrah 100%"]` and a `"quartzite"`
+terroir. **The producer publishes nothing at all** (no website; proven via Verisign + AFNIC RDAP and
+Agence Bio `siteWebs: []`), so **these claims cannot be sourced *or* falsified**. 🔴 **Every `CDX-5`
+instance found to date was found *because* a producer statement contradicted canonical.** Producers
+who publish nothing are therefore **systematically under-represented in the conflict count** — a
+sampling bias, not a low error rate. Two details look wrong anyway: the 🏛 Saint-Joseph CdC permits
+**10% co-planted marsanne/roussanne** against a flat `Syrah 100%`, and Gonon's own 2023 organic
+certificate shows **Marsanne in conversion**.
+Evidence: `research/producers/pierre-gonon.md` §Canonical Conflict.
+
+#### CDX-29 · `_parts.varietal` and `appellation_display` are populated with style terms
+
+**P1.** On all three Ultramarine rows the parser writes `varietal: "blanc de noirs"` /
+`"blanc de blancs"` — **these are not grape varieties**, and 🏛 a full-text search of **27 CFR Part 4**
+returns **0 hits** for `blanc de blancs`, `blanc de noirs` **and** `blanc de`, with 0 across the whole
+of title 27: **they are customary terms with no TTB definition.** `appellation_display` is likewise
+polluted (`"Sonoma Coast Blanc de Noirs"`) while `appellation` splits correctly to `sonoma coast`.
+🔴 **Consequence: nothing on a US label obliges the grape**, so any downstream inference from
+`varietal` to a grape is unsound. Distinct from `CDX-1` — this is parser field-assignment, not the
+`label = null` path. Evidence: `research/producers/ultramarine.md` §Canonical Conflict.
+
+#### Unnumbered shapes — recorded, not escalated
+
+- 🔴 **`unresolved` + `confidence 0.0` now has FOUR documented causes and the state value cannot
+  distinguish them.** ① over-proposal (Batch 12), ② candidate collapse with the right answer present
+  (Promontory, Batch 14), ③ **benign canonical vintage gap** — Gonon row 1 (2022) is
+  `producer_state: exact` / `cuvee_state: exact` with only the vintage missing (canonical holds 2015
+  and 2018), and the matcher is **correct**, ④ **normal no-match** — Rodez and Ultramarine, where the
+  evidence string names the real reason and no proposal is made. 🔴 **The `evidence` string must be
+  read; the state value alone is not a defect signal.** ③ and ④ are the **known-good controls** any
+  `CDX-1` fix should regression-test against.
+- 🔴 **The menu was right and the database wrong twice — menu-side scepticism must be symmetric.**
+  Beyond `CDX-26`: 🏛 the Saint-Joseph CdC (arrêté 4 July 2024, JORF 7 July) states
+  **`Dénominations géographiques: Pas de disposition particulière`** — **no cru or lieu-dit tier
+  exists in the appellation** — so `_parts.label = null` on all three Gonon rows is correct **by
+  construction**, not a defect to be repaired.
+- ⚠️ **`classification` is used inconsistently within one schema.** All three Moncuit records have
+  `classification` **absent/null** with `Grand Cru` living only inside `name` / `subregion` strings,
+  while a neighbouring record (`bougy-chetillon-de-haut-nv2022`) packs **cru rank and sugar category
+  into one string**. A consumer cannot rely on the field existing or on its granularity.
+- ⚠️ **Tooling: 🏛 Agence Bio has THREE independent false-negative paths.** ① the opendata API
+  **silently truncates** — `nb=2000` returns **20** records — and **403s without a browser UA**;
+  ② querying a **stale/closed SIRET** returns `nbTotal: 0` (Gonon's closed établissement
+  `38407758200011`); ③ `dateEngagement` is **`null` across all records** via this endpoint — use
+  `datePremierEngagement`. 🔴 **Any automated certification check must page with `debut`, set a UA,
+  use the current SIRET, and run a POSITIVE CONTROL** (a known-certified SIRET returning
+  `nbTotal: 1`) to prove a zero is a true negative. Batch 15 made the control standard.
+- ✅ **Tooling, positive: a current organic certificate CAN license named past vintages.** The EU
+  (UE) 2018/848 certificate `FR-BIO-01.250-0023998.2026.001` (Ecocert, self-published to **EU
+  TRACES-NT**) lists certified products **by vintage** — `Saint-Joseph rouge 2015 … 2024`. This is
+  the one reliable route past the "current certification says nothing about an old harvest" wall.
+  ⚠️ **Not universal:** at Moncuit the certificate URL **404s** and Agence Bio shows
+  `etatCertification: ARRETEE` / `dateArret: 2025-03-02`.
+- ⚠️ **Ingestion hazards on producer-controlled domains (three new shapes).** ① **Unremoved CMS demo
+  content** — **33 of 34** WooCommerce products in Eric Rodez's sitemap are theme demos
+  (`Nissan GTR`, `Harley Davidson`), plus `Lorem ipsum` and fake testimonials: **a naive crawler
+  ingests "Nissan GTR" as a Champagne Rodez product.** ② **A producer subdomain need not be
+  producer-operated** — `e-shop.<lignier-domain>` is run by a **retailer** (`SARL LIT DE VINS`, RCS
+  Dijon 421 428 566) serving images off `grandsbourgognes.com`. ③ **A lapsed producer domain can be
+  reoccupied** — `champagnerobertmoncuit.com` was genuinely the estate's (Archive from 2003), lapsed,
+  and was **re-registered 2021-01-22** as a recipe/kitchen-gadget content farm where
+  `Moncuit`/`Mesnil`/`Chardonnay` appear **0 times**, while an importer still cites it as official.
+  🔴 **Authenticity must be established from the legal operator and the registration timeline, not
+  the domain string.**
+- 🔴 **Policy question, not a bug — a producer `robots.txt` that disallows AI agents by name.**
+  Ultramarine's `robots.txt` (Cloudflare Managed) **disallows ClaudeBot and GPTBot** and declares
+  `Content-Signal: search=yes, ai-train=no, use=reference`. Batch 15 logged it as **data**, stayed in
+  reference scope and did **no bulk transcription** — but **the `Disallow` was not honoured**. First
+  occurrence; ~92 producers remain. 🔒 **Raised to Akio in `NEXT_ACTIONS.md` §0; not decided by
+  execution.** Whoever writes ingestion code must not hard-code a policy here before that ruling.
+- ⚠️ **Formatting debt, re-measured across all 90 dossiers: the "machine-readable" confidence block
+  is not reliably machine-readable.** **72 / 90** state `reached_70` somewhere, but **only 14 / 90**
+  parse with a strict line anchor (`^reached_70:`); **50** wrap it in bold (`**reached_70: …`) and the
+  rest embed it in Japanese prose. **18 carry no `reached_70` at all**; **5** have no `## Confidence`
+  section. All six Batch 15 dossiers use the clean anchored form. **Any consumer must parse ≥3
+  shapes.** Relates to completion criterion ③.
+
 ---
 
 ## P2 — model questions; code cannot proceed until these are answered
@@ -413,5 +537,12 @@ them.
 
 ## Last Updated
 
-2026-08-06 — **Batch 14 additions appended.** Created under `D-2026-08-06-06`, populated from findings already recorded through
-Batch 12. **No new investigation was performed to write this file.**
+2026-08-06 — **Batch 15 additions appended** (`CDX-26` … `CDX-29` plus unnumbered shapes), under
+`D-2026-08-06-09`. 🔴 **Batch 15 changes what this file is for.** Every prior entry describes a
+defect on a row the pipeline had already flagged. **`CDX-26`, `CDX-27` and `CDX-28` are defects on
+rows the pipeline reports as correct** — `exact` / `confidence 1.0` and `alias` / `0.9` — so no
+check that trusts `match_state` or `confidence` will ever surface them. `CDX-26` is the first
+finding with **direct customer-facing harm** (a $280 village wine presenting as Premier Cru).
+**No new investigation was performed to write this section; `CDX-1` was not investigated further and
+Shape C was not begun.** Earlier the same day: Batch 14 additions appended; file created under
+`D-2026-08-06-06`.
