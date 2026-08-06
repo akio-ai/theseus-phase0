@@ -235,6 +235,185 @@ M={
     # NOT confirmed: CA SOS and CA ABC both 403-gated and promontory.wine carries no
     # legal notice at all. No inference substituted.
  "promontory":["Promontory"],
+    # ------------------------------------------------------------------
+    # Batch 15 (Phase 15). Six producers, all 3-bottle, selected on restaurant
+    # value; approved explicitly by Akio. Max 2 concurrent agents. NO cache
+    # existed for any of the six - all were full research passes.
+    #
+    # !! 4 of 6 are SUB-BAR (reached_70: NO). This is the first batch since 11
+    # where the bar was missed, and it was missed by a majority. The cause is
+    # NOT method drift: in every case the absence of producer-authored material
+    # was PROVED (RDAP on every plausible domain, Archive CDX over full site
+    # history, sitemap enumeration, source counts reported). Per the Phase 15
+    # execution policy, a sub-bar dossier is VALID when producer-authored
+    # material is demonstrably unavailable. None was padded.
+    #
+    # The batch's structural lesson: match_state is orthogonal to correctness.
+    # Half these rows arrived already resolved (Chantereves 3x exact/1.0,
+    # Moncuit 3x alias/0.9) and canonical was WRONG on two of them. The
+    # resolved rows are not the safe column - they are the column where errors
+    # carry no flag.
+    #
+    # Eric Rodez: GAP (0 exact, 0 substring across 928). 'Empreinte Noire' read
+    # off the house's own bottle shot as the front-label top line - GRAND CRU is
+    # printed, 'Blanc de Noirs' is NOT (the menu section header asserts it; the
+    # label does not). Farming DATED against Agence Bio: datePremierEngagement
+    # 2009-04-08, Ecocert FR-BIO-01, activities Production+Preparation (the
+    # opposite of the Dom Perignon 'Grossistes' precedent), so 2010/2011 are
+    # conversion harvests and 2012 is the first certified year; all three
+    # predate Demeter (2015). The widely-repeated Krug claim has ZERO
+    # house-authored basis (Krug/oenolog/chef de cave/diplome all 0 hits on the
+    # producer domain) and is recorded as producer silence, not asserted.
+    # Ingestion hazard: 33 of 34 WooCommerce sitemap 'products' are unremoved
+    # theme demos (Nissan GTR, Harley Davidson) - a naive crawler ingests them
+    # as Champagne Rodez products.
+ "eric-rodez":["Eric Rodez"],
+    # Lignier-Michelot: GAP (0 exact, 0 substring; faconni* 0). 'Vieilles Vignes'
+    # is a REAL cuvee name printed on the 2023 front label - CDX-15 does not hold
+    # here. Fifth independent confirmation of 3f-10, each by a different route.
+    # Clos de la Roche confirmed a standalone AOC (decret 2011-1451); the domaine
+    # bottles only one, so row 3's label=null is correct and not a defect.
+    # Official climat spelling 'Les Faconnieres' (grave, no cedilla) confirmed at
+    # INAO. No organic: all 1,859 Cote-d'Or Agence Bio operators enumerated,
+    # absent; two OTHER Lignier domaines in 21220 ARE registered - name-confusion
+    # trap. 2020 Les Faconnieres existence unverified -> physical-label task.
+    # !! Authenticity lesson: e-shop.<producer-domain> is operated by a RETAILER
+    # (SARL LIT DE VINS, RCS Dijon 421 428 566), images off grandsbourgognes.com.
+    # A producer subdomain is not proof of producer authorship - read the legal
+    # operator in the mentions legales / CGV, not the domain.
+ "lignier-michelot":["Lignier-Michelot"],
+    # Pierre Gonon: SUB-BAR ~55%. Zero producer-authored sources - the domaine has
+    # NO website, proved via Verisign + AFNIC RDAP and Agence Bio siteWebs: [].
+    # Trade prose was available, self-contradictory (14-18/15-18/18 months; foudre
+    # vs barrique) and deliberately unused. Winemaking and Style left near-empty.
+    # !! The batch's best method finding came from the producer with the least
+    # material: the EU (UE) 2018/848 certificate FR-BIO-01.250-0023998.2026.001
+    # (Ecocert, self-published to EU TRACES-NT) lists certified products BY
+    # VINTAGE - Saint-Joseph rouge 2015..2024, all Biologique. First time in the
+    # Research Layer that a CURRENT certificate licenses NAMED PAST vintages.
+    # Reusable for the remaining producers. Agence Bio first engagement
+    # 2009-10-16, correcting the '2004' that circulates in trade prose.
+    # Statutory: Saint-Joseph CdC (arrete 4 July 2024) states 'Denominations
+    # geographiques: Pas de disposition particuliere' - no cru/lieu-dit tier
+    # EXISTS, so label=null on all 3 rows is correct by construction.
+    # Row 1 (2022) is a BENIGN canonical vintage gap - producer/cuvee exact,
+    # only the vintage missing (canonical holds 2015, 2018). Recorded as the
+    # explicit contrast case to CDX-1: unresolved + confidence 0.0 is NOT by
+    # itself a defect indicator; the evidence string must be read.
+    # !! Un-detectable CDX-5: canonical stores aging '18 months barrel',
+    # grapes ['Syrah 100%'] and a 'quartzite' terroir with no verifiable source.
+    # Every prior CDX-5 was found because a producer statement contradicted it;
+    # here there is no counterpart, so the measured conflict rate is a FLOOR.
+    # (CdC permits 10% co-planted marsanne/roussanne; the 2023 certificate shows
+    # Marsanne in conversion, so 'Syrah 100%' is itself doubtful.)
+    # Trap: domaine-gonon.fr is a DIFFERENT producer (earl gonon, Vergisson
+    # 71960, Maconnais, Pouilly-Fuisse). Agence Bio returns nbTotal 0 for a
+    # STALE SIRET - a second false-negative path beyond the nb/UA truncation bug.
+ "pierre-gonon":["Pierre Gonon"],
+    # Maison Chanteraves: SUB-BAR ~40%, the lowest of the batch. chantereves.com
+    # is a 1,929-byte one-page splash; Archive CDX over the site's ENTIRE history
+    # returns 8 URLs total (oldest 2014-12-17) - it has never had a content page.
+    # All alternate domains NXDOMAIN. Zero producer-authored material exists.
+    # !! HIGHEST-IMPACT FINDING OF THE BATCH - a customer-facing error that
+    # survived confidence 1.0. Canonical's chantereves-godeaux-2022 stores
+    # subregion 'Savigny-les-Beaune Premier Cru' while its OWN classification
+    # says village level. INAO settles it: the Savigny premier-cru table lists
+    # 'Petits Godeaux', and the DGFiP cadastre for commune 21590 holds LES
+    # GODEAUX and PETIT GODEAUX as two DISTINCT lieux-dits. Les Godeaux is
+    # village level. The MENU is right, _parts.rank=null is right, CANONICAL IS
+    # WRONG - a $280 village wine presents to a guest as Premier Cru.
+    # The evidence array only checks token-set equality and vintage existence;
+    # NOTHING validates whether canonical's stored rank is lawful. confidence
+    # 1.0 means 'canonical was matched', not 'canonical is correct'.
+    # Negociant vs domaine = BOTH, per-row undetermined: CHANTEREVES SARL
+    # (SIREN 523460509, NAF 46.34Z wholesale) and DOMAINE CHANTEREVES SCEA
+    # (SIREN 400732111, NAF 01.21Z viticulture) share one address; the house
+    # publishes no per-cuvee attribution -> back-label 'Mis en bouteille par'
+    # is the shortest route. Physical-label task.
+    # Farming absence proved to the batch's best standard: 0 for both SIRETs,
+    # full departement-21 paging (1,859/1,859, UA set), PLUS a POSITIVE CONTROL
+    # (a known-bio SIRET returns nbTotal 1) proving the zero is a true negative
+    # rather than the truncation bug. This control is now standard.
+    # 'Morgeot' is the registered singular; menu prints 'Les Morgeots'. Flagged
+    # as divergence, explicitly NOT called an error (no label image; French
+    # usage permits the colloquial plural).
+    # canonical 'tags' carries the US importer name 'Grand Cru Selections' as
+    # though it were a wine attribute.
+ "maison-chantereves":["Maison Chanterêves"],
+    # Ultramarine: GAP (0 exact, 0 substring; also 0 for heintz/keefer/michael
+    # mara). SUB-BAR ~45%, but a SILENCE case, not an absence case - and the
+    # distinction is worth keeping. The site is real and authenticated
+    # (Ultramarine Wines, LLC, Petaluma; three ultramarine*.com domains
+    # registered within 20 seconds of each other on 2013-12-12), yet has ZERO
+    # product pages and a 0-byte sitemap.xml. Six ✅ pages, exactly one of which
+    # carries substantive prose: two sentences.
+    # The score is almost entirely STATUTORY, which is the transferable lesson -
+    # with near-zero house material, four regulatory questions were still settled
+    # by enumeration: Sonoma Coast = 27 CFR 9.116 (eCFR title-27 structure API,
+    # 3,951 sections, 288 in Part 9); 4.39(m) vineyard designation = 95%;
+    # 4.25(e)(3)(ii) AVA = 85%; and !! 'Blanc de Blancs'/'Blanc de Noirs' are
+    # NOT TTB-regulated - 0 hits for either (and for 'blanc de') across all of
+    # Part 4 and the whole of title 27. They are customary terms only, so
+    # nothing on the label obliges the grape. The variety was NOT inferred from
+    # the style term for two of three rows.
+    # West Sonoma Coast (9.283, May 2022) POSTDATES the 2018 vintage - the two
+    # AVAs must not be conflated. 'Estate bottled' is legally impossible here
+    # (4.26: Petaluma winery, all three vineyards third-party owned).
+    # Michael Cruse is NOT named anywhere on the Ultramarine site; the only link
+    # is a shared address with Cruse Wine Company, LLC. Kept strictly separate,
+    # recorded as an open question, no Cruse material used.
+    # !! _parts.varietal is populated with STYLE terms ('blanc de blancs') that
+    # are not varieties and have no legal definition; appellation_display is
+    # likewise polluted ('Sonoma Coast Blanc de Noirs') while appellation splits
+    # correctly. Distinct from CDX-1 -> CODEX_TASKS.md.
+    # !! Producer robots.txt (Cloudflare Managed) disallows ClaudeBot/GPTBot by
+    # name and declares Content-Signal: search=yes, ai-train=no, use=reference.
+    # Logged as data, reference scope only, no bulk transcription. FIRST
+    # occurrence in the Research Layer - awaiting an Akio ruling before Phase 16.
+ "ultramarine":["Ultramarine"],
+    # Robert Moncuit: SUB-BAR ~55%. ✅ = 0, 📄 = 8 (archived pages of the estate's
+    # OWN former site), 🏛 = 12. The estate has no live website:
+    # champagnerobertmoncuit.com was genuinely theirs (Archive from 2003) but
+    # LAPSED and was re-registered 2021-01-22 - it is now a French recipe /
+    # kitchen-gadget content farm where Moncuit/Mesnil/Chardonnay appear 0 times.
+    # An importer still cites it as official. A lapsed-and-reoccupied producer
+    # domain is a new authenticity shape: authentic in Archive, hostile now.
+    # Canonical's Grand Cru IS legally correct here (AOC Champagne CdC, arrete
+    # 25 janvier 2024, Chap. Ier §II-b: 17 Marne communes may append grand cru;
+    # Le Mesnil-sur-Oger and Oger are both listed). Champagne grand cru is a
+    # COMMUNE-level mention grounded in usages locaux, not a climat
+    # classification - structurally unlike Burgundy. §IX-b authorises a lieu-dit
+    # cadastre on the label, which legitimises 'Les Chetillons'.
+    # !! But confidence 0.9 was again orthogonal to correctness: canonical stores
+    # dosage 'Brut Nature - 0 g/L' on records whose own name says EXTRA BRUT.
+    # EU 2019/33 Annex III makes these distinct categories (extra brut 0-6 g/L;
+    # brut nature <3 g/L AND no post-tirage addition). Grand Cru right, dosage
+    # wrong, in the same record.
+    # !! PROVENANCE, the generalisation of the Gonon finding: canonical's body
+    # text (350L oak, full malo, unfiltered, 80/20 Mesnil/Oger, 'five parcels
+    # 2 ha 1951-1987', tag 'Organic-leaning') maps VERBATIM onto the US importer
+    # Grand Cru Selections - and CONTRADICTS the estate's own archived material,
+    # which says cuves inox thermo-regulees with published dosages of 12/4/8 g/L
+    # and never mentions barrels. Canonical has no provenance/source-layer field,
+    # so importer marketing copy and producer statement sit at EQUAL WEIGHT.
+    # Organic settled against the importer: Agence Bio numeroBio 6858, Ecocert
+    # FR-BIO-01, datePremierEngagement 2011-06-13, but etatCertification ARRETEE
+    # / dateArret 2025-03-02. The importer's 'not formally certified' is wrong as
+    # history. The Ecocert certificate URL 404s (consistent with withdrawal), so
+    # the Gonon per-vintage-certificate route is CLOSED here.
+    # 'Les Chetillons' exists cadastrally but in the SINGULAR (DGFiP/Etalab,
+    # INSEE 51367: CHETILLON, CHETILLON DE HAUT). The lieu-dit is shared with
+    # Peters, Pierre Moncuit and Elise Bougy - and SCI LES CHETILLONS
+    # (SIREN 321102584) belongs to the PIERRE Moncuit side.
+    # Trap: TWO legally distinct 'Champagne Robert Moncuit'. Ours is the SCEV,
+    # SIREN 437740350, Le Mesnil-sur-Oger, gerant Pierre AMILLET. The other is
+    # EARL DU PETIT ORME (SIREN 400594313, Bergeres-les-Vertus) which runs
+    # champagne-robert-moncuit.com; discriminator is that Bergeres-les-Vertus is
+    # PREMIER cru only in the CdC.
+    # Neither OBP cuvee appears in the estate's own site across its whole
+    # archived life (2003-2020): that lineup was Cuvee Reserve Brut / Cuvee
+    # Reserve Extra Brut / Grande Cuvee / Millesime.
+ "robert-moncuit":["Robert Moncuit"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
