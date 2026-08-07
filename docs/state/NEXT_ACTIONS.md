@@ -12,7 +12,86 @@
 
 ---
 
-## 0. ⚠️ Batch 15 is closed — 6 of 6 written, but only 2 of 6 cleared the bar.
+## 0. ✅ Batch 16 is closed — 6 of 6 written, 4 of 6 cleared the bar, all four High.
+
+**The 3-bottle tier's last six**, approved explicitly by Akio (`D-2026-08-06-11`): **René Geoffroy,
+Paul Pillot, Gaston Chiquet, Darioush, Eyrie Vineyards, Kazumi**. Run at **2 concurrent agents**,
+Opus / Medium effort. **No cache existed for any of the six** — all were full research passes.
+Coverage **557 → 575 / 704 (79.1% → 81.7%)** across **96 dossiers**. Remaining: **86 producers /
+129 bottles**. Binding producer criterion: **96 / 182 (52.7%)**.
+
+✅ **Cleared: 4.** Kazumi ~86% / High, René Geoffroy ~86% / High, Darioush ~85% / High,
+Eyrie Vineyards ~80% / High.
+🔴 **Sub-bar: 2.** Gaston Chiquet ~55% / Low-Medium, Paul Pillot ~52% / Low-Medium — **different
+causes, and neither was padded.**
+
+✅ **This document predicted "a similar or worse clear rate than Batch 15". That was wrong** — 2/6
+became 4/6. **The driver is producer profile, not method**: three of the four that cleared are New
+World estates publishing per-vintage technical sheets, the same profile that carried Batches 9, 10
+and 14. **The warning about grower Champagne and small Burgundy was correct** — both sub-bar dossiers
+came from that half. Full detail in `CURRENT_STATE.md` §"Batch 16 notes".
+
+✅ **Both of Batch 15's escalated rulings are now closed by Akio** — `D-2026-08-06-12` (producer
+`robots.txt` `Disallow` is binding) and `D-2026-08-06-13` (a founder's social feed is supporting
+context only). 🔴 **No Akio ruling is outstanding on the Research Layer.**
+
+### 🔴 The findings that should shape Phase 17
+
+🔴🔴 **① The producer's own domain is not a single source of truth.** Batch 15 showed canonical can
+be wrong on rows the pipeline calls correct. **Batch 16 goes one layer upstream: four of six
+producers contradict *themselves* in their own official material.** The sharpest case is
+**Darioush** — its fact-sheet PDFs carry **hidden layers holding a different wine's data**, so text
+extraction of the Merlot sheet returns `100% Merlot` where **the visible face reads 84% Merlot +
+16% Malbec**. Geoffroy carries **7 internal contradictions**; Eyrie's link text names a **retired
+cuvée** the PDF does not use; Kazumi serves a **2022 bottle shot on the 2023 page**. Filed as
+`CDX-30`. 🔴 **Consequence for method: "verify canonical against the producer" is no longer
+sufficient on its own** — a value needs a *retrieval path*, and canonical still has no
+provenance-URL + retrieval-date field.
+
+🔴 **② `D-2026-08-06-12` has a measurable price, and Phase 17 will pay it again.** Chiquet's
+`Disallow: /` cost a dossier: **zero `✅` sources, ~55%**, while 35 PDFs — including the Spécial Club
+fiches techniques and an HVE certificate — were **visible by URL metadata alone**. ~86 producers
+remain and some fraction will carry the same directive. **Execution's recommendation, recorded and
+not acted on: approach blocked estates directly for materials rather than relax the ruling.**
+
+⚠️ **③ The absence route is now strong enough that a sub-bar dossier is still worth having.**
+Chiquet reached the floor-relevant answers **without reading a single producer page** — 🏛 proving
+cadastrally that `Vauzelle Terme` is in **Aÿ** (DGFiP commune `51030`, IGN parcel `510300000B1780`,
+7,550 m²), and 🏛 that the menu's **Grand Cru / Premier Cru split is legally correct** because the
+INAO mention attaches to the **harvest commune, not the producer's address**. **Positive controls
+are now standard and they caught a live producer falsehood**: Darioush's blanket "all sites are Fish
+Friendly Farming" is **refuted by the FFF register in both directions**.
+
+### Recommended Phase 17
+
+🔴 **The 3-bottle tier is exhausted. Every remaining producer holds 2 bottles or fewer**, so
+**selection by restaurant value stops separating candidates** — the tie-break must be **stated
+explicitly in the brief** rather than left implicit. This document flagged that this moment was
+coming at Kazumi ($605); it has now arrived in full.
+
+**The 2-bottle tier by restaurant value** (from `coverage.py`): **Sylvain Cathiard, Suenen, Soter,
+Philipponnat, Pascal Jolivet, Pascal Cotat, Marcel Juge, Marc Hébrart, Louis Liger-Belair,
+Leclerc Briant, Kistler Vineyards, Joseph Phelps, Domaine du Comte Liger-Bélair, Domaine Hubert Lamy,
+Georges Laval, Emmanuel Brochet, François Cotat, Dunn, Futo, Hudson …** — 86 producers, 129 bottles.
+
+⚠️ **Two selection cautions, from measured Batch 16 outcomes.**
+1. 🔴 **Profile predicts the clear rate better than value does.** New World estates with per-vintage
+   tech sheets cleared at 3/3 in this batch; grower Champagne and small Burgundy produced both
+   failures. **A batch drawn purely from the top of the value list would be Champagne-and-Burgundy
+   heavy and should be expected to clear at ~2/6.** Mixing profiles deliberately is the lever.
+2. ⚠️ **`Cotat` appears twice (Pascal and François)** — the **same surname-collision shape** as the
+   four Chassagne Pillots (`CDX-34`). **Research them in the same batch, or neither**, so the
+   distinction is drawn once with both sets of evidence in hand.
+
+📈 **Bottle coverage has crossed 80% (81.7%).** 🔴 **The binding producer criterion is 52.7% — the
+two now diverge by 29 points.** Akio has stated that Research >80% triggers parallel **Restaurant
+Beta Planning**. ⚠️ **Which figure that trigger refers to is still unconfirmed, and planning has NOT
+been started.** Under `D-2026-08-06-05` only the producer criterion is binding. **This needs one
+sentence from Akio before the trigger is treated as fired.**
+
+---
+
+## 0a. ⚠️ (Historical) Batch 15 is closed — 6 of 6 written, but only 2 of 6 cleared the bar.
 
 **Six 3-bottle producers, approved explicitly by Akio** (`D-2026-08-06-09`): **Eric Rodez,
 Lignier-Michelot, Pierre Gonon, Maison Chanterêves, Ultramarine, Robert Moncuit**. Run at
@@ -1053,4 +1132,12 @@ alcohol and disgorgement dates. Not attempted.
 
 ## Last Updated
 
-2026-08-06 (updated after Batch 12 close-out — the Bordeaux block, 8 of 8)
+2026-08-06 (updated after **Batch 16** close-out — **4 of 6 cleared the bar, all four High**;
+`D-2026-08-06-11`. Coverage **575 / 704 = 81.7%** across **96 dossiers**; producer criterion
+**96 / 182 = 52.7%**; remaining **86 producers / 129 bottles**. 🔴 **The 3-bottle tier is exhausted**
+— §0 records why value-based selection stops working from here and what should replace it.
+✅ **Both Batch 15 rulings closed** by `D-2026-08-06-12` and `-13`; no Akio ruling is outstanding on
+the Research Layer. 🔴 **One question remains open for Akio and it is not a research question**:
+which figure the >80% Restaurant Beta Planning trigger refers to — bottle coverage (81.7%, crossed)
+or the binding producer criterion (52.7%, not crossed). **Planning has not been started.**
+Earlier the same day: Batch 12 close-out — the Bordeaux block, 8 of 8)

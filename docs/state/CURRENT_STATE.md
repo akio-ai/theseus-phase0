@@ -48,26 +48,34 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 15 complete — 6 of 6 written, but only 2 of 6 cleared the bar.** Six 3-bottle
-producers approved explicitly by Akio (`D-2026-08-06-09`): **Eric Rodez, Lignier-Michelot,
-Pierre Gonon, Maison Chanterêves, Ultramarine, Robert Moncuit**. Run at **2 concurrent agents**,
-Medium effort. **No cache existed for any of the six** — all were full research passes.
+**Status: Batch 16 complete — 6 of 6 written, 4 of 6 cleared the bar.** The **3-bottle tier's last
+six**, approved explicitly by Akio (`D-2026-08-06-11`): **René Geoffroy, Paul Pillot, Gaston Chiquet,
+Darioush, Eyrie Vineyards, Kazumi**. Run at **2 concurrent agents**, Medium effort, Opus.
+**No cache existed for any of the six** — all were full research passes.
 
-🔴 **4 of 6 are sub-bar** (Gonon ~55%, Moncuit ~55%, Ultramarine ~45%, Chanterêves ~40%); only
-Eric Rodez and Lignier-Michelot cleared, both at ~72% / Medium-High. **This is the first batch
-since 11 to miss the bar, and the first ever to miss it by a majority.** It is *not* method drift:
-in every case the absence of producer-authored material was **proved** (RDAP on every plausible
-domain, Internet Archive CDX over full site history, sitemap enumeration, explicit `✅`/`📄`
-source counts). Per the Phase 15 execution policy a sub-bar dossier is **valid** when
-producer-authored material is demonstrably unavailable. **None was padded.**
+✅ **Cleared: 4.** Kazumi ~86% / High, René Geoffroy ~86% / High, Darioush ~85% / High,
+Eyrie Vineyards ~80% / High. **All four are Confidence High** — the clear rate recovered sharply
+from Batch 15, and `NEXT_ACTIONS.md`'s prediction of "a similar or worse clear rate" was **wrong**.
+🔴 **Sub-bar: 2.** Gaston Chiquet ~55% / Low-Medium, Paul Pillot ~52% / Low-Medium. Neither was
+padded, and the two failures have **completely different causes** — one is a policy cost, the other
+a proved absence.
 
-**Coverage: 557 / 704 bottles (79.1%) across 90 dossiers. Remaining: 92 producers / 147 bottles.**
-The binding producer criterion is **90 / 182 (49.5%)**.
+**Coverage: 575 / 704 bottles (81.7%) across 96 dossiers. Remaining: 86 producers / 129 bottles.**
+The binding producer criterion is **96 / 182 (52.7%)**.
+📈 **Bottle coverage has crossed 80%.** 🔴 **The producer criterion has not** — see the scorecard.
 
-🔴 **The batch's structural finding: `match_state` is orthogonal to correctness.** Half of these
-rows arrived **already resolved** — Chanterêves 3× `exact` / `1.0`, Moncuit 3× `alias` / `0.9` —
-and **canonical was wrong on two of them.** The resolved rows are not the safe column; they are
-the column where errors carry no flag. See §"Batch 15 notes" below.
+🔴 **The batch's structural finding: the producer's own domain is not a single source of truth.**
+Batch 15 established that canonical can be wrong on rows the pipeline calls correct. Batch 16 pushes
+the problem one layer back: **four of six producers contradict *themselves* in their own official
+material**, and in three cases a naive ingestion pass captures the wrong value —
+Geoffroy carries **7 internal contradictions** (a fiche whose own label line says `96 mois sur lattes`
+while its body says `Minimum 120 mois`; FR and EN pages of the same wine headed `2017` and `2016`);
+**Darioush's own fact-sheet PDFs carry hidden layers holding a *different wine's* data**, so text
+extraction of the Merlot sheet returns `100% Merlot` when the visible face reads **84% Merlot /
+16% Malbec**; Eyrie's download page link text names a **retired cuvée** the PDF itself does not use;
+Kazumi serves a **2022 bottle shot on the 2023 product page**. `CDX-27` covered canonical copying an
+importer. **This is different: the source *is* the producer and the value still is not determinable.**
+See §"Batch 16 notes" below.
 
 ---
 
@@ -85,7 +93,7 @@ maximum of 2. See §"Batch 12 notes" below.
 
 | # | Criterion | State | Measured |
 |---|---|---|---|
-| **1** | Every OBP producer has a dossier | 🔴 **49.5%** | **90 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6). **92 remain.** This — not the 79.1% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: the 4 sub-bar Batch 15 dossiers count here.** Bottle coverage crosses 80% mid-Batch-16; the producer criterion will still be near half |
+| **1** | Every OBP producer has a dossier | 🔴 **52.7%** | **96 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6). **86 remain.** This — not the 81.7% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: the 2 sub-bar Batch 16 dossiers count here.** 📈 **Bottle coverage has now crossed 80% while this figure sits at 52.7% — the two diverge by 29 points.** Under `D-2026-08-06-05` only this one is binding |
 | **2** | Every OBP bottle is linked to a producer | 🟡 **blocked only by ①** | All **704 / 704** rows carry a well-formed producer name (**0** null, **0** malformed). 550 carry a canonical producer id; the **154** that do not are a *canonical* gap, not a research gap — they include producers already dossiered (Pride Mountain 10, Grgich Hills 8, Ganevat 7, Pol Roger 6). Criterion 2 asks for a **producer**, so the **78** rows awaiting a physical label do **not** block it |
 | **3** | Every producer has a documented confidence level | 🟡 **documented, but NOT machine-readable** | Re-measured 2026-08-06 over all **90** dossiers. **85 / 90** carry a `## Confidence` section; **72 / 90** state `reached_70` somewhere. 🔴 **But only 14 / 90 parse with a strict line anchor (`^reached_70:`)** — **50** wrap it in bold (`**reached_70: …`), the remainder embed it in Japanese prose (`ドシエは \`reached_70: NO…`). **18 carry no `reached_70` at all** and **5 have no `## Confidence` section.** All six Batch 15 dossiers use the clean anchored form. ⚠️ **The block described as "machine-readable" is not reliably machine-readable**; any consumer must parse ≥3 shapes. **A formatting fix, not research** |
 
@@ -98,9 +106,9 @@ defect. See §"Batch 12 notes".
 
 | | |
 |---|---|
-| Dossiers | **90** — `research/producers/*.md` |
-| OBP coverage | **557 / 704 bottles (79.1%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18** |
-| Remaining | **92 producers / 147 bottles** |
+| Dossiers | **96** — `research/producers/*.md` |
+| OBP coverage | **575 / 704 bottles (81.7%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18** |
+| Remaining | **86 producers / 129 bottles** — 🔴 **the 3-bottle tier is exhausted; every remaining producer holds 2 bottles or fewer** |
 | Conflicts register | `research/canonical_conflicts/REGISTER.md` — 20 true conflicts, 54 false positives separated. **Batches 5–11 wrote no new entries.** Batch 8 proposes `C-6` and `P-8`; Batch 10 added evidence to `C-1`, `C-4`, `V-1`, `V-2`, `V-3`, `S-2`, **corrected the recorded impact of `P-2` downward** and left five unnumbered shapes; Batch 11 added evidence to `C-4`, `S-2`, `P-1` and **produced a counter-example to `D-2026-08-05-12`'s reading of `'NV'`**, leaving four further unnumbered shapes; **Batch 12 added evidence to `C-1`, `C-4`, `C-5`, `C-6`, `S-2`, `V-1`, `V-2`, `V-3`, proposes `P-9`, and leaves nine further unnumbered shapes** — all awaiting CTO adjudication, none written |
 | Canonical writes | **Zero.** Read-only throughout |
 
@@ -128,7 +136,8 @@ document use the recomputed basis.**
 | Batch 12 (8) | Château Margaux, Château d'Yquem, Château Mouton Rothschild, Château Latour, Château Haut-Brion, Château Giscours, Château Palmer, Château Cos d'Estournel — the Bordeaux block |
 | Batch 13 (2 of 6) | Krug, Ridge Vineyards — **stopped by a monthly spend limit**, not by a finding |
 | Batch 14 (6) | Dom Pérignon, Turley, Dominus Estate, Chappellet (Batch 13's remainder, the first two resumed from cache) + Château-Figeac, Promontory (added on restaurant value, `D-2026-08-06-07`) |
-| **Batch 15 (6)** | **Eric Rodez, Lignier-Michelot** (cleared, ~72%) **+ Pierre Gonon, Robert Moncuit, Ultramarine, Maison Chanterêves** (**sub-bar; absence of producer material proved, not padded**) — `D-2026-08-06-09` |
+| Batch 15 (6) | **Eric Rodez, Lignier-Michelot** (cleared, ~72%) **+ Pierre Gonon, Robert Moncuit, Ultramarine, Maison Chanterêves** (**sub-bar; absence of producer material proved, not padded**) — `D-2026-08-06-09` |
+| **Batch 16 (6)** | **Kazumi (~86%), René Geoffroy (~86%), Darioush (~85%), Eyrie Vineyards (~80%)** — all four **High** — **+ Gaston Chiquet (~55%, blocked by `robots.txt`), Paul Pillot (~52%, absence proved)**. **The 3-bottle tier's last six** — `D-2026-08-06-11` |
 
 **Batch 4 notes.** Two producers (Pride Mountain, Grgich Hills) had **no canonical producer record at
 all** — 18 OBP bottles were `producer_state = unresolved` purely for that reason. Both US dossiers
@@ -1245,6 +1254,160 @@ surrogate key for `V-1`/`CDX-8`, and Ridge's worked confirmation of `3f-10` — 
   than absent**. Not pursued — **whether a founder's social feed counts as producer-authored
   material is an Akio decision**, not an agent's.
 
+**Batch 16 notes (complete — 6 of 6 written; 4 of 6 cleared the bar).**
+- **Four cleared and all four are High** — Kazumi ~86%, René Geoffroy ~86%, Darioush ~85%, Eyrie
+  Vineyards ~80%. **Two are sub-bar** — Gaston Chiquet ~55%, Paul Pillot ~52%. **+18 bottles; the
+  estimate was exact.** Run at **2 concurrent agents** throughout. ✅ **`NEXT_ACTIONS.md` predicted
+  "a similar or worse clear rate than Batch 15" and that prediction was wrong** — the rate went from
+  2/6 to 4/6. The reason is not method: it is that **three of the four that cleared are New World
+  estates publishing per-vintage technical sheets**, the same profile that carried Batches 9, 10 and
+  14. **Grower Champagne and small Burgundy remain the weak profile**, exactly as warned — both
+  sub-bar dossiers came from that half.
+- 🔴🔴 **The dominant finding: the producer's own domain is not a single source of truth, and the
+  failure is machine-readable in three different ways.** This is one layer *behind* Batch 15's
+  finding (canonical wrong on rows the pipeline calls correct):
+  - 🔴 **Darioush is the sharpest and the most dangerous.** The producer's own fact-sheet PDFs carry
+    **hidden or duplicate layers containing a different wine's data**. Naive text extraction of the
+    **Merlot** sheet yields `100% Merlot`; the **visible face reads 84% Merlot + 16% Malbec**. The
+    Cabernet sheet extracts to `76% CS, 20% Merlot, 2% Malbec, 2% Petit Verdot / Limited Library
+    Release`. **An ingestion pipeline reading these PDFs would store a legally different wine.**
+  - 🔴 **René Geoffroy carries seven internal contradictions on its own domain.** The Terre 2015
+    label line says `96 mois sur lattes` while the same PDF's body says `Minimum 120 mois`; the live
+    FR page says `Millésime 2017` and the live EN page says `Vintage 2016` with **all other fields
+    identical**; the Terre 2012 page carries **three different years and two bottle counts**; and
+    Volupté's stated vine age *decreases* 35→30 over five years.
+  - ⚠️ **Eyrie's link text is not its product name** — `download.shtml` labels a PDF
+    "2017 Pinot gris **Original Vines**" while the document's own heading reads `Pinot gris The
+    eyrie`. **A crawler trusting anchor text over document content ingests a retired cuvée name.**
+  - ⚠️ **Kazumi serves the wrong vintage's bottle shot** — the 2023 and 2022 Cabernet pages share one
+    image whose label reads **2022**. **Any label-reading pipeline must OCR the year off the image
+    and reconcile it against the page.**
+  🔴 **`CDX-27` recorded canonical copying importer marketing copy. This is a different problem: the
+  source *is* the producer and the value still is not determinable.** Filed as `CDX-30`.
+- 🔴🔴 **`robots.txt` cost a dossier, and the cost is measurable.** `gastonchiquet.com/robots.txt`
+  is 78 bytes — `User-agent: *` / `Disallow: /` (HTTP 200, `Microsoft-IIS/10.0`, `Last-Modified:
+  2022-10-26`). Under `D-2026-08-06-12` this is binding, so **not one page, image or PDF on the
+  producer domain was fetched and the dossier carries zero `✅` sources.** 🔴 **The material
+  demonstrably exists**: 35 PDFs were indexed on that domain by URL metadata alone, including the
+  Spécial Club fiches techniques (`FR SC13.pdf`, `FR_7_SC14.pdf`, `GB FT SC11.pdf`) and
+  `Certificat HVE Niveau 3 2015 Champagne Gaston Chiquet.pdf`. ✅ **Execution also declined to launder
+  the block through the Internet Archive** — CDX **URL metadata only**, no archived bodies. ⚠️ **The
+  file is plausibly a 2022 IIS migration leftover rather than an intentional AI refusal** (it
+  declares a `Sitemap:` while disallowing everything), which is precisely why the *policy* question
+  and the *intent* question must be kept apart. **Recommendation recorded: approach the estate for
+  materials rather than relax the ruling.**
+- ✅ **The absence route worked without a single producer page, and produced the batch's best
+  register work.** Chiquet was still settled on the questions that matter to the floor:
+  🏛 **`Vauzelle Terme` is in Aÿ, proved cadastrally** — DGFiP/Etalab commune `51030` holds
+  `VAUZELLE`, `VAUZELLE TERME` and `VAUZELLE CROHAU`; IGN apicarto returns parcel `510300000B1780`,
+  7,550 m², `nom_com: Aÿ-Champagne`; the name is **absent** from Dizy, Mareuil-sur-Aÿ and Bisseuil,
+  each of which has its own file. 🏛 **And the menu's Grand Cru / Premier Cru split is legally
+  correct**: the INAO cahier des charges lists **Ay** among the 17 grand cru communes (§I-II-b) and
+  **Dizy, Hautvillers, Mareuil-sur-Ay** as premier cru only (§I-II-c). 🔴 **The decisive nuance is
+  that the mention attaches to the *harvest commune*, not the producer's address** — so Dizy-based
+  Chiquet may lawfully print `Grand Cru` on an Aÿ wine.
+- 🔴 **Paul Pillot is the 7th distinct shape of "the producer publishes nothing", and the first that
+  is unrecoverable in principle.** 🏛 `domainepaulpillot.com` has been **continuously renewed for 21
+  years** (registered 2005-05-18, expires 2027-05-18, last updated 2026-04-17) and runs **live
+  Microsoft 365 mail** (`MX → …mail.protection.outlook.com`, `SPF -all`, `MS=` tenant token) — while
+  every HTTP path returns **404** from an OVH `Site not installed` page. **The estate pays for the
+  domain, uses it for business mail, and has not republished a website since 2015.** 🔴 **Worse, the
+  old site was Flash**: the 2015 HTML embeds a single 900×550 object and carries no body text, and
+  the sub-files holding the actual content (`tonton/lesvinsen.swf` …) were **never captured by the
+  Internet Archive at all** — a CDX sweep covering the whole domain (316 rows, down to `favicon.ico`)
+  returns **0** for `tonton/`. **The content is unrecoverable by any route.**
+- ✅ **Positive controls are now standard practice and they earned their keep.** Pillot's organic
+  absence was proved **three independent ways** — Agence Bio by SIRET (0), by name (0), plus SIRENE's
+  `est_bio: false` / `liste_id_bio: null` — and the query's validity was demonstrated by the *same*
+  query returning **three other Chassagne Pillot estates** and **23 neighbouring domaines**. Chiquet,
+  Darioush, Eyrie and Kazumi all did likewise (Demeter USA 185 members A–Z, LIVE 285, Salmon-Safe
+  full list, Napa Green 164, Fish Friendly Farming 248+253 by watershed). 🔴 **Darioush is why this
+  matters**: its blanket claim that *"All sites are deemed Bee Friendly and Fish Friendly Farming"*
+  is **refuted by the FFF register** — only 3 of its 5 vineyards are listed — while the register
+  **also lists two the producer's own page omits**. The contradiction runs in **both directions**.
+- 🔴 **Two OBP rows are the same wine under two names, eight years apart, and the menu cannot show
+  it.** Eyrie's **`Original Vines` is the pre-2017 name of `The Eyrie`** — rows 2 ($280, 2022) and 3
+  ($400, 2014) are the identical 7-acre 1965–74 planting across a **completed rename**. `CDX-19`
+  recorded a rename *in progress* (Billecart); this is a rename **already finished**, with both names
+  live on the same list. The 2015/2016 sheets exist in neither the live site nor the archive, so the
+  boundary is fixable only to 2014→2017.
+- 🔴 **`Signature` is printed on none of Darioush's three labels.** Producer bottle shots read
+  `DARIŌUSH` + `Napa Valley Cabernet Sauvignon` / `Chardonnay` / `Merlot`; 🏛 **37 TTB COLAs** under
+  permit `BW-CA-6165` contain **zero** `SIGNATURE` fanciful names. It is a **range spanning 8
+  varietals across two appellations** — `Signature Pinot Noir, Russian River Valley` and a Viognier
+  from **Los Carneros (Sonoma)** put it outside Napa entirely. ✅ **And the menu is not the defective
+  side**: `Napa Valley <varietal>` is the literal label line, and 🏛 27 CFR §4.23(a) **requires** an
+  appellation when a varietal is the type designation. A **Montelena-type clean result**. ⚠️ One real
+  finding underneath: the **Merlot is 84% Merlot + 16% Malbec** — lawful under §4.23(b) with 9 points
+  of margin, but **not** the 100% varietal a reader would assume.
+- 🔴 **Kazumi's Koshu is the batch's hardest single question, and it was left open in both
+  directions.** 🏛 The full text of **27 CFR §4.91** was retrieved: `Koshu` appears **0 times** in the
+  approved grape-variety list. 🏛 **Three APPROVED COLAs nonetheless carry `Grape Varietal(s) =
+  Koshu`.** §4.93 provides a petition route but the record of one could not be reached. **No claim of
+  illegality and no claim of listing was made.** 🏛 **UC Davis FPS corroborates the variety** —
+  *V. vinifera*, Japan, traced to material sent to Davis in **1927** (USDA P.I. 80039), virus-cleaned
+  2009 — and its **berry colour `Rose`** explains why one Koshu COLA is classed `TABLE RED WINE`.
+- 🔴 **`Skellenger Lane` *is* the Oakville AVA boundary.** 🏛 27 CFR §9.134(c)(1) begins the boundary
+  at Silverado Trail × Skellenger Lane and runs it ~1.7 miles along that road — the same regulation
+  that carries the 500-foot contour Batch 9 hit at Harlan. **The vineyard sits on the AVA's northern
+  edge, and which side it falls on was deliberately not decided.** ✅ The appellation is nonetheless
+  safe on this row: `Skellenger Vineyard` and `OAKVILLE, NAPA VALLEY` are **both printed on the
+  label**, so unlike Batch 9's `Ark` the menu, the label and the producer's text agree.
+- 🔴 **Kazumi's permit holder changed twice, and the producer's site never says so.** 🏛 COLA history:
+  `CROSBY ROAMANN, LLC` (2016) → `WINE FOUNDRY, VIGNETTE WINERY, LLC` (2017–2022) → **`Kazumi Wines
+  LLC` (2024–2026)**, all at 45 Enterprise Ct, Napa. **Wines before 2024 were made under other
+  companies' permits**; `Wine Foundry` and `estate` both occur **0 times** across the producer's 17
+  pages. ✅ **Unlike Hundred Acre, no foreign brand contaminates the filings** — all 18 COLAs are
+  `KAZUMI`, so the *producer attribution itself is sound* for all three rows. The open question is
+  **producer vs winery-of-record**, and it is a schema question, not a research one.
+- ⚠️ **`CDX-21` survived its counter-example, and is now better specified.** Chiquet **is** on the
+  Club Trésors roster (25 members, all enumerated) where Moussé was **not** — so the Batch 10 finding
+  does not generalise. **But the Club's own words settle the category**: `Spécial Club` is a
+  **"label"**, `Exclusivement réservée à ses membres`, requiring **two blind tastings by a jury of
+  five oenologists with unanimous approval**, and identified by a **dedicated bottle shape** bearing
+  the Club's blason. **It is a collective designation, not a producer's cuvée name** — which is
+  exactly what `CDX-21` asks. ⚠️ Canonical embeds `Special Club` in **12 record names**, and **4 of
+  those producers are not on the current roster**.
+- 🔴 **The 4-estate surname trap in Chassagne-Montrachet.** 🏛 **Four independent Pillot estates** —
+  `Domaine Paul Pillot` (SIREN 491417333), `Jean-Marc & Antonin Pillot`, `Fernand & Laurent Pillot`,
+  `Lamy-Pillot` — **different SIRETs, different addresses, all claiming 1er crus, with overlapping
+  climats.** `Clos Saint-Jean` is held by several of them **and by Batch 8's Michel Niellon**.
+  🔴 **Counting coverage or matching by surname substring would collapse four estates into one, or
+  inflate one into four** — the Batch 10 `Leflaive` defect (16 substring hits, 7 correct) recurring
+  in surname form. **This is why `coverage.py` keys on explicit hand-verified names.**
+- ⚠️ **Normalisation shapes recurred, and one gained producer-side proof.** OBP `Charmois` ⇄ INAO
+  `Le Charmois` is the **4th** leading-article instance (after de Montille, Ramonet, Armand Heitz).
+  OBP `Clos Saint Jean` ⇄ INAO `Clos Saint-Jean` is the **2nd** on the identical string (Niellon was
+  the 1st) — 🔴 **but this time the producer's own 2015 text writes it hyphenated**, so "the menu
+  dropped the hyphen" can be asserted **from producer-derived evidence**, which Niellon could not do.
+- ⚠️ **An off-by-one in the matcher's own evidence string, independently measured by three agents.**
+  Every `evidence` line reads `canonical 384 生産者`; the 928-record export yields **383** distinct
+  non-empty `producer` values with **0** empty. Cause not investigated (rule 10). Small, but it means
+  **the matcher's producer universe and the export do not agree**, and no coverage claim should quote
+  the 384.
+- ⚠️ **Two site-authenticity notes.** ✅ **Chiquet's site was authenticated without being read** —
+  Club Trésors reciprocally links `gastonchiquet.com` and lists an address and phone matching SIRENE
+  exactly, and RDAP shows 25 years of continuous French registration. ⚠️ **A new hostile shape:
+  `clubtresors.com` serves a *polite* `robots.txt`** (`Allow: /`, plus an `LLM-Policy: /llms.txt`)
+  whose entire sitemap is one URL — a **GoDaddy parking page**. **Accessible, well-mannered and
+  empty** is the worst shape for an automated collector; the real site is
+  `clubtresorsdechampagne.com`. ✅ Kazumi's common-given-name risk was neutralised by a **federal**
+  record (`Kazumi Wines LLC` at the site's own legal address); four look-alike domains were RDAP-
+  probed and all were unregistered. **Zero look-alike sites were adopted in this batch.**
+- ⚠️ **Registry availability remains unstable and nothing was bypassed.** TTB COLA was **fully open**
+  for Darioush (37 records) and Kazumi (18) and **CAPTCHA-gated** for Eyrie; Oregon SoS
+  **CAPTCHA-gated**; California SoS returned **Incapsula 403** for both Napa producers; USDA Organic
+  INTEGRITY was a **Blazor Server SPA** — reproducing the Batch 9 failure exactly, so it is now a
+  known-unreadable route rather than a per-agent problem. **No challenge was circumvented in any
+  case**, and each is recorded as unavailable rather than substituted with a merchant source.
+  ⚠️ Internet Archive returned **429** during Pillot's re-verification — **a rate-limit is not a
+  negative result**, and the dossier says so.
+- ⚠️ **A brief error was caught and corrected by execution.** This orchestration's Eyrie brief stated
+  the Dundee Hills AVA as 27 CFR **§9.202**; it is **§9.180** (§9.202 is Eola-Amity Hills). The agent
+  verified against eCFR rather than accepting the brief. **Recorded because the previous batches'
+  pushback pattern — three agents contradicting a briefing premise — is the reason this layer is
+  trusted.**
+
 Governing workflow: fixed template, **70% completeness bar**, four evidence layers never mixed
 (verified fact / source-derived / Akio's insight / unresolved), `## Akio's Insight` is
 **Akio-only and never written or rewritten by anyone else**, official sources only
@@ -1392,10 +1555,18 @@ Everything below is **waiting on Akio**, not on execution capacity. See
 
 ## Last Updated
 
-2026-08-06 (updated after **Batch 15** — 6 of 6 written, **only 2 of 6 cleared the bar**;
-`D-2026-08-06-09`. Coverage **557 / 704 = 79.1%** across **90 dossiers**; producer criterion
-**90 / 182 = 49.5%**. Figures recomputed with `research/producers/coverage.py`, not carried over
-from memory. 🔴 **Two open Akio rulings created by this batch**: the producer-`robots.txt`
-`Disallow` question, and whether a founder's social feed counts as producer-authored material.
-Earlier the same day: **Batch 14** — 6 of 6 cleared; `D-2026-08-06-07`; coverage 539 / 704 = 76.6%
-across 84 dossiers)
+2026-08-06 (updated after **Batch 16** — 6 of 6 written, **4 of 6 cleared the bar, all four High**;
+`D-2026-08-06-11`. Coverage **575 / 704 = 81.7%** across **96 dossiers**; producer criterion
+**96 / 182 = 52.7%**; remaining **86 producers / 129 bottles**. Figures recomputed with
+`research/producers/coverage.py`, not carried over from memory.
+✅ **Batch 15's two open rulings are now closed by Akio** — `D-2026-08-06-12` (producer `robots.txt`
+`Disallow` is **binding**; record the producer as unavailable and continue) and `D-2026-08-06-13`
+(a founder's social feed is **supporting context only, never primary evidence**). 🔴 **`-12` cost a
+dossier immediately**: Gaston Chiquet's domain serves `Disallow: /`, so its dossier carries **zero**
+producer-domain sources.
+📈 **Bottle coverage has crossed 80%**, which Akio named as the Restaurant Beta Planning trigger —
+🔴 **but the binding producer criterion is 52.7%, and the two figures now diverge by 29 points.
+Which figure the trigger refers to is still unconfirmed, and planning has NOT been started.**
+🔴 **The 3-bottle tier is exhausted; every remaining producer holds 2 bottles or fewer.**
+Earlier the same day: **Batch 15** — 2 of 6 cleared; `D-2026-08-06-09`; coverage 557 / 704 = 79.1%
+across 90 dossiers. **Batch 14** — 6 of 6 cleared; `D-2026-08-06-07`; 539 / 704 = 76.6% across 84)

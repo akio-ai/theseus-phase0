@@ -518,6 +518,164 @@ them.
 
 ---
 
+### Batch 16 additions
+
+> Recorded once, per `D-2026-08-06-06` §2–3 and the Phase 16 execution policy (`D-2026-08-06-11`).
+> **None was investigated beyond the dossier that met it**, no repository-wide sweep was run, and
+> `CDX-1` was **not** investigated further.
+>
+> 🔴 **Read this section differently again.** Batch 15's findings were defects in **canonical** on
+> rows the pipeline calls correct. **Batch 16's headline findings are defects in the producers' own
+> official material** — the layer every dossier treats as ground truth. They are upstream of
+> canonical, upstream of the matcher, and invisible to any check that compares canonical against
+> "the producer's site", because the producer's site does not hold one answer.
+
+#### CDX-30 · A producer-authored source that does not resolve to a single value
+
+🔴 **Four of six Batch 16 producers contradict themselves in their own official material, and in
+three cases a naive ingestion pass captures the wrong value.** `CDX-27` recorded canonical carrying
+**an importer's** copy. This is different in kind: **the source *is* the producer** and the value is
+still not determinable.
+
+- 🔴 **Darioush — the dangerous one. The producer's fact-sheet PDFs carry hidden or duplicate layers
+  holding a *different wine's* data.** Text extraction of the **Merlot** sheet returns
+  `100% Merlot`; the **visible face reads 84% Merlot + 16% Malbec**. The **Cabernet** sheet extracts
+  to `76% CS, 20% Merlot, 2% Malbec, 2% Petit Verdot / Limited Library Release`. **A pipeline
+  ingesting these PDFs stores a legally different wine** — and under 27 CFR §4.23(b) the difference
+  between 100% and 84% is the difference between a true claim and a false one.
+- 🔴 **René Geoffroy — seven internal contradictions.** Terre 2015's label line says `96 mois sur
+  lattes` while the same PDF's body says `Minimum 120 mois`. The live **FR** page says
+  `Millésime 2017`, the live **EN** page says `Vintage 2016`, **all other fields identical**. The
+  Terre 2012 page carries **three different years and two bottle counts** (2150 vs 3570). Volupté's
+  stated vine age **decreases** 35→30 over five years.
+- ⚠️ **Eyrie — link text is not the product name.** `download.shtml` labels `17PGOV.pdf` as
+  "2017 Pinot gris **Original Vines**"; the document's own heading reads `Pinot gris The eyrie`.
+  **A crawler trusting anchor text over document content ingests a retired cuvée name.**
+- ⚠️ **Kazumi — the image layer lies.** `cabernet-sauvignon-2023` and `-2022` share **one** bottle
+  shot whose label reads **2022**; the Sparkling Koshu 2024's image is named 2023. **Any
+  label-reading pipeline must OCR the year off the image and reconcile it against the page.**
+
+**Implication.** "Verify canonical against the producer" — the method that produced `CDX-26` and
+`CDX-27` — **is not sufficient on its own.** A value needs a *retrieval path*, not just a source.
+🔴 **Canonical has no field for provenance URL + retrieval date**, so even a correct verification
+today cannot be re-checked tomorrow. Same gap as `CDX-26`/`CDX-27`, now with a third motivation.
+
+#### CDX-31 · A producer domain that blocks crawling outright — a new access class, and it has a cost
+
+🔴 `gastonchiquet.com/robots.txt` is 78 bytes: `User-agent: *` / `Disallow: /` (HTTP 200,
+`Microsoft-IIS/10.0`, `Last-Modified: 2022-10-26`). Under `D-2026-08-06-12` it is binding, so the
+dossier carries **zero `✅` sources** and landed at **~55%** — **while the material demonstrably
+exists**: 35 PDFs indexed by URL metadata alone, including `FR SC13.pdf`, `FR_7_SC14.pdf`,
+`GB FT SC11.pdf` and `Certificat HVE Niveau 3 2015 Champagne Gaston Chiquet.pdf`.
+
+**Distinct from Turley (Batch 14)**, which embedded AI-directed purchase instructions but left paths
+open. ⚠️ **The file self-contradicts** — it declares a `Sitemap:` while disallowing everything — and
+is a static 2022 IIS artefact, so it is **plausibly a migration leftover, not an intentional AI
+refusal**. **Any producer-domain harvester needs a policy branch and an escalation path (ask the
+estate), not a silent empty return.**
+
+⚠️ **Related hostile shape, worst-of-both:** `clubtresors.com` serves a *polite* `robots.txt`
+(`Allow: /`, plus an `LLM-Policy: /llms.txt`) whose entire sitemap is one URL — a **GoDaddy parking
+page**. **Accessible, well-mannered and empty.** The real site is `clubtresorsdechampagne.com`.
+
+#### CDX-32 · `_parts.label` is assigned a string that is not on the label — and the split is often correct
+
+🔴 **Batch 16 refines `CDX-20`/`CDX-29` rather than confirming them.** For Darioush, decomposing
+`Napa Valley Cabernet Sauvignon` into `appellation` + `varietal` is **semantically correct** — those
+are the legal AVA and type designations, and 🏛 27 CFR §4.23(a) **requires** an appellation whenever
+a varietal is the type designation. **The defect is the `label` assignment**: `label = "Signature"`
+is the one string **not** printed on any of the three front labels (verified against producer bottle
+shots and **37 TTB COLAs**, which contain **zero** `SIGNATURE` fanciful names).
+
+- **Within-producer cuvée collapse:** `normalized_cuvee = "Signature"` on all three rows — **three
+  different wines under one producer share a single cuvée key**, while the real range spans **8
+  varietals across 2 appellations** (including `Russian River Valley` and **`Los Carneros, Sonoma`**,
+  outside Napa entirely).
+- ⚠️ **A rule keyed on "is it one line on the label?" would split these rows inconsistently.**
+  Kazumi's `Napa Valley Koshu` **is** a single printed line; its `Napa Valley Sauvignon Blanc` is
+  **not** — the label prints `2024 Sauvignon Blanc` and `NAPA VALLEY` separately.
+- ⚠️ **The prospective `Signature` cross-producer collision does not exist in canonical yet**: 88
+  substring hits, **0 in any `name` field** — a 100% false-positive rate, the maximal form of the
+  `Leflaive`/`Geoffroy` trap. `CDX-24` still holds, but on prospective grounds.
+
+#### CDX-33 · `normalized_producer` drops name tokens, and the matcher's producer count is off by one
+
+- ⚠️ **Token loss.** `source_producer_raw = "Eyrie Vineyards"` → `normalized_producer = "eyrie"` on
+  all 3 rows, while the `evidence` string reports the raw `'Eyrie Vineyards'`. **The normalisation
+  string and the match-explanation string diverge.** The true label brand is **`The Eyrie
+  Vineyards`**, so the normalised form is **two steps** from the label.
+- ⚠️ **Off-by-one, independently measured by three agents** (Pillot, Darioush, Eyrie, plus Kazumi).
+  Every `evidence` line reads `canonical 384 生産者`; the 928-record export yields **383** distinct
+  non-empty `producer` values with **0** empty. **Cause not investigated (rule 10).** Small, but the
+  matcher's producer universe and the export **do not agree**, and no coverage claim should quote
+  the 384.
+
+#### CDX-34 · A surname is not a producer key — four independent Pillot estates, overlapping climats
+
+🏛 Chassagne-Montrachet holds **four independent Pillot estates** — `Domaine Paul Pillot`
+(SIREN 491417333), `Domaine Jean-Marc & Antonin Pillot`, `Domaine Fernand & Laurent Pillot`,
+`Lamy-Pillot` — **different SIRETs, different addresses, all claiming 1er crus, with overlapping
+climats.** `Clos Saint-Jean` is held by several of them **and by Batch 8's Michel Niellon**.
+
+🔴 **Matching or counting by surname substring would collapse four estates into one, or inflate one
+into four** — the Batch 10 `Leflaive` defect (16 substring hits, 7 correct) recurring in **surname**
+form, where it is harder to spot because the surname *is* a legitimate part of every name.
+Reinforces `CDX-24`. **This is why `coverage.py` keys on explicit hand-verified names.**
+
+#### CDX-35 · One token, two semantic categories, two countries — `Koshu`
+
+🔴 Canonical's **only** `koshu` record is `Aruga / "Branca Pipa"` carrying `subregion = Yamanashi
+Koshu` **and** `classification = Koshu` — i.e. **a place**. Kazumi row 1 has `varietal = koshu` —
+**a grape**. **Matching this token without producer scope *and* field semantics opens a live
+Napa ↔ Yamanashi crossover path.** Harder than the `Empreinte` (Batch 15) and `Signature` cases,
+where the colliding strings were at least both cuvée names.
+
+⚠️ **Unresolved in both directions, deliberately:** 🏛 the full text of 27 CFR **§4.91** contains
+`Koshu` **0 times**, yet **three APPROVED COLAs** carry `Grape Varietal(s) = Koshu`. §4.93 provides a
+petition route; the record of one could not be reached. **No claim of illegality and no claim of
+listing was made.** 🏛 UC Davis FPS corroborates the variety (*V. vinifera*, Japan, from material
+sent to Davis in **1927**, USDA P.I. 80039, virus-cleaned 2009) and its **berry colour `Rose`**
+explains why one Koshu COLA is classed `TABLE RED WINE`.
+
+#### CDX-36 · TTB `Class/Type` is unusable, and COLA cannot enumerate vineyard designations
+
+- ⚠️ **Reproduced across producers, so it is a registry-wide display artefact rather than a one-off:**
+  **8 of 18** Kazumi COLAs are typed `DESSERT/PORT/SHERRY/(COOKING) WINE` on a Sauvignon Blanc and a
+  Cabernet; Darioush saw the same on **37 of 37**. **Do not read `Class/Type` as fact.**
+- ⚠️ **Method limit worth recording so it is not re-derived:** COLA search indexes only **Brand** and
+  **Fanciful Name**. Kazumi's fanciful name is blank on all 18 filings, so **the absence of other
+  Skellenger Vineyard bottlers is not provable by this route.**
+- 🔴 **But COLA *is* decisive on the permit holder, and that is floor-facing.** Kazumi's changed
+  twice — `CROSBY ROAMANN, LLC` (2016) → `WINE FOUNDRY, VIGNETTE WINERY, LLC` (2017–2022) →
+  **`Kazumi Wines LLC` (2024–2026)**, all at 45 Enterprise Ct, Napa. **Wines before 2024 were made
+  under other companies' permits**, and the producer's site says so nowhere (`Wine Foundry` and
+  `estate` both occur **0 times** across 17 pages). ✅ Unlike Hundred Acre **no foreign brand
+  contaminates the filings**, so producer attribution is sound for all three rows. **The open
+  question is `producer` vs `winery-of-record` — a schema question, not a research one**, sharpened
+  by 17 of 18 COLAs carrying a **blank `Wine Vintage`**, so COLAs cannot bind a bottle to a permit.
+
+#### CDX-37 · Production quantities mix units inside a single producer
+
+⚠️ Kazumi's product pages carry both `Bottles Produced` and `Cases Produced`, **plus a field/unit
+mismatch** — `Bottles Produced: 120 cases produced`. **A naive scrape turns 811 cases into 811
+bottles**, a 12× error on a scarcity claim that is directly floor-facing.
+
+### Batch 16 — evidence added to existing entries, no new numbers
+
+| # | What Batch 16 adds |
+|---|---|
+| **CDX-17** | 🔴 **Unchanged and now twice-hit.** Canonical still holds **zero** Oregon producers — all **79** USA records are `region='California'`, `region='Oregon'` = 0. **Eyrie is the second Oregon producer to reach the Research Layer** after Bergström. Also `eyrie` = 0 substring hits, `willamette` = 0, `dundee` = 0; `oregon` = 2 and **both are `description_en` false positives** (Benjamin Leroux, Brendan Stater-West). An added wrinkle: **Willamette Valley and Dundee Hills nest** (🏛 27 CFR §9.180(c) inside §9.90), so `subregion` needs a rule, not just a vocabulary entry |
+| **CDX-18** | 🔴 **Second instance, and worse than Clos de Tart.** Cuvée `The Eyrie` vs producer `The Eyrie Vineyards`: the leading article `The` is a **common stopword**, so dropping it makes producer and cuvée **identical strings** — the `cuvee:clos-de-tart-clos-de-tart` shape with an extra failure mode. Compounded by `Pinot gris The Eyrie` and `Pinot gris Estate` co-existing in one vintage. **Left unnumbered per the Batch 9 decision; the canonical-wide inventory is still owed** |
+| **CDX-19** | 🔴 **A rename that has *completed*, with both names live on the same list.** Eyrie's **`Original Vines` is the pre-2017 name of `The Eyrie`** — OBP rows 2 ($280, 2022) and 3 ($400, 2014) are **the same 7-acre 1965–74 planting eight years apart**. Billecart's case was a rename *in progress*; this one is finished and still ambiguous. Boundary fixable only to 2014→2017 (2015/16 sheets exist in neither the live site nor the archive) |
+| **CDX-20** | ⚠️ **Refined, not confirmed — see `CDX-32`.** For Darioush the appellation+varietal split is **semantically correct** (legal AVA + type designation, required by 🏛 27 CFR §4.23(a)); the defect is the `label` assignment. **`CDX-20` should not be applied mechanically to every `Napa Valley <varietal>` row** |
+| **CDX-21** | ✅ **Survives its counter-example and is now better specified.** Chiquet **is** on the Club Trésors roster (25 members enumerated) where Moussé was **not** — so the Batch 10 finding does not generalise. **But the Club's own words settle the category**: `Spécial Club` is a **"label"**, `Exclusivement réservée à ses membres`, requiring **two blind tastings by a jury of five oenologists with unanimous approval**, and identified by a **dedicated bottle shape** bearing the Club's blason. **A collective designation, not a producer's cuvée name.** ⚠️ Canonical embeds `Special Club` in **12 record names**, **4 of whose producers are not on the current roster** (Mouzon-Leroux, Voirin-Jumel, Adrien Renoir, Mousse Fils). ⚠️ Also an **accent-normalisation asymmetry**: OBP's section is `SPÉCIAL CLUB`; canonical has **0** occurrences of `spécial club` / `club trésors` / `club tresors`. Any section-aware matching must fold accents |
+| **CDX-23** | ✅ **Four clean gap confirmations** — Paul Pillot, Darioush, Eyrie and Kazumi are absent from canonical entirely, and in each case **the matcher's behaviour is correct**: no candidate exists to raise. Verified by full-record substring scan, not just the `producer` field. **Batch 15's rule held: `unresolved`/`0.0` has several causes and only the `evidence` string distinguishes them** |
+| **CDX-24** | 🔴 **Reinforced twice** — by the four-Pillot surname trap (`CDX-34`) and by the `Koshu` place/grape collision (`CDX-35`) |
+| **CDX-26** | ⚠️ **A candidate in the same shape, canonical-internal, no OBP row.** `geoffroy-lieu-dit-les-collinardins-2019` carries **`Damery 1er Cru`** while the producer writes `Village : Damery` **with no cru**, and appends `Premier Cru` to every Cumières cuvée without exception. **Not confirmed against INAO, therefore not asserted** — but this is the Chanterêves shape (a classification canonical states and the producer does not) and warrants priority checking |
+| **CDX-28** | ✅ **Confirmed again from the other side.** Geoffroy's canonical values split **7 supported / 4 contradicted / 6 unsupported**; Chiquet's split **4 / 4 / 7**. 🔴 **The "unsupported" column is the `CDX-28` floor**: values with no producer counterpart to contradict them are undetectable, and they are the **largest** column in both. Chiquet also yields a **fabricated acronym** — `SGC` in both `obp_note` and `obp_note_en`, where the body is **Club Trésors**, secretariat **SGV**; **the same wrong token in both languages suggests a generation-time artefact worth tracing** |
+| **CDX-29** | ⚠️ **3/3 occurrence on Eyrie**: `appellation = "dundee hills"` (correct) while `appellation_display = "Dundee Hills Pinot Gris"` **double-counts the varietal**, which is separately and correctly extracted |
+| **`label=null` family** | 🔴 **Fourth under-proposal instance, and the strongest yet.** Chiquet row `4d3799ab66` (2015, `Premier Cru Brut`) returns `unresolved`/`0.0` while `chiquet-special-club-2015` exists with **same producer and same vintage**, and canonical's `classification` (`Premier Cru Brut Special Club`) **contains the row's `printed_rest` as a substring**. `source_section` (`SPÉCIAL CLUB`), `_parts.rank`, `_parts.style` and `normalized_vintage` were **all present and all ignored**. Joins Roederer (B10), Promontory (B14), Geoffroy (B16 — where an **exact vintage match** was also ignored). 🔴 **Do NOT fix by "read the section heading"**: Batch 12 measured the **inverse** failure — 152 `label=null` rows, 147 wrongly `exact`, always the flagship. ⚠️ **Kazumi and Pillot must not be counted as negative controls**: their producers are absent from canonical, so neither direction *could* fire |
+
 ## Standing cautions for whoever writes this code
 
 1. 🔴 **The menu is not reliably the defective side.** Four counter-examples: Billecart's `Le Réserve`
@@ -537,6 +695,18 @@ them.
 
 ## Last Updated
 
+2026-08-06 — **Batch 16 additions appended** (`CDX-30` … `CDX-37`, plus evidence added to `CDX-17`,
+`-18`, `-19`, `-20`, `-21`, `-23`, `-24`, `-26`, `-28`, `-29` and the `label=null` family), under
+`D-2026-08-06-11`. 🔴 **Batch 16 moves the problem one layer upstream again.** Batch 15's serious
+findings were defects in **canonical** on rows the pipeline calls correct. **`CDX-30` is a defect in
+the producers' own official material** — the layer every dossier and every verification treats as
+ground truth. It is invisible to "verify canonical against the producer", because the producer does
+not hold one answer: **Darioush's own fact-sheet PDFs carry hidden layers holding a different wine's
+data**, so text extraction returns `100% Merlot` where the visible face reads `84% Merlot + 16%
+Malbec`. 🔴 **`CDX-31` is the first entry created by a policy rather than a bug** —
+`D-2026-08-06-12` made `robots.txt` binding, and the cost was one dossier at ~55% with zero
+producer-domain sources. **No new investigation was performed to write this section; `CDX-1` was not
+investigated further and Shape C was not begun.** Earlier the same day:
 2026-08-06 — **Batch 15 additions appended** (`CDX-26` … `CDX-29` plus unnumbered shapes), under
 `D-2026-08-06-09`. 🔴 **Batch 15 changes what this file is for.** Every prior entry describes a
 defect on a row the pipeline had already flagged. **`CDX-26`, `CDX-27` and `CDX-28` are defects on
