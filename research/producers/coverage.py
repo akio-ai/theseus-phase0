@@ -414,6 +414,40 @@ M={
     # archived life (2003-2020): that lineup was Cuvee Reserve Brut / Cuvee
     # Reserve Extra Brut / Grande Cuvee / Millesime.
  "robert-moncuit":["Robert Moncuit"],
+    # Batch 16 - the 3-bottle tier's last six. 4 of 6 cleared the bar.
+    # Geoffroy: canonical splits this house across TWO producer strings -
+    # 'Rene Geoffroy' (2 records) and 'Geoffroy' (3 records). Only the OBP-facing
+    # string is keyed here; the split is described in the dossier, not resolved.
+    # The label itself reads GEOFFROY, and 'Millesime' is a menu-appended
+    # descriptor found nowhere on the label or in the producer's own hierarchy.
+ "rene-geoffroy":["René Geoffroy"],
+    # Pillot: producer_state=unresolved on all 3 rows, so the key is the raw
+    # heading. Absence from canonical is a GAP (CDX-23), and the matcher is
+    # behaving correctly - there is no candidate to raise.
+    # Trap: FOUR independent Pillot estates in Chassagne-Montrachet, all
+    # different SIRETs, all claiming 1er crus, with overlapping climats
+    # (Jean-Marc & Antonin / Fernand & Laurent / Lamy-Pillot / Paul).
+    # Counting coverage by surname substring would collapse 4 into 1 or
+    # inflate 1 into 4 - the Batch 10 'leflaive' defect in surname form.
+ "paul-pillot":["Paul Pillot"],
+    # Chiquet: gastonchiquet.com serves 'Disallow: /' - honoured per Akio's
+    # Phase 16 ruling, so ZERO producer-domain sources were fetched and the
+    # dossier carries no line-level check anchors from the estate itself.
+ "gaston-chiquet":["Gaston Chiquet"],
+    # Darioush: 'Signature' is a RANGE, not a cuvee - printed on none of the
+    # three front labels (verified against 37 TTB COLAs and producer bottle
+    # shots). The range spans 8 varietals across 2 appellations.
+ "darioush":["Darioush"],
+    # Eyrie: brand on the label is 'The Eyrie Vineyards' WITH the article;
+    # OBP drops it and normalized_producer degrades further to 'eyrie'.
+    # 'Original Vines' is the pre-2017 name of 'The Eyrie', so OBP rows 2 and 3
+    # are the same 1965-74 planting eight years apart, across a rename.
+ "eyrie-vineyards":["Eyrie Vineyards"],
+    # Kazumi: 'Koshu' is a grape here and a PLACE in canonical's only koshu
+    # record (Aruga, subregion 'Yamanashi Koshu') - a live Napa<->Yamanashi
+    # crossover path on one token. Permit holder changed twice; wines before
+    # 2024 were made under other companies' permits.
+ "kazumi":["Kazumi"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
