@@ -448,6 +448,268 @@ M={
     # crossover path on one token. Permit holder changed twice; wines before
     # 2024 were made under other companies' permits.
  "kazumi":["Kazumi"],
+    # ------------------------------------------------------------------
+    # Batch 17 (Phase 17) - RESEARCH LAYER CLOSING MODE. The objective changed
+    # here: no longer maximise bottle coverage, but MINIMISE UNFINISHED PRODUCERS
+    # at the established quality standard. The 3-bottle tier is exhausted, so all
+    # six are 2-bottle producers and restaurant value no longer separates
+    # candidates - the tie-break is stated explicitly: producer completion >
+    # official-source availability > existing cache > restaurant value > bottles.
+    # NO cache existed for any of the six. 5 of 6 cleared the bar.
+    #
+    # !! Profiles were mixed deliberately (Burgundy x3 / Bordeaux x1 / New World
+    # x2) on the Batch 16 measurement that PROFILE predicts the clear rate better
+    # than value does. It worked: 5/6, the best rate since Batch 14.
+    #
+    # THE BATCH'S STRUCTURAL LESSON: canonical's PRODUCER STRING is unreliable in
+    # a way no confidence value exposes. Three of six producers have a canonical
+    # producer name with no evidence path in ANY producer, registry or
+    # certification source - and one of those names is FABRICATED outright.
+    # Batch 15 = canonical's values wrong; Batch 16 = the producer's own material
+    # self-contradictory; Batch 17 = canonical's IDENTITY of the producer wrong.
+    #
+    # Comte Liger-Belair: the surname collision is 8 distinct Burgundy
+    # 'Liger-Belair' legal persons, separated by SIREN. OBP's 2 rows belong to
+    # SCEA DOMAINE DU COMTE LIGER-BELAIR (SIREN 429010846, Vosne-Romanee).
+    # !! The WEBSITE PUBLISHER is a DIFFERENT legal person - SAS COMTE
+    # LIGER-BELAIR (SIREN 830699930, NAF 46.34Z negoce). A producer domain is not
+    # proof of who the producer is; read the legal operator (Batch 15's rule,
+    # confirmed in a new form).
+    # !! Canonical stores 'Liger-Belair' WITH an acute accent at confidence 1.0.
+    # The estate's own site: 'Belair' 152 hits, 'Belair' with accent 0. INSEE and
+    # the Ecocert EU certificate both read unaccented. The accent exists in no
+    # producer, statutory or certification path - and it sits in the column that
+    # flags nothing.
+    # Three spellings of Reignots and INAO's is neither the estate's nor the
+    # menu's: statutory registration is 'Aux Raignots' (INAO 22150); the estate
+    # writes 'Aux Reignots' and ITSELF states the spelling varies. The menu is
+    # therefore NOT wrong - only the missing article 'Aux' is menu-specific, and
+    # no label image exists -> physical-label task, not a correction.
+    # 'Aux Cras' confirmed ambiguous across TWO communes from INAO (Beaune
+    # 9598/9599 and Nuits-Saint-Georges 22203); canonical's cuvee name holds only
+    # '"Aux Cras"' - the commune lives in subregion alone.
+    # The Gonon per-vintage-certificate route FAILS here: the EU 2018/848
+    # certificate's earliest named vintage is 2019, so neither 2009 nor 2011 can
+    # be called organic. Positive control passed.
+    # Retrieval hazard: the host returns 403 BY USER-AGENT while robots.txt grants
+    # full access. A 403 must NOT be read as producer refusal.
+ "domaine-du-comte-liger-belair":["Domaine du Comte Liger-Bélair"],
+    # !!!! Louis Liger Leblanc - SUB-BAR ~48%, and the most serious finding in the
+    # Research Layer to date. Sub-bar because the material does not exist: absence
+    # proved on FIVE register paths, each with a positive control. Not padded.
+    #
+    # THE THIRD DEFECT SHAPE, NAMED: a SOURCE-STRING-ORPHANED RECORD. canonical
+    # holds liger-leblanc-belissand-2022 and liger-leblanc-millandes-2013, which
+    # correspond 1:1 to the two OBP rows. Their id slug preserves the menu string
+    # 'liger-leblanc'; the PRODUCER FIELD ALONE was rewritten to 'Louis
+    # Liger-Belair'. The matcher compares only producer, so canonical cannot reach
+    # the records built from its own input. NOT a gap (CDX-23) - the records
+    # exist. NOT a conflict - no competing values. NOT the _parts.label=null
+    # family - label is non-null on both rows.
+    # Detection recipe: scan for records whose normalized id slug diverges from
+    # normalized producer.
+    #
+    # !!!! AND THE REWRITE IS A FABRICATED ATTRIBUTION. Disproved three ways:
+    # (a) the same menu prints 'Comte Liger-Belair' CORRECTLY in two other rows of
+    # the same section, so the string is not a mangling of it; (b) neither
+    # Belissand nor Les Millandes is among the Comte's 14 climats; (c) 'Louis
+    # Liger-Belair' is not a wine business in the French register. Two bottles /
+    # $540 sit in canonical under an unrelated famous domaine's name. This is the
+    # D-2026-08-05-08 'leflaive' defect ALREADY COMMITTED INSIDE CANONICAL, at
+    # confidence 0.0 - it becomes customer-facing the moment it is promoted.
+    # !! The schema has no way to express 'producer not established', which likely
+    # FORCED the fabrication - the defect may be schema-caused, not a one-off.
+    #
+    # A strong hypothesis was raised and KILLED with the producer's own material:
+    # Claude Leblanc (Beaune negociant, SAS Claude Leblanc / RCS BEAUNE B 313 053
+    # 787) matches on surname and region and a third-party site even lists a
+    # 'Claude Leblanc Beaune 1er Belissand' - but their own /nos-vins/ contains
+    # ZERO occurrences of Belissand, Millandes or Liger. Rejected, not folded.
+    # The climats are settled statutorily so the dossier is useful at worst (the
+    # Chiquet precedent), and the spelling verdict INVERTS between the two rows:
+    # INAO registers 'Belissand' UNACCENTED (9601 rouge / 9600 blanc), so the menu
+    # is exactly right and the widespread trade 'Belissand' with accent is the
+    # form off-register; INAO registers 'LES Millandes' (9276/9275) while menu and
+    # canonical both print 'Le'. No label image exists (no producer domain), so
+    # that stays a physical-label task, not a correction.
+    # Blocked: TTB COLA returns a CAPTCHA -> recorded 'not retrieved', explicitly
+    # NOT 'not registered'. Not bypassed.
+ "louis-liger-leblanc":["Louis Liger Leblanc"],
+    # Roumier: the surname collision is WORSE than Liger's - 11 entities, 6 wine
+    # producers in ONE village, 3 on ONE street (4 / 10 / 14 rue de Vergy).
+    # !! The domain 'domaine-roumier.fr' belongs to Domaine LAURENT Roumier
+    # (SIRET 38265498600019, per its own mentions legales), NOT the subject. The
+    # most natural search string returns the WRONG producer. Attribution of the
+    # two rows to DOMAINE G ROUMIER ET SES FILS (SIREN 778173427) is positively
+    # supported but NOT EXCLUSIVE - Herve and Laurent publish no wine list - so it
+    # is recorded as unresolved rather than folded.
+    # !! canonical's producer string has no evidence path anywhere: the producer
+    # site returns 'Georges & Christophe' 0 times; the LABEL (read off the visible
+    # face of two official fiches) reads 'Domaine G. Roumier'; INSEE registers
+    # 'DOMAINE G ROUMIER ET SES FILS'. Already baked into the producer id.
+    # !! 'roumier-echezeaux' is a wine the estate has NEVER published - current
+    # list 11 wines, archived 2006-2010 site the same 11, no Echezeaux in 26 years
+    # of site history - yet canonical carries 0.35ha / Flagey-Echezeaux prose.
+    # !! canonical's obp_note winemaking data contradicts the estate's own fiches,
+    # INVERTEDLY: Bonnes-Mares new oak canonical 40-60% vs fiche 30%; Musigny
+    # canonical 30-50% vs fiche 'Pas de futs neufs' (zero). Areas match to two
+    # decimals, so the record LOOKS verified. CDX-26 family, in a display field
+    # with no confidence check at all.
+    # The white row's intake evidence was CORRECT - tested, not assumed. The
+    # estate's own page: Corton-Charlemagne is 'le seul vin blanc du Domaine',
+    # 0.2040 ha on the commune of PERNAND-VERGELESSES, made by the family since
+    # 1968. Statutory kicker: Chambolle-Musigny is named in Corton-Charlemagne's
+    # aire de proximite immediate, which is WHY a Chambolle house may make it.
+    # !! _parts.label=null is CORRECT on BOTH rows, structurally: Bonnes-Mares'
+    # two soils are vinified separately but assembled for bottling, and
+    # Corton-Charlemagne is the only white. NO physical-label task - the opposite
+    # of Batch 12's Bordeaux verdict. The test must be run per producer.
+ "domaine-georges-et-christophe-roumier":["Domaine Georges & Christophe Roumier"],
+    # Cheval Blanc - the batch's strongest dossier (~88%), and its best finding is
+    # a METHOD finding. Absent from canonical = GAP (CDX-23), matcher correct; the
+    # 10 whole-record substring hits are ALL producer='Bordeaux' vintage-guide
+    # reference records, exactly the Batch 12 non-bottle class that Figeac hit.
+    # The AOC-vs-classification confusion is settled by reading the PHYSICAL
+    # LABEL, not by inference: at 10x on the estate's own per-vintage bottle
+    # shots, the 2014 and 2018 faces carry 'St Emilion Grand Cru' (the AOC, in a
+    # ribbon) AND '1er GRAND CRU CLASSE "A"' on a separate line in a different
+    # typeface. The menu prints the first. INAO confirms 'Saint-Emilion' (decret
+    # 1936, 53 hL/ha) and 'Saint-Emilion grand cru' (decret 1954, 46 hL/ha) are
+    # two DISTINCT AOCs, not tiers of one.
+    # The 2021 withdrawal does NOT reach back: arrete 29 oct 2012 lists Cheval
+    # Blanc at distinction A 'a compter de la recolte 2012'; arrete 15 dec 2022
+    # applies from recolte 2022 and abrogates it. Both bottles sit inside the
+    # earlier window and both labels print the 'A'. Exact mirror of Figeac.
+    # Neither row is separable - PROVED, not assumed: Le Petit Cheval's label ALSO
+    # prints 'St Emilion Grand Cru' and its bottling line reads 'Mis en bouteille
+    # au Chateau CHEVAL BLANC', so it matches the menu's producer string too;
+    # 'petit cheval' returns 0 hits across all 704 rows in 3 spellings at both
+    # layers; and for 2018 BOTH wines are labelled 14,5 deg, so alcohol cannot
+    # split them either. Physical-label task per row; counted under
+    # D-2026-08-04-02. One narrowing: the 2014 Petit Cheval blanc is out - the
+    # estate calls it 'un Bordeaux blanc' and SEGC is red-only.
+    # !! Agence Bio returns the OPPOSITE of what trade prose would say: the estate
+    # IS registered (numeroBio 60268, Ecocert FR-BIO-01) but datePremierEngagement
+    # is 2024-03-12 and the 20 certified productions are vegetables / fruit /
+    # flowers / herbs - 'Raisin de cuve' and 'Vins de raisin' are ABSENT. Three
+    # positive controls (Pontet-Canet, Palmer, Guiraud) return both. The
+    # engagement covers the POLYCULTURE, not the vines, and touches neither
+    # 2014 nor 2018.
+    # !! CDX-30 SECOND FORM, needing no hidden layer: this estate uses no PDFs at
+    # all, yet its own material gives FOUR different surfaces (39 / 39,5 / 42 /
+    # 32,54 ha) and FIVE different parcel counts (51/52/55/56/59), and its undated
+    # overview says CF 55% / Merlot 40% while the 2018 vintage census says Merlot
+    # 48% > CF 47%. The general pages carry NO REFERENCE YEAR, so a reader cannot
+    # reconcile them. Values need a BASIS YEAR and canonical has no field for one.
+    # !! The statutory source itself has a copy-paste error: INAO's plain
+    # 'Saint-Emilion' cahier des charges ch. VI cites the WRONG SIQO ('Saint-
+    # Emilion grand cru'). Verified with two extractors AND a 110 dpi render.
+    # A public-register class does not guarantee internal consistency.
+    # Site-authenticity trap, IN-GROUP: 'chevalblanc.com' is LVMH's HOTEL brand
+    # (Courchevel/Maldives, 266 'lvmh' occurrences). Same capital group as the
+    # estate, which makes it more dangerous, not less. Not cited. 'LVMH' appears
+    # 0 times in 109,806 chars of estate text, so the dossier does not write
+    # 'LVMH-owned' - it names Arnault and Frere as the estate itself does.
+ "chateau-cheval-blanc":["Cheval Blanc"],
+    # FUTO: GAP (CDX-23), matcher correct; producer-exact 0 AND whole-record
+    # substring 0 - the short-token false-positive risk did not materialise. Both
+    # AVAs already exist in canonical as subregions (Oakville 10, Stags Leap
+    # District 3), so promotion needs no new vocabulary.
+    # !! CDX-15 RESOLVES A FIFTH WAY - the front label has NO PRODUCT VOCABULARY
+    # AT ALL. Read at 1400px across 4 official bottle shots: the label carries
+    # 'FUTO' and a two-digit vintage, nothing else. No Estate, no 5500, no
+    # Oakville, no Stags Leap District, no Cabernet Sauvignon, no Napa Valley.
+    # The two wines are distinguished ONLY BY METAL COLOUR (copper = 5500,
+    # silver = Oakville, confirmed on two 2021 bottles side by side). The
+    # 'is the word on the label' test that settled Ridge / Turley / Darioush /
+    # Chappellet is INAPPLICABLE here - a fifth outcome by a fifth route.
+    # 'Estate' is the back half of a SITE PROPER-NAME, and a public register
+    # proves it independently: Fish Friendly Farming lists 'Futo Wines - Oakville
+    # Estate' and 'Futo Wines - Stags Leap Estate' in different watersheds
+    # (positive control 283/309 rows). !! Note the DIRECTION: the producer never
+    # claims FFF - the exact inverse of Darioush, whose blanket claim the same
+    # register refuted. Zero certification claims of any kind.
+    # !! CDX-30 THIRD FORM: the producer DELETED ITS OWN PRIMARY DATA. Archived
+    # /futo-5500/ and /futo-oakville/ carry per-vintage case counts and bottling
+    # months; the current site reproduces the tasting notes VERBATIM but has
+    # stripped those lines, and replaced the named founders (Tom and Kyle Futo)
+    # with a corporate subject. Not PDF layers (Darioush), not undated-vs-dated
+    # pages (Cheval Blanc), but LOSS ALONG THE TIME AXIS OF THE SAME URL. A
+    # pipeline reading only the live site concludes 'production not published' -
+    # wrongly.
+    # Statutory: the 4.26 ASYMMETRY. One winery cannot be inside both Oakville
+    # (9.134) and Stags Leap District (9.117), so 'Estate bottled' could be lawful
+    # for the Oakville wine but not the 5500 absent a second bonded premises. NO
+    # violation alleged - the estate never uses the term (0 hits) and the front
+    # label has no 'Estate'. Unsettled because TTB is blocked.
+    # Both rows resolve and clear 4.23(b): 2018 5500 = 92% CS / 8% Merlot, 447
+    # cases, bottled July 2020; 2019 Oakville = 100% CS, 485 cases, April 2021.
+    # !! 2019 is the FIRST vintage the Oakville wine was named 'Cabernet
+    # Sauvignon' - 2004-2018 it was 'Oakville Estate Red Wine'. One vintage
+    # earlier the menu's varietal designation would have been wrong.
+    # Prior name of the property is OAKFORD VINEYARDS (not OVID), bought 2002.
+    # Blocked: TTB COLA CAPTCHA-gated (F5/Shape 'bobcmn'), CA SOS Incapsula 403,
+    # CA ABC unreachable -> legal entity, permit number and premises address all
+    # UNKNOWN, and the '5500 = street number' hypothesis is UNVERIFIED
+    # ('Silverado' 0 hits; contact is a P.O. Box). No inference substituted.
+    # The estate publishes NO tech sheets at all (0 PDFs), proven by machine
+    # search - so no cooperage/ageing/analytics exist to retrieve.
+ "futo":["Futo"],
+    # Joseph Phelps: intake evidence ACCURATE ('canonical キュヴェ 1 件' = measured
+    # 1); matcher correct on BOTH rows, neither over- nor under-proposal.
+    # !!!! Row 2 is the ROUMIER shape, not the Gonon shape - AND IT IS SYSTEMIC.
+    # canonical's single record 'phelps-insignia' carries vintage '—': a CUVEE
+    # record, not a bottle. Measured across the whole export: 328 OF 928 RECORDS
+    # (35.3%) CARRY vintage '—', plus 88 NV; only 512 have a real vintage. So
+    # Batch 12's '~130 records aren't bottles' is an UNDERCOUNT by ~2.5x. The
+    # evidence string '保有: ゼロ件' is literally accurate but reads as 'one vintage
+    # missing' when it actually means 'this cuvee has no vintage dimension'.
+    # !! _parts.label=null on row 1 is CORRECT (tested): the wine genuinely has no
+    # cuvee name - the label prints only brand + varietal + AVA. Same conclusion
+    # as Roumier, opposite of Batch 12. No physical-label task; the 2022-specific
+    # tech sheet resolves the row uniquely.
+    # 'Proprietary Blend' IS CDX-15 and Insignia falls on the DOMINUS side - with
+    # the estate's own stated REASON, which is better than Dominus gave: 2022
+    # Insignia is 92% Cabernet Sauvignon, so a varietal designation was lawful
+    # under 4.23(b) with 17 points to spare; the label prints 'RED WINE', never
+    # 'Proprietary Blend'; and /story/ says verbatim that Joe chose the name to
+    # 'emphasize the importance of blending as a determinant of quality over
+    # varietal designation.'
+    # !! 'ESTATE GROWN' on the label vs '21% Trusted grower fruit' on the same
+    # PDF. 4.26(a)(2) requires ALL grapes from owned/controlled land for 'Estate
+    # bottled', so the CS cannot qualify - and the estate prints the
+    # NON-REGULATED term 'Estate Grown' instead. 4.26(d) quoted; NO illegality
+    # asserted. Also the CS's named vineyards total only 79%, so the 85% Napa
+    # Valley AVA rule (4.25(e)(3)(ii)) is NOT VERIFIABLE from producer material.
+    # Insignia's six vineyards total 100%, all inside Napa Valley AVA - clean.
+    # !! CDX-30 is a CLEAN NEGATIVE here - text extraction and 150dpi visible-face
+    # rendering agree exactly on both PDFs, no hidden layers, and Insignia's
+    # bottle photo shows 2022 matching the sheet. CDX-30 IS NOT A BASE RATE.
+    # Ownership is the INVERSE of Cheval Blanc: 'LVMH' appears 8x, all inside the
+    # estate's own announcement post (datePublished 2022-06-29); 'Moet Hennessy'
+    # 19x of which 16 are the age-gate boilerplate; 'acquisi*' = 0. The only
+    # permanent org-level trace is 'David Pearson - Maison President'. The 2022
+    # harvest (reds picked Sept 9 - Oct 5 2022) fell entirely AFTER the
+    # announcement; closing date NOT published. The estate's own Aug-29-2022 press
+    # kit still says LVMH 0 times.
+    # Registers ran BOTH directions and both worked: Napa Green member present
+    # with 'certified winery' + 'climate smart', matching the estate's claim word
+    # for word (164 members enumerated, positive control); FFF shows 7 Phelps
+    # vineyards certified with acreages WHILE the estate's 143,732 chars say
+    # 'Fish Friendly' 0 times, 'organic' 0, 'biodynamic' 0 - the exact inverse of
+    # Darioush. FFF also calls Yountville Ranch biodynamic; the estate never does
+    # - flagged as register-only, not adopted.
+    # !! 'Yountville' AVA/vineyard-name COLLISION: 9.160 is an AVA, but Phelps's
+    # 'Yountville' is a VINEYARD in Oak Knoll District (9.161), and FFF shows a
+    # SECOND 'Yountville Vineyard' belonging to Domaine Chandon. Any pipeline
+    # resolving that token as an AVA is always wrong for this producer.
+    # 111 tech-sheet PDFs enumerated: Insignia 1974-2019 + 2021-2023, CS 1973-2019
+    # + 2021-2022 - 2020 ABSENT from both, reason unpublished, not speculated on.
+    # !! ToS/robots CONFLICT, new and unresolved: /terms/ forbids 'data mining,
+    # robots' while robots.txt allows everything with Crawl-delay: 10 (honoured).
+    # Quoted as data, never acted on. D-2026-08-06-12 covers Disallow, NOT a
+    # ToS/robots.txt conflict -> FLAGGED FOR AKIO as a gap in that ruling.
+ "joseph-phelps":["Joseph Phelps"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
