@@ -48,6 +48,44 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
+**Status: Batch 17 complete — 6 of 6 written, 5 of 6 cleared the bar.** 🔴 **The Research Layer is in
+Closing Mode** (`D-2026-08-07-01`): the objective is no longer maximising bottle coverage but
+**minimising unfinished producers at the established quality standard.** Six 2-bottle producers —
+**Domaine du Comte Liger-Bélair, Louis Liger Leblanc, Domaine Georges & Christophe Roumier, Château
+Cheval Blanc, FUTO, Joseph Phelps**. Run at **2 concurrent agents**, Medium effort, Opus.
+**No cache existed for any of the six** — all were full research passes.
+
+✅ **Cleared: 5.** Château Cheval Blanc ~88% / High, Joseph Phelps ~86% / High, Roumier ~85% / High,
+Comte Liger-Bélair ~82% / High, FUTO ~78% / Medium-High.
+🔴 **Sub-bar: 1.** Louis Liger Leblanc ~48% / Medium-Low — **absence proved on five register paths,
+each with a positive control. Not padded.**
+
+**Coverage: 587 / 704 bottles (83.4%) across 102 dossiers. Remaining: 80 producers / 117 bottles.**
+The binding producer criterion is **102 / 182 (56.0%)**.
+
+✅ **5/6 is the best clear rate since Batch 14**, against `NEXT_ACTIONS.md`'s standing warning that a
+value-ordered 2-bottle batch should be expected to clear at ~2/6. **The lever was profile mixing**
+(Burgundy ×3 / Bordeaux ×1 / New World ×2), which Batch 16 identified and Batch 17 confirms:
+**producer profile predicts the clear rate better than restaurant value does.**
+
+🔴🔴 **The batch's structural finding: canonical's *identity of the producer* is unreliable, and no
+confidence value exposes it.** The problem has now moved upstream three times — Batch 15 found
+canonical's **values** wrong on rows the pipeline calls correct; Batch 16 found the **producer's own
+material** self-contradictory; **Batch 17 finds canonical wrong about *who the producer is*, which is
+the field every other check is keyed on.** Three of six producers carry a canonical producer string
+with **no evidence path in any producer, registry or certification source** (`CDX-40`): canonical
+stores `Liger-**Bé**lair` where the estate's own site returns that spelling **0 times** and the
+unaccented form **152**, and stores `Domaine **Georges & Christophe** Roumier` where the site returns
+it **0 times**, the label reads **`Domaine G. Roumier`** and INSEE registers `DOMAINE G ROUMIER ET
+SES FILS`. 🔴 **And one string is fabricated outright** (`CDX-39`) — `Louis Liger-Belair`, disproved
+three independent ways, **currently holding two bottles / $540 under an unrelated famous domaine's
+name.** `CDX-38` names the shape and gives a cheap canonical-wide detection recipe.
+See §"Batch 17 notes" below.
+
+---
+
+## (Historical) Batch 16 — 6 of 6 written, 4 of 6 cleared the bar
+
 **Status: Batch 16 complete — 6 of 6 written, 4 of 6 cleared the bar.** The **3-bottle tier's last
 six**, approved explicitly by Akio (`D-2026-08-06-11`): **René Geoffroy, Paul Pillot, Gaston Chiquet,
 Darioush, Eyrie Vineyards, Kazumi**. Run at **2 concurrent agents**, Medium effort, Opus.
@@ -93,7 +131,7 @@ maximum of 2. See §"Batch 12 notes" below.
 
 | # | Criterion | State | Measured |
 |---|---|---|---|
-| **1** | Every OBP producer has a dossier | 🔴 **52.7%** | **96 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6). **86 remain.** This — not the 81.7% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: the 2 sub-bar Batch 16 dossiers count here.** 📈 **Bottle coverage has now crossed 80% while this figure sits at 52.7% — the two diverge by 29 points.** Under `D-2026-08-06-05` only this one is binding |
+| **1** | Every OBP producer has a dossier | 🔴 **56.0%** | **102 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6). **80 remain.** This — not the 83.4% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: the sub-bar Louis Liger Leblanc dossier counts here.** 📈 **Bottle coverage is 83.4% while this figure sits at 56.0% — the two diverge by 27 points.** Under `D-2026-08-06-05` only this one is binding |
 | **2** | Every OBP bottle is linked to a producer | 🟡 **blocked only by ①** | All **704 / 704** rows carry a well-formed producer name (**0** null, **0** malformed). 550 carry a canonical producer id; the **154** that do not are a *canonical* gap, not a research gap — they include producers already dossiered (Pride Mountain 10, Grgich Hills 8, Ganevat 7, Pol Roger 6). Criterion 2 asks for a **producer**, so the **78** rows awaiting a physical label do **not** block it |
 | **3** | Every producer has a documented confidence level | 🟡 **documented, but NOT machine-readable** | Re-measured 2026-08-06 over all **90** dossiers. **85 / 90** carry a `## Confidence` section; **72 / 90** state `reached_70` somewhere. 🔴 **But only 14 / 90 parse with a strict line anchor (`^reached_70:`)** — **50** wrap it in bold (`**reached_70: …`), the remainder embed it in Japanese prose (`ドシエは \`reached_70: NO…`). **18 carry no `reached_70` at all** and **5 have no `## Confidence` section.** All six Batch 15 dossiers use the clean anchored form. ⚠️ **The block described as "machine-readable" is not reliably machine-readable**; any consumer must parse ≥3 shapes. **A formatting fix, not research** |
 
@@ -107,7 +145,7 @@ defect. See §"Batch 12 notes".
 | | |
 |---|---|
 | Dossiers | **96** — `research/producers/*.md` |
-| OBP coverage | **575 / 704 bottles (81.7%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18** |
+| OBP coverage | **587 / 704 bottles (83.4%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12** (2-bottle tier — the per-batch yield halves from here by construction) |
 | Remaining | **86 producers / 129 bottles** — 🔴 **the 3-bottle tier is exhausted; every remaining producer holds 2 bottles or fewer** |
 | Conflicts register | `research/canonical_conflicts/REGISTER.md` — 20 true conflicts, 54 false positives separated. **Batches 5–11 wrote no new entries.** Batch 8 proposes `C-6` and `P-8`; Batch 10 added evidence to `C-1`, `C-4`, `V-1`, `V-2`, `V-3`, `S-2`, **corrected the recorded impact of `P-2` downward** and left five unnumbered shapes; Batch 11 added evidence to `C-4`, `S-2`, `P-1` and **produced a counter-example to `D-2026-08-05-12`'s reading of `'NV'`**, leaving four further unnumbered shapes; **Batch 12 added evidence to `C-1`, `C-4`, `C-5`, `C-6`, `S-2`, `V-1`, `V-2`, `V-3`, proposes `P-9`, and leaves nine further unnumbered shapes** — all awaiting CTO adjudication, none written |
 | Canonical writes | **Zero.** Read-only throughout |
@@ -1254,6 +1292,85 @@ surrogate key for `V-1`/`CDX-8`, and Ridge's worked confirmation of `3f-10` — 
   than absent**. Not pursued — **whether a founder's social feed counts as producer-authored
   material is an Akio decision**, not an agent's.
 
+**Batch 17 notes (complete — 6 of 6 written; 5 of 6 cleared the bar). Research Layer Closing Mode.**
+
+- **Five cleared** — Cheval Blanc ~88% / High, Joseph Phelps ~86% / High, Roumier ~85% / High, Comte
+  Liger-Bélair ~82% / High, FUTO ~78% / Medium-High. **One sub-bar** — Louis Liger Leblanc ~48% /
+  Medium-Low. **+12 bottles.** Run at **2 concurrent agents** throughout. ✅ **No agent lost work to
+  an API error** — the "cache as you go" instruction held.
+- 🔴 **Selection tie-break stated explicitly** (`D-2026-08-07-02`), as `NEXT_ACTIONS.md` required once
+  the 3-bottle tier was exhausted. **The surname rule fired on `Liger`, not `Cotat`** — the menu
+  string `Louis Liger Leblanc` sits beside `Domaine du Comte Liger-Bélair` and proved to be the
+  `CDX-34` shape attached to the highest-value producer left. **The pairing was vindicated: neither
+  dossier could have proved `CDX-39` alone.** ⚠️ **Pascal Cotat + François Cotat are deferred to
+  Phase 18 as a pair, never split.**
+
+**The producer-identity findings (`CDX-38` … `CDX-40`, `CDX-43`).**
+- 🔴🔴 **A fabricated attribution, already committed inside canonical.** `liger-leblanc-belissand-2022`
+  and `liger-leblanc-millandes-2013` had their **`producer` field alone rewritten** to `Louis
+  Liger-Belair` while the **`id` slug preserves the menu string** — so the matcher cannot reach the
+  records built from its own input (`CDX-38`, the *source-string-orphaned record*: **neither gap nor
+  conflict**). Disproved three ways: the same menu prints `Comte Liger-Belair` **correctly** two rows
+  away; neither climat is among the Comte's **14**; and the name **is not a wine business in the
+  French register**. 🔴 **Probable root cause is the schema — `producer` has no way to express "not
+  established", which likely *forced* a value.**
+- 🔴 **A surname is not a producer key, and neither is a domain** (`CDX-43`). **`domaine-roumier.fr`
+  belongs to Domaine *Laurent* Roumier**, not the subject — the most natural search string returns
+  the wrong producer. **11 `Roumier` entities, 6 wine producers in one village, 3 on one street;
+  8 `Liger-Belair` legal persons.** And Comte Liger-Bélair's site is **published by a different legal
+  person** (négoce `SAS`, SIREN 830699930) than the one that makes the wine (viticulture `SCEA`,
+  SIREN 429010846).
+
+**The canonical-data findings (`CDX-41`, `CDX-42`).**
+- 🔴 **`CDX-6` is an undercount by ~2.5×**: **328 of 928 canonical records (35.3%) carry
+  `vintage: "—"`**, plus 88 `NV`; only **512** have a real vintage. ⚠️ **And the evidence string hides
+  it** — `保有: ゼロ件` is literally accurate but reads as "one vintage missing" when it means "this
+  cuvée has no vintage dimension at all." **Indistinguishable from the benign Gonon vintage-gap shape
+  without reading the record.**
+- 🔴 **Stored values contradict the producer's own fiches, in a customer-facing field with no
+  confidence check.** Roumier's `obp_note`: Bonnes-Mares new oak canonical **40–60%** vs fiche
+  **30%**; Musigny canonical **30–50%** vs fiche **`Pas de fûts neufs`** (zero) — **exactly
+  inverted**, while the areas in the same records match **to two decimals**, so the record *looks*
+  verified. **`roumier-echezeaux` is a wine the estate has never published** in 26 years of site
+  history. `phelps-insignia` carries an `obp_note` of **`$250–350/btl` against an OBP price of
+  $1,095**.
+
+**Method findings worth reusing.**
+- ✅ **`_parts.label = null` was CORRECT on three rows and must not be "fixed"** — Roumier both rows
+  (the two Bonnes-Mares soils are vinified apart but **assembled for bottling**; Corton-Charlemagne
+  is *"le seul vin blanc du Domaine"*) and Phelps row 1 (the wine **has no cuvée name**). **No
+  physical-label task for any of the three** — the opposite of Batch 12's Bordeaux verdict.
+  ⚠️ Cheval Blanc is the contrary case **in the same batch**: both rows genuinely unseparable, proved
+  — `Le Petit Cheval`'s label **also** prints `St Émilion Grand Cru`, its bottling line reads `Mis en
+  bouteille au Château Cheval Blanc`, `petit cheval` returns **0 hits in 704 rows** across 3
+  spellings, and for 2018 **both wines are labelled 14,5°**. 🔴 **The test must be run per producer,
+  never applied section-wide.**
+- 🔴 **`CDX-15` resolves a fifth way, and this time the test is inapplicable.** FUTO's front label
+  carries **`FUTO` and a two-digit vintage, nothing else**; **the two wines are distinguished only by
+  metal colour** (copper vs silver). ✅ Insignia falls on the **Dominus side** — 2022 is **92% CS**, so
+  a varietal designation was lawful under §4.23(b) — **and the estate publishes its reason**, which
+  Dominus did not.
+- ⚠️ **`CDX-30` is NOT a base rate** (`CDX-47`). Two new forms (Cheval Blanc's **missing basis year**;
+  FUTO **deleting its own primary data**, loss along the time axis of one URL) but **Joseph Phelps is
+  a clean negative** — extraction and 150 dpi visible-face rendering agree exactly. ⚠️ **The statutory
+  layer is not exempt either: INAO's plain Saint-Émilion cahier des charges cites the wrong SIQO**,
+  verified with two extractors and a 110 dpi render.
+- ✅ **Positive controls now fire in both directions.** Cheval Blanc **is** in Agence Bio — but from
+  **2024-03-12**, and `Raisin de cuve` / `Vins de raisin` are **absent**: the engagement covers the
+  **polyculture, not the vines**. FUTO and Phelps are the **inverse of Darioush** — both are in the
+  FFF register while **neither producer claims it**. **A register can contradict a producer's claim
+  *and* a producer's silence.**
+- 🔴 **A whole evidence class is closed: TTB COLA is CAPTCHA-gated**, confirmed by **three
+  independent agents** (`CDX-46`); CA SOS 403, CA ABC unreachable. Measured cost: FUTO's **legal
+  entity, permit number and premises address are all unknown**, so the `5500`-as-street-number
+  hypothesis is **unverified**. **No agent bypassed it**; all recorded *not retrieved*, never *not
+  registered*.
+- 🔴 **A 403 by User-Agent is NOT producer refusal** — Comte Liger-Bélair's host returns 403 by UA
+  **while `robots.txt` grants full access.** Must be distinguished from `CDX-31`.
+- 🔴🔴 **One new question needs Akio and cannot be answered by research** — `CDX-45`: Joseph Phelps's
+  **Terms of Service forbid data mining while its `robots.txt` allows everything.**
+  `D-2026-08-06-12` covers `Disallow` only. Quoted as data, never acted on.
+
 **Batch 16 notes (complete — 6 of 6 written; 4 of 6 cleared the bar).**
 - **Four cleared and all four are High** — Kazumi ~86%, René Geoffroy ~86%, Darioush ~85%, Eyrie
   Vineyards ~80%. **Two are sub-bar** — Gaston Chiquet ~55%, Paul Pillot ~52%. **+18 bottles; the
@@ -1555,6 +1672,26 @@ Everything below is **waiting on Akio**, not on execution capacity. See
 
 ## Last Updated
 
+2026-08-07 (updated after **Batch 17** — 6 of 6 written, **5 of 6 cleared the bar**;
+`D-2026-08-07-01`. 🔴 **The Research Layer is in Closing Mode**: the objective is minimising
+unfinished producers, not maximising bottle coverage. Coverage **587 / 704 = 83.4%** across **102
+dossiers**; producer criterion **102 / 182 = 56.0%**; remaining **80 producers / 117 bottles**.
+Figures recomputed with `research/producers/coverage.py`, not carried over from memory.
+✅ **5/6 is the best clear rate since Batch 14** — the lever was **deliberate profile mixing**
+(Burgundy ×3 / Bordeaux ×1 / New World ×2), confirming for the second time that **producer profile
+predicts the clear rate better than restaurant value does.**
+🔴🔴 **The batch's structural finding: canonical's *identity of the producer* is unreliable and no
+confidence value exposes it.** Three of six producers carry a canonical producer string with **no
+evidence path in any producer, registry or certification source** (`CDX-40`), and **one is fabricated
+outright** (`CDX-39`) — two bottles / $540 sitting under an unrelated famous domaine's name.
+`CDX-38` names the shape (*source-string-orphaned record*) with a cheap detection recipe.
+🔴 **`CDX-41` corrects `CDX-6`: 328 / 928 records (35.3%) are not bottles, not ~130.**
+🔴 **One new Akio ruling is outstanding** — `CDX-45`, a producer whose **ToS forbids data mining
+while its `robots.txt` allows everything**; `D-2026-08-06-12` does not reach it.
+📈 **Bottle coverage is 83.4% and the producer criterion 56.0% — still diverging, now by 27 points.
+Which figure the Restaurant Beta trigger refers to remains unconfirmed, and planning has NOT been
+started.** ⚠️ **The 2-bottle tier still has depth; the per-batch yield halves from here by
+construction.** Earlier:
 2026-08-06 (updated after **Batch 16** — 6 of 6 written, **4 of 6 cleared the bar, all four High**;
 `D-2026-08-06-11`. Coverage **575 / 704 = 81.7%** across **96 dossiers**; producer criterion
 **96 / 182 = 52.7%**; remaining **86 producers / 129 bottles**. Figures recomputed with

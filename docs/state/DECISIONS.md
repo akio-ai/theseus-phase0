@@ -13,6 +13,82 @@
 
 ---
 
+## D-2026-08-07-02 — The Phase 17 selection tie-break, stated explicitly, and the Cotat pair deferred
+
+**Authority:** Execution (within `D-2026-08-06-11`'s standing Research scope, under Akio's Phase 17
+brief). **Date:** 2026-08-07. **Status:** complete.
+
+**Decision.** With the 3-bottle tier exhausted, Batch 17's six were selected on the brief's stated
+priority — **producer completion > official-source availability > existing cache > restaurant value
+> bottle coverage** — and the tie-break is recorded here rather than left implicit, as
+`NEXT_ACTIONS.md` required. **No source cache existed for any remaining producer**, so priority 3 was
+neutral and all six were full research passes.
+
+**Selected:** Domaine du Comte Liger-Bélair ($15,560) · Louis Liger Leblanc ($540) · Domaine Georges
+& Christophe Roumier ($11,980) · Château Cheval Blanc ($5,240) · FUTO ($3,920) · Joseph Phelps
+($1,395).
+
+**Two calls made deliberately, both reversible:**
+
+1. 🔴 **The surname rule fired on `Liger`, not on `Cotat`.** Akio's brief said to research
+   same-surname producers together, *for example* Cotat. The condition was met more sharply
+   elsewhere: the menu string `Louis Liger Leblanc` (2 rows, `producer_state=unresolved`) sits beside
+   `Domaine du Comte Liger-Bélair`, and the pair proved to be the **`CDX-34` shape attached to the
+   highest-value producer left on the menu**. **The decision was vindicated:** the pairing produced
+   `CDX-38`/`CDX-39` — a fabricated canonical attribution that neither dossier could have proved
+   alone.
+2. ⚠️ **Pascal Cotat and François Cotat are deferred to Phase 18 as a pair** — never split. They rank
+   low on priority 2 (neither appears to publish) and priority 4 ($640 combined). **Both or neither**
+   remains binding.
+
+**Profiles were mixed on purpose** (Burgundy ×3 / Bordeaux ×1 / New World ×2) on Batch 16's
+measurement that **profile predicts the clear rate better than value does**. ✅ **It worked: 5 of 6
+cleared, the best rate since Batch 14**, against `NEXT_ACTIONS.md`'s standing warning that a
+value-ordered batch should be expected to clear at ~2/6.
+
+---
+
+## D-2026-08-07-01 — Batch 17 runs six 2-bottle producers in Research Layer Closing Mode
+
+**Authority:** Akio. **Date:** 2026-08-07. **Status:** complete.
+
+**Decision.** Producer Research enters **Closing Mode**: the objective is no longer maximising bottle
+coverage but **minimising unfinished producers at the established quality standard.** Six producers
+from the 2-bottle tier, **Opus / Medium effort / maximum 2 concurrent agents**. Research only —
+**Canonical work, Matcher V2, Shape C and repository-wide architecture work are all explicitly out of
+scope.** Verification is limited to dossier structure, required sections, canonical untouched and
+`REGISTER.md` untouched; **no repository-wide git scans or integrity sweeps.** Commit completed work;
+**do not push.**
+
+**Outcome.** 6 of 6 written. ✅ **5 of 6 cleared the bar** — Cheval Blanc ~88% / High, Joseph Phelps
+~86% / High, Roumier ~85% / High, Comte Liger-Bélair ~82% / High, FUTO ~78% / Medium-High. 🔴 **1
+sub-bar** — Louis Liger Leblanc ~48% / Medium-Low, **absence proved on five register paths each with
+a positive control, not padded.** **+12 bottles.** Coverage **575 → 587 / 704 (81.7% → 83.4%)** across
+**102 dossiers**; producer criterion **102 / 182 (56.0%)**; remaining **80 producers / 117 bottles.**
+
+**Verification performed (and only this).** 14 required sections present and in order in all six;
+`Akio's Insight` empty in all six; `git status --short` shows **only the six new dossiers** as
+untracked additions — `migration/`, `REGISTER.md` and `docs/state/` untouched by every agent.
+
+**Notes carried forward.**
+- 🔴🔴 **The batch's structural finding: canonical's *identity of the producer* is unreliable, and
+  nothing exposes it.** Batch 15 = canonical's values wrong; Batch 16 = the producer's own material
+  self-contradictory; **Batch 17 = canonical wrong about *who the producer is*.** Three of six carry
+  a producer string with no evidence path in any producer, registry or certification source, and
+  **one is fabricated outright** (`CDX-39`).
+- 🔴 **`CDX-41` corrects `CDX-6` by ~2.5×**: 328 of 928 canonical records (35.3%) carry
+  `vintage: "—"`, not ~130.
+- ⚠️ **`CDX-30` is not a base rate** (`CDX-47`) — two new forms found, but Joseph Phelps is a clean
+  negative. It must be tested per producer.
+- 🔴 **A whole evidence class is closed: TTB COLA is CAPTCHA-gated**, confirmed by three independent
+  agents. **No agent bypassed it**; all recorded "not retrieved", never "not registered".
+- 🔴 **One new question needs Akio and cannot be answered by research** — `CDX-45`: a producer whose
+  **Terms of Service forbid data mining while its `robots.txt` allows everything.**
+  `D-2026-08-06-12` covers `Disallow`, not a ToS stricter than the machine-readable directive.
+- ✅ **No agent lost work to an API error this batch** — the "cache as you go" instruction held.
+
+---
+
 ## D-2026-08-06-13 — A founder's social media is not producer-authored documentation
 
 **Authority:** Akio. **Date:** 2026-08-06. **Status:** in force.
@@ -1066,6 +1142,12 @@ prohibited outright**; when no official source exists, record "awaiting material
 
 ## Last Updated
 
+2026-08-07 (updated after **Batch 17** close-out; adds **D-2026-08-07-01** (Batch 17 scope and
+outcome — **Research Layer Closing Mode**, 5 of 6 cleared) and **-02** (the Phase 17 selection
+tie-break stated explicitly; the surname rule fired on `Liger` rather than `Cotat`; **the Cotat pair
+deferred to Phase 18, never split**). 🔴 **One new Akio ruling is now outstanding on the Research
+Layer** — `CDX-45`, a producer whose **Terms of Service forbid data mining while its `robots.txt`
+allows everything**; `D-2026-08-06-12` does not reach it. Earlier:
 2026-08-06 (updated after **Batch 16** close-out; adds **D-2026-08-06-11** (Batch 16 scope and
 outcome), **-12** (producer `robots.txt` `Disallow` is binding) and **-13** (a founder's social feed
 is not producer documentation). 🔴 **-12 and -13 close the two rulings Batch 15 escalated**, so no

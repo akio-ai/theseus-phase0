@@ -676,6 +676,165 @@ bottles**, a 12× error on a scarcity claim that is directly floor-facing.
 | **CDX-29** | ⚠️ **3/3 occurrence on Eyrie**: `appellation = "dundee hills"` (correct) while `appellation_display = "Dundee Hills Pinot Gris"` **double-counts the varietal**, which is separately and correctly extracted |
 | **`label=null` family** | 🔴 **Fourth under-proposal instance, and the strongest yet.** Chiquet row `4d3799ab66` (2015, `Premier Cru Brut`) returns `unresolved`/`0.0` while `chiquet-special-club-2015` exists with **same producer and same vintage**, and canonical's `classification` (`Premier Cru Brut Special Club`) **contains the row's `printed_rest` as a substring**. `source_section` (`SPÉCIAL CLUB`), `_parts.rank`, `_parts.style` and `normalized_vintage` were **all present and all ignored**. Joins Roederer (B10), Promontory (B14), Geoffroy (B16 — where an **exact vintage match** was also ignored). 🔴 **Do NOT fix by "read the section heading"**: Batch 12 measured the **inverse** failure — 152 `label=null` rows, 147 wrongly `exact`, always the flagship. ⚠️ **Kazumi and Pillot must not be counted as negative controls**: their producers are absent from canonical, so neither direction *could* fire |
 
+### Batch 17 — new numbered entries
+
+🔴🔴 **Batch 17 moves the problem upstream a third time.** Batch 15 found canonical's **values**
+wrong on rows the pipeline calls correct. Batch 16 found the **producer's own material**
+self-contradictory. **Batch 17 finds canonical's *identity of the producer* wrong** — the field every
+other check is keyed on. **Three of six producers have a canonical producer string with no evidence
+path in any producer, registry or certification source, and one of those strings is fabricated
+outright.** No confidence value exposes any of it.
+
+#### CDX-38 · A source-string-orphaned record — canonical cannot reach the records built from its own input
+
+🔴🔴 **P0. The third defect shape, and it is neither a gap nor a conflict.** Canonical holds
+`liger-leblanc-belissand-2022` and `liger-leblanc-millandes-2013`, corresponding **1:1** to the two
+`Louis Liger Leblanc` OBP rows. **The `id` slug preserves the menu string `liger-leblanc`; the
+`producer` field alone was rewritten** to `Louis Liger-Belair`. The matcher compares only `producer`,
+so it reports `producer_state=unresolved` on the very rows the records were built from.
+
+**Not `CDX-23`** — the records exist. **Not a conflict** — nothing competes. **Not the
+`label=null` family** — `_parts.label` is non-null on both rows.
+
+✅ **Detection recipe (cheap, canonical-wide, no research needed): scan for records whose normalised
+`id` slug diverges from the normalised `producer`.** Population unmeasured; 2 confirmed.
+
+#### CDX-39 · A fabricated producer attribution, already committed inside canonical
+
+🔴🔴 **P0, and the first Research Layer finding of an invented value in canonical.** The `producer`
+rewrite in `CDX-38` names `Louis Liger-Belair`. **Disproved three independent ways:** ① the same menu
+prints `Comte Liger-Belair` **correctly** in two other rows of the same section, so the string is not
+a mangling of it; ② neither `Belissand` nor `Les Millandes` is among Domaine du Comte Liger-Bélair's
+**14 climats**; ③ `Louis Liger-Belair` **is not a wine business in the French register** (INSEE-Sirene
+3 spellings, EUIPO-TMview 3 spellings with a positive control returning 20 hits for `liger-belair`).
+
+**Two bottles / $540 sit in canonical under an unrelated famous domaine's name.** This is
+`D-2026-08-05-08` (the `leflaive` defect) **already committed inside canonical**, resting at
+`confidence 0.0` — **it becomes customer-facing the moment it is promoted.**
+
+🔴 **Probable root cause is the schema, not a one-off mistake: `producer` has no way to express
+"not established", which likely *forced* a value.** Fixing the two records without adding that
+representation invites the same fabrication again.
+
+#### CDX-40 · The canonical producer string itself has no evidence path — 3 of 6 producers
+
+🔴 **P0.** The producer name is the key every other check hangs on, and it is unverified.
+
+| Producer | Canonical stores | Producer's own site | Label (visible face) | Public register |
+|---|---|---|---|---|
+| Comte Liger-Bélair | `…Liger-**Bé**lair` | `Bélair` **0** / `Belair` **152** | — | INSEE + Ecocert EU cert: **unaccented** |
+| G. Roumier | `Domaine **Georges & Christophe** Roumier` | `Georges & Christophe` **0** | **`Domaine G. Roumier`** | `DOMAINE G ROUMIER ET SES FILS` (SIREN 778173427) |
+| Louis Liger Leblanc | `Louis Liger-Belair` | *(no site exists)* | — | **absent — see `CDX-39`** |
+
+⚠️ Both are **already baked into the producer id** (`producer:domaine-georges-and-christophe-roumier`).
+The Liger-Bélair accent sits on a row at **`confidence 1.0`**.
+
+#### CDX-41 · `vintage: "—"` cuvée records — `CDX-6` is an undercount by ~2.5×
+
+🔴 **P0, and it rewrites an existing entry.** `CDX-6` records "~130 of 928 canonical records are not
+bottles". **Measured across the whole export: 328 of 928 (35.3%) carry `vintage: "—"`**, plus 88
+`NV`; **only 512 have a real vintage.**
+
+⚠️ **The reporting consequence is the dangerous part.** For `phelps-insignia` the intake evidence
+reads `canonical の 'Insignia' に vintage 2022 無し（保有: ゼロ件）` — **literally accurate, but it
+reads as "one vintage is missing" when it means "this cuvée has no vintage dimension at all."**
+Roumier is the same shape (all four records `vintage: "—"`). **Distinct from the benign Gonon
+vintage-gap shape, and the evidence string cannot tell them apart.**
+
+#### CDX-42 · Canonical stored values contradict the producer's own fiches — in a display field with no confidence check
+
+🔴 **P0. `CDX-5`/`CDX-26` family, but in `obp_note`, which is customer-facing and unchecked.**
+Roumier: Bonnes-Mares new oak canonical **`40–60%`** vs the estate's own fiche **`30%`**; Musigny
+canonical **`30–50%`** vs fiche **`Pas de fûts neufs`** (zero) — **exactly inverted.** ⚠️ The areas
+in the same records match the fiches **to two decimals**, so the record *looks* verified.
+
+Also: **`roumier-echezeaux` is a wine the estate has never published** — current list 11 wines,
+archived 2006–2010 site the same 11, **no Échézeaux in 26 years of site history** — yet canonical
+carries `0.35ha` / `Flagey-Échézeaux` prose. And `phelps-insignia` stores `subregion =
+`Napa Valley — Stags Leap / St. Helena`` contradicting the label (`NAPA VALLEY` only) while
+**omitting the actual largest source (Rutherford 34%)**, asserts a 1978 transition found nowhere in
+producer material, says `new oak 60–90%` where 2022 is **100%**, and carries a customer-facing
+`obp_note` of **`$250–350/btl`** against an **OBP price of $1,095**.
+
+#### CDX-43 · A producer domain that belongs to a *different* producer of the same surname
+
+🔴 **P1. `CDX-9`/`CDX-34` in its most dangerous form: the trap is the domain, not the string.**
+**`domaine-roumier.fr` belongs to Domaine *Laurent* Roumier** (SIRET `38265498600019`, per its own
+`mentions légales`) — **not** to the subject of the OBP rows. **The most natural search string
+returns the wrong producer.**
+
+Scale: **11 `Roumier` entities, 6 wine producers in one village, 3 on one street** (4 / 10 / 14 rue
+de Vergy). **8 `Liger-Belair` legal persons** in Burgundy. ⚠️ And the **website publisher can be a
+different legal person from the estate**: Comte Liger-Bélair's site is published by `SAS COMTE
+LIGER-BELAIR` (SIREN `830699930`, NAF **46.34Z négoce**), while the wines come from `SCEA DOMAINE DU
+COMTE LIGER-BELAIR` (SIREN `429010846`, NAF 01.21Z). **A producer domain is not proof of who the
+producer is — read the legal operator.**
+
+#### CDX-44 · `Yountville` — one token, an AVA and two different vineyards
+
+⚠️ **P1. The `CDX-35` (`Koshu`) shape, domestically.** 🏛 §9.160 defines a **Yountville AVA**, but
+Joseph Phelps's `Yountville` is a **vineyard in the Oak Knoll District** (§9.161) — and the FFF
+register independently shows a **second `Yountville Vineyard` belonging to Domaine Chandon.** **Any
+pipeline resolving that token as an AVA is always wrong for this producer.**
+
+#### CDX-45 · A ToS/`robots.txt` conflict — `D-2026-08-06-12` does not cover it
+
+🔴 **P1, and it needs an Akio ruling, not code.** Joseph Phelps's `/terms/` **forbids "data mining,
+robots"** while its `robots.txt` **allows everything** with `Crawl-delay: 10` (honoured). The text was
+**quoted as data and never acted on**. `D-2026-08-06-12` makes a `robots.txt` `Disallow` binding; it
+says nothing about a **ToS that is stricter than the machine-readable directive.** ⚠️ Expect
+recurrence — this is boilerplate on many estate sites.
+
+#### CDX-46 · TTB COLA is CAPTCHA-gated — three independent confirmations
+
+🔴 **P1. A whole evidence class is now closed, and the failure mode is silent.** TTB Public COLA
+returns a **CAPTCHA** (F5/Shape, `bobcmn`, "What code is in the image?"), confirmed by **three
+agents in this batch**. CA SOS = Incapsula **403**; CA ABC unreachable; USPTO/EUIPO unreachable.
+
+**Consequence, measured:** FUTO's **legal entity, permit number and premises address are all
+unknown**, so the `5500`-as-street-number hypothesis is **unverified** (`Silverado` 0 hits; contact
+is a P.O. Box). `INSIGNIA`'s trademark status is unretrieved. 🔴 **All recorded as *not retrieved*,
+explicitly NOT *not registered*.** No agent bypassed the CAPTCHA. ⚠️ **Any future code that treats a
+COLA miss as absence will be wrong**, and `CDX-36` should be read together with this.
+
+#### CDX-47 · `CDX-30` has three forms and is *not* a base rate
+
+⚠️ **P1 — this entry narrows `CDX-30` rather than widening it.** Batch 17 found two new forms and one
+clean negative:
+
+- **Second form — no PDF needed.** Cheval Blanc publishes no PDFs at all, yet its own material gives
+  **four surfaces (39 / 39,5 / 42 / 32,54 ha)** and **five parcel counts (51/52/55/56/59)**, and its
+  **undated** overview says CF 55% / Merlot 40% while the **2018 vintage census** says Merlot 48% >
+  CF 47%. 🔴 **Root cause: the general pages carry no reference year. Values need a *basis year*, and
+  canonical has no field for one.**
+- **Third form — the producer deleted its own primary data.** FUTO's archived pages carry per-vintage
+  **case counts and bottling months**; the live site reproduces the tasting notes **verbatim** but has
+  stripped those lines, and replaced the named founders with a corporate subject. **Loss along the
+  time axis of the same URL.** A pipeline reading only the live site concludes "production not
+  published" — wrongly.
+- ✅ **Clean negative.** For Joseph Phelps, text extraction and 150 dpi visible-face rendering **agree
+  exactly** on both PDFs, and the bottle photo matches the sheet's vintage. **`CDX-30` is not a base
+  rate** — it must be tested per producer, not assumed.
+
+⚠️ **And the statutory layer is not exempt.** 🏛 INAO's plain `Saint-Émilion` cahier des charges,
+ch. VI, **cites the wrong SIQO** (`Saint-Émilion grand cru`) — verified with two extractors **and a
+110 dpi page render**. Separately, the INAO Beaune product page's only downloadable PDF is **named
+`CDC-Bellet.pdf`** (legitimately a multi-AOC compendium, but a machine-readable surface that
+disagrees with its content). **A `🏛` class does not guarantee internal consistency.**
+
+### Batch 17 — evidence added to existing entries, no new numbers
+
+| # | What Batch 17 adds |
+|---|---|
+| **CDX-15** | 🔴 **A fifth resolution, by a fifth route — and this one makes the test inapplicable.** FUTO's front label carries **`FUTO` and a two-digit vintage, nothing else** (read at 1400px across 4 official bottle shots): no `Estate`, `5500`, `Oakville`, `Stags Leap District`, `Cabernet Sauvignon` or `Napa Valley`. **The two wines are distinguished only by metal colour** (copper = 5500, silver = Oakville). The "is the word on the label" test that settled Ridge / Turley / Darioush / Chappellet **cannot be run here**. ✅ Separately, `Proprietary Blend` **is** a `CDX-15` instance for Insignia and falls on the **Dominus side** — 2022 Insignia is **92% CS**, so a varietal designation was lawful under 🏛 §4.23(b) with 17 points to spare; the label prints `RED WINE`. **Better than Dominus: the estate publishes its *reason*** — Joe Phelps chose the name to *"emphasize the importance of blending as a determinant of quality over varietal designation."* |
+| **CDX-23** | ✅ **Two clean gap confirmations** — Cheval Blanc and FUTO are absent entirely and **the matcher is correct** in both. Cheval Blanc's 10 whole-record substring hits are **all `producer='Bordeaux'` vintage-guide reference records** (the `CDX-6` non-bottle class, exactly as Figeac found); FUTO returns **0 and 0**, so the short-token false-positive risk did not materialise |
+| **CDX-33** | ⚠️ **Reproduced twice more.** The intake evidence string says `canonical 384 生産者`; **three further independent measurements this batch return 383.** Not quoted in any dossier |
+| **`label=null` family** | 🔴 **Three CORRECT instances, and they must not be "fixed".** Roumier both rows (Bonnes-Mares' two soils are vinified apart but **assembled for bottling**; Corton-Charlemagne is *"le seul vin blanc du Domaine"*) and Phelps row 1 (the wine genuinely **has no cuvée name** — the label prints brand + varietal + AVA). **No physical-label task for any of the three.** 🔴 **The opposite of Batch 12's Bordeaux verdict: the test must be run per producer, never applied section-wide.** ⚠️ Cheval Blanc is the contrary case in the same batch — **both rows genuinely unseparable**, proved: `Le Petit Cheval`'s label **also** prints `St Émilion Grand Cru` and its bottling line reads `Mis en bouteille au Château Cheval Blanc`; `petit cheval` = **0 hits in 704 rows** across 3 spellings; and for 2018 **both wines are labelled 14,5°**, so alcohol cannot split them either |
+| **CDX-12** | ⚠️ **Second and third instances of literal double-quotes stored inside `name`** — `liger-belair-aux-cras-2009` (`'"Aux Cras"'`) and the `Le Millandes` record. **An ingest-path artefact, not producer-specific** |
+| **Statutory** | ✅ **Three settled questions worth reusing.** ① The **Saint-Émilion classification does not move with a later arrêté**: 2014 and 2018 sit inside the 2012 arrêté's window (`à compter de la récolte 2012`) and both labels print the `A`, despite the estate's 2021 withdrawal — the **exact mirror of Figeac's promotion**. ② 🏛 **§4.26 asymmetry**: one winery cannot be inside both Oakville (§9.134) and Stags Leap District (§9.117), so `Estate bottled` cannot be lawful on both FUTO wines absent a second bonded premises — **no violation alleged**, the estate never uses the term. ③ **Chambolle-Musigny is named in Corton-Charlemagne's `aire de proximité immédiate`**, which is *why* a Chambolle house may legally make it |
+| **Registers** | ✅ **Positive controls now run in BOTH directions and both directions fire.** Cheval Blanc **is** in Agence Bio (numéroBio 60268) — but from **2024-03-12**, and the certified productions are **vegetables/fruit/flowers/herbs**; `Raisin de cuve` and `Vins de raisin` are **absent** (3 positive controls return both). The engagement covers the **polyculture, not the vines**. FUTO and Phelps are the **inverse of Darioush**: both are in the **FFF register** (Phelps with 7 certified vineyards) while **neither producer claims it** — Phelps says `Fish Friendly` **0 times** in 143,732 chars. **A register can contradict a producer's claim *and* a producer's silence** |
+| **Retrieval** | 🔴 **A 403 by User-Agent is NOT producer refusal.** Comte Liger-Bélair's host (o2switch `tiger-protect`/`badbots`) returns 403 by UA **while `robots.txt` grants full access**. Must be distinguished from `CDX-31` in every dossier's `## Sources` |
+
 ## Standing cautions for whoever writes this code
 
 1. 🔴 **The menu is not reliably the defective side.** Four counter-examples: Billecart's `Le Réserve`
@@ -695,6 +854,21 @@ bottles**, a 12× error on a scarcity claim that is directly floor-facing.
 
 ## Last Updated
 
+2026-08-07 — **Batch 17 additions appended** (`CDX-38` … `CDX-47`, plus evidence added to `CDX-12`,
+`-15`, `-23`, `-33` and the `label=null` family), under Phase 17 Closing Mode. 🔴🔴 **Batch 17 moves
+the problem upstream a third time — to the field every other check is keyed on.** Batch 15 found
+canonical's **values** wrong on rows the pipeline calls correct; Batch 16 found the **producer's own
+material** self-contradictory; **Batch 17 finds canonical's *identity of the producer* wrong.**
+**Three of six producers carry a canonical producer string with no evidence path in any producer,
+registry or certification source — and `CDX-39` is an outright fabrication**, `Louis Liger-Belair`,
+disproved three ways, currently holding two bottles ($540) under an unrelated famous domaine's name
+at `confidence 0.0`. 🔴 **`CDX-38` names the third defect shape** — a *source-string-orphaned record*,
+neither gap nor conflict, with a cheap canonical-wide detection recipe. 🔴 **`CDX-41` corrects
+`CDX-6`: the non-bottle population is 328/928 (35.3%), not ~130 — an undercount of ~2.5×.**
+⚠️ **`CDX-47` narrows rather than widens `CDX-30`** — two new forms, but a clean negative on Joseph
+Phelps proves **it is not a base rate**. 🔴 **`CDX-45` needs an Akio ruling, not code** (a ToS
+stricter than `robots.txt`). **No new investigation was performed to write this section; `CDX-1` was
+not investigated further, Matcher V2 was not begun and Shape C was not begun.** Earlier:
 2026-08-06 — **Batch 16 additions appended** (`CDX-30` … `CDX-37`, plus evidence added to `CDX-17`,
 `-18`, `-19`, `-20`, `-21`, `-23`, `-24`, `-26`, `-28`, `-29` and the `label=null` family), under
 `D-2026-08-06-11`. 🔴 **Batch 16 moves the problem one layer upstream again.** Batch 15's serious

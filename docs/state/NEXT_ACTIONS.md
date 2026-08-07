@@ -12,7 +12,96 @@
 
 ---
 
-## 0. ✅ Batch 16 is closed — 6 of 6 written, 4 of 6 cleared the bar, all four High.
+## 0. ✅ Batch 17 is closed — 6 of 6 written, 5 of 6 cleared the bar. Closing Mode is working.
+
+**The first batch under Research Layer Closing Mode** (`D-2026-08-07-01`): the objective is no longer
+bottle coverage but **minimising unfinished producers at the established standard.** Six 2-bottle
+producers — **Domaine du Comte Liger-Bélair, Louis Liger Leblanc, Domaine Georges & Christophe
+Roumier, Château Cheval Blanc, FUTO, Joseph Phelps** — at **2 concurrent agents**, Opus / Medium.
+**No cache existed for any of the six.** Coverage **575 → 587 / 704 (81.7% → 83.4%)** across **102
+dossiers**. Remaining: **80 producers / 117 bottles**. Binding producer criterion: **102 / 182
+(56.0%)**.
+
+✅ **Cleared: 5.** Cheval Blanc ~88% / High, Joseph Phelps ~86% / High, Roumier ~85% / High, Comte
+Liger-Bélair ~82% / High, FUTO ~78% / Medium-High.
+🔴 **Sub-bar: 1.** Louis Liger Leblanc ~48% / Medium-Low — **absence proved on five register paths,
+each with a positive control. Not padded.**
+
+✅ **5/6 is the best clear rate since Batch 14, against this document's own standing warning that a
+value-ordered 2-bottle batch should be expected to clear at ~2/6.** The lever was the one Batch 16
+identified: **profiles were mixed deliberately** (Burgundy ×3 / Bordeaux ×1 / New World ×2) rather
+than drawn off the top of the value list. **That prediction method is now confirmed twice and should
+be used to shape Phase 18.**
+
+### 🔴 The findings that should shape Phase 18
+
+🔴🔴 **① The problem has moved upstream a third time — to the field every other check is keyed on.**
+Batch 15 = canonical's **values** wrong on rows the pipeline calls correct. Batch 16 = the
+**producer's own material** self-contradictory. **Batch 17 = canonical is wrong about *who the
+producer is*.** Three of six producers carry a canonical producer string with **no evidence path in
+any producer, registry or certification source** (`CDX-40`), and **one is fabricated outright**
+(`CDX-39`): `Louis Liger-Belair`, disproved three ways, currently holding **two bottles / $540 under
+an unrelated famous domaine's name** at `confidence 0.0`. 🔴 **Consequence for method: verifying
+values against the producer presumes you have the right producer. That presumption is now measured
+at 3 failures in 6.** `CDX-38` names the shape — a *source-string-orphaned record*, neither gap nor
+conflict — and gives a **cheap canonical-wide detection recipe** that needs no research.
+
+🔴 **② A surname is not a producer key, and neither is a domain.** `CDX-43`: **`domaine-roumier.fr`
+belongs to Domaine *Laurent* Roumier**, not to the subject of the OBP rows — **the most natural
+search string returns the wrong producer.** Scale measured: **11 `Roumier` entities, 6 wine producers
+in one village, 3 on one street**; **8 `Liger-Belair` legal persons.** And Comte Liger-Bélair's
+website is **published by a different legal person than the one that makes the wine** (négoce SAS vs
+viticulture SCEA). **Only the legal operator separates them.**
+
+⚠️ **③ `CDX-30` narrows rather than widens — it is not a base rate.** Two new forms appeared (Cheval
+Blanc: undated pages contradicting dated ones, root cause = **no basis year**; FUTO: **the producer
+deleted its own primary data**, loss along the time axis of one URL). But **Joseph Phelps is a clean
+negative** — extraction and visible-face rendering agree exactly. ✅ **Test it per producer; do not
+assume it.** ⚠️ And the statutory layer is not exempt: **INAO's own Saint-Émilion cahier des charges
+cites the wrong SIQO.**
+
+🔴 **④ A whole evidence class is closed. TTB COLA is CAPTCHA-gated**, confirmed by **three
+independent agents** (`CDX-46`), with CA SOS at 403 and CA ABC unreachable. The measured cost: FUTO's
+**legal entity, permit number and premises address are all unknown.** **No agent bypassed it**;
+everything was recorded as *not retrieved*, never *not registered*. **Any Phase 18 producer needing
+label verification from COLA should be expected to fail that route** — budget the estate's own bottle
+shots instead.
+
+### 🔴🔴 ONE RULING REQUIRED FROM AKIO — it did not exist before Batch 17
+
+**`CDX-45`: Joseph Phelps's `/terms/` forbids "data mining, robots" while its `robots.txt` allows
+everything** with `Crawl-delay: 10` (honoured). **`D-2026-08-06-12` makes a `robots.txt` `Disallow`
+binding and says nothing about a ToS stricter than the machine-readable directive.** The text was
+quoted as data and never acted on. ⚠️ **This is boilerplate on many estate sites, so it will recur —
+and the Chiquet precedent shows the cost of the strict reading is roughly one dossier at ~55%.**
+
+### Recommended Phase 18
+
+**Selection stays on `D-2026-08-07-02`'s stated priority, with profile mixing as the explicit lever**
+(confirmed twice now). Six producers, 2 concurrent, Opus / Medium.
+
+🔴 **`Pascal Cotat` + `François Cotat` are owed and must run as a pair, never split** — deferred from
+Phase 17 on availability and value, but the surname distinction has to be drawn **once, with both
+sets of evidence in hand** (the `CDX-34` / `CDX-43` lesson, now twice reinforced).
+
+**A profile-mixed six worth considering:** the **Cotat pair** (Sancerre, low availability — expect
+sub-bar, accept it) + **Kistler Vineyards** and **Soter** or **Dunn** (New World, the profile that
+clears) + **Philipponnat** (Champagne, publishes technical material, `Clos des Goisses`) +
+**Domaine Hubert Lamy** ($3,780, publishes haute-densité data). ⚠️ **Expect ~4/6, not 5/6** — the
+Cotat pair is deliberately drawn from the profile that fails.
+
+⚠️ **Remaining tier note:** 80 producers / 117 bottles. **The 2-bottle tier still has depth**, so
+Phase 19 will not yet face the 1-bottle tail; the tie-break in `D-2026-08-07-02` holds unchanged.
+
+📈 **Bottle coverage is 83.4%; the binding producer criterion is 56.0% — the two still diverge by 27
+points.** 🔴 **The Restaurant Beta trigger question is UNCHANGED and still unanswered**: Akio has
+stated that Research >80% triggers parallel Restaurant Beta Planning, but **which figure that refers
+to remains unconfirmed and planning has NOT been started.** Under `D-2026-08-06-05` only the producer
+criterion is binding. **This still needs one sentence from Akio.**
+
+---
+
+## 0a. ✅ (Historical) Batch 16 is closed — 6 of 6 written, 4 of 6 cleared the bar, all four High.
 
 **The 3-bottle tier's last six**, approved explicitly by Akio (`D-2026-08-06-11`): **René Geoffroy,
 Paul Pillot, Gaston Chiquet, Darioush, Eyrie Vineyards, Kazumi**. Run at **2 concurrent agents**,
@@ -1132,6 +1221,13 @@ alcohol and disgorgement dates. Not attempted.
 
 ## Last Updated
 
+2026-08-07 (updated after **Batch 17** close-out — **5 of 6 cleared the bar**, the best rate since
+Batch 14; `D-2026-08-07-01`. 🔴 **Research Layer Closing Mode.** Coverage **587 / 704 = 83.4%** across
+**102 dossiers**; producer criterion **102 / 182 = 56.0%**; remaining **80 producers / 117 bottles**.
+✅ **Profile mixing is confirmed as the lever** and §0 recommends a profile-mixed Phase 18 with an
+explicit **~4/6** expectation. 🔴 **`Pascal Cotat` + `François Cotat` are owed and must run as a
+pair, never split.** 🔴 **One new Akio ruling is outstanding** — `CDX-45`, a ToS stricter than
+`robots.txt`. ⚠️ **The Restaurant Beta trigger question is unchanged and still unanswered.** Earlier:
 2026-08-06 (updated after **Batch 16** close-out — **4 of 6 cleared the bar, all four High**;
 `D-2026-08-06-11`. Coverage **575 / 704 = 81.7%** across **96 dossiers**; producer criterion
 **96 / 182 = 52.7%**; remaining **86 producers / 129 bottles**. 🔴 **The 3-bottle tier is exhausted**
