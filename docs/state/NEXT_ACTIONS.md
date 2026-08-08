@@ -12,7 +12,119 @@
 
 ---
 
-## 0. ✅ Batch 18 is closed — 6 of 6 written, 🔴 6 of 6 cleared the bar. A first at this tier.
+## 0. ✅ Batch 19 is closed — 6 of 6 written, 4 of 6 cleared. The prediction was right, in advance.
+
+**The third batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged): the objective
+is **minimising unfinished producers**, and bottle coverage is informational only. Six producers —
+**Bollinger + Bérêche et Fils** (the Champagne pair, researched together), **Colgin, Dunn
+Vineyards, Domaine Ghislaine Barthod, Domaine Denis Bachelet** — at **2 concurrent agents**,
+Opus / Medium. **No cache existed for any of the six.** Coverage **599 → 611 / 704 (85.1% → 86.8%)**
+across **114 dossiers**. Remaining: **68 producers / 93 bottles**. Binding producer criterion:
+**114 / 182 (62.6%)**.
+
+✅ **Cleared: 4.** Bollinger ~84% / High, Colgin ~78% / Medium-High, Dunn ~76% / Medium-High,
+Bérêche et Fils ~74% / Medium-High.
+🔴 **Sub-bar: 2.** Denis Bachelet ~55% / Low-Medium, Ghislaine Barthod ~45% / Low-Medium — **both
+absences proved, neither padded.** Barthod's `✅` **and** `📄` layers are both **empty**, on seven
+routes each with a positive control.
+
+✅ **This document predicted ~4/6 and named the two small Burgundy domaines as "the profile that
+fails, included deliberately so the prediction stays honest." It cleared exactly 4/6 and the two
+failures were exactly those two producers.** 🔴 **Batch 18's 6/6 was correctly not carried forward
+as a baseline.** **Profile mixing predicted both the rate and the identity of the failures — that
+is now three confirmations, and it is the selection lever to keep using.**
+
+### 🔴 The findings that should shape Phase 20
+
+🔴🔴 **① The wrong `exact` is now traced to the matcher's comparison, not to the stored data — and
+the same producer proves it twice, in opposite directions.** Denis Bachelet row 1 (`confidence 1.0`,
+all four states `exact`) matched menu `Côte de Nuits` to canonical `Côte de Nuits-Villages` by
+**token-subset containment**, dropping the token that defines the AOC. 🏛 The statute admits **five
+communes only** and one alternative name; **no AOC called "Côte de Nuits" exists.** Row 2, the
+*same shape* (printed ⊂ canonical `name`), was called `unresolved` — **and its evidence string
+"canonical キュヴェ 2 件に一致無し" is factually false.** 🔴 **Consequence for method: `match_state`
+and `confidence` carry no information about which of two identically-shaped rows was judged
+correctly. Third consecutive batch where `confidence 1.0` / `exact` was wrong (15, 18, 19).**
+⚠️ **Note what the dossier did NOT claim** — Gevrey is in the AOC's *aire de proximité immédiate*,
+so the canonical record may still be right. **The claim is that nothing supports the `exact`.**
+
+🔴🔴 **② `CDX-46` is *action-scoped*, and the cost is now itemised.** Browser: COLA's basic search
+and `publicDisplaySearchBasic` are **fully open** (961 records read on one producer; Colgin pulled
+38 records and 6 label images, all SHA-256-distinct under per-certificate isolation).
+🔴 **`action=publicFormDisplay` — the only path to label images — was challenged 3/3**, and the
+Barthod agent hit an image CAPTCHA **in an ordinary browser too.** **Batch totals: `curl` 0/5,
+browser 1 of 3. Nothing bypassed.** ⚠️ **This refines `D-2026-08-07-04`, it does not overturn it.**
+🔴 **And it is the batch's binding cost: both sub-bar dossiers are sub-bar because no physical label
+could be read. For a producer that publishes nothing, the label is the whole dossier.**
+🔴 **Also: the approval-to-vintage lag was measured at 11 years, not the 3–7 currently recorded.**
+
+🔴 **③ `_parts.label = null` means two different things, and one batch measured both.** Dunn: **no
+cuvée exists** (the estate's own "two labels" sentence in two captures seven years apart;
+`cuvée` = 0 across 164,431 chars; control — when Dunn has a cuvée it names it). Denis Bachelet: **a
+cuvée exists and was not printed** (`Vieilles Vignes`). 🔴 **Making cuvée nullable is correct but
+insufficient — `label_state: absent | unprinted | unknown` is the distinction Closing Mode needs**,
+because it separates a row that is solvable from one that is nonexistent.
+
+⚠️ **④ Two long-standing rules acquired counter-examples. Neither should be dropped; both need a
+tie-break.** "Always take the French" — **Bérêche's French pages carry the house's own typo**
+(`Bérèche`) while the **label** and EN `<title>` read `Bérêche`; **the label decides, not the
+language.** And "the Ark precedent" **inverts** on Dunn: Hundred Acre's label printed only
+`NAPA VALLEY`, while Dunn states its Howell label prints **both** names and its Napa label only one.
+🔴 **Verify per producer; a precedent is a hypothesis, not a default.**
+
+⚠️ **⑤ `CDX-45` held at 2 of 6 — the rate is stable at ~1 in 3 across two batches — and the price
+is now a number.** Bollinger is the purest form: **no `robots.txt` at all** (404, zero
+machine-readable limits) plus a database *sui generis* clause in the CGU. 🔴 **The agent fetched
+21 of 153 FR pages, so every negative count in that dossier is scoped to 21 pages, not the site.**
+**That is the concrete cost of the missing ruling, and it is now measurable rather than estimated.**
+
+### 🔴🔴 THE RULINGS OUTSTANDING FROM AKIO
+
+**`CDX-45` — unchanged, now with two batches of rate data (2 of 6, twice) and a measured coverage
+cost (Bollinger: 21 of 153 pages fetched).** `D-2026-08-06-12` makes a `robots.txt` `Disallow`
+binding and says nothing about a ToS stricter than the machine-readable directive. In all four
+instances the text was quoted as data and never acted on, and **no legal interpretation was
+performed.** ⚠️ **The Chiquet precedent prices the strict reading at roughly one dossier at ~55%.**
+
+### Recommended Phase 20 — 🔴 the selection rule needs one change, and this is the batch to make it
+
+**Selection stays on `D-2026-08-07-02`'s priority order — producer completion > official-source
+availability > existing cache > profile mixing > restaurant value > bottle coverage — but the
+*tier ordering* underneath it should now be dropped.** 🔴 **Measured tier split of the remaining 68:
+25 producers hold 2 bottles (50), and 43 hold 1 bottle (43).** **The 1-bottle tail is now 63% of
+unfinished producers**, and under Closing Mode a 1-bottle producer is worth **exactly as much as a
+2-bottle one** — the binding criterion counts producers. 🔴 **Continuing to drain the 2-bottle tier
+first is value-ordering by another name, and it now conflicts with the binding metric.**
+**Recommendation: select Phase 20 on official-source availability × profile mixing alone, drawing
+freely from both tiers.**
+
+**A profile-mixed six worth considering, chosen for source availability, not for bottle count:**
+**Leclerc Briant** and **Marc Hébrart** (Champagne — Leclerc Briant is certified biodynamic and
+publishes substantially, the profile that clears; Hébrart is the grower counterweight)
++ **Hudson** and **Sylvain Cathiard** (New World / Burgundy) + two drawn from the **1-bottle tail**
+to test whether it behaves any differently from the 2-bottle tier — **that test is itself the
+deliverable**, because 43 of the 68 remaining producers live there and nothing is yet known about
+their source depth.
+
+⚠️ **Expect ~4/6 again, and say so plainly.** The profile mix above carries two small growers.
+🔴 **Do not treat Batch 19's accurate prediction as licence to predict less carefully** — it was
+right because the two failures were named in advance and the batch was built to test that naming.
+
+⚠️ **Before launching, re-probe COLA's `action=publicFormDisplay` specifically** (not just the basic
+search — they behave differently), and **check any Burgundy INAO PDF's body for the AOC name**, not
+just that it is a PDF: a valid 120-page PDF of five unrelated AOCs was served from all three
+Chambolle-Musigny product pages, and `file` reports it as a PDF.
+
+📈 **Bottle coverage is 86.8%; the binding producer criterion is 62.6% — the two diverge by 24.2
+points, narrowing for the second consecutive batch.** 🔴 **The Restaurant Beta trigger question is
+UNCHANGED and still unanswered**: Akio has stated that Research >80% triggers parallel Restaurant
+Beta Planning, but **which figure that refers to remains unconfirmed and planning has NOT been
+started.** Under `D-2026-08-06-05` only the producer criterion is binding. **This still needs one
+sentence from Akio.**
+
+---
+
+## 0a. ✅ (Historical) Batch 18 is closed — 6 of 6 written, 🔴 6 of 6 cleared the bar. A first at this tier.
 
 **The second batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged): the objective
 is **minimising unfinished producers**, and bottle coverage is informational only. Six producers —

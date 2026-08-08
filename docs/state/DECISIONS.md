@@ -13,6 +13,112 @@
 
 ---
 
+## D-2026-08-08-03 — A confirmed PDF is not a confirmed source: the AOC name must be read in the body
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Batch 8's silent-failure check — *"a wrong INAO filename guess returns HTTP 200 with
+HTML, so always verify the body is a real PDF"* — is **necessary but no longer sufficient.** Every
+INAO cahier des charges must additionally be verified by **reading the AOC name inside the PDF
+body** before any clause is cited from it.
+
+**Why — measured in Batch 19.** All three Chambolle-Musigny INAO product pages link a "Cahier des
+charges" that returns a **valid 120-page PDF of entirely different appellations** — Cassis,
+Crozes-Hermitage, Gigondas, Languedoc, Pommard. `Chambolle` occurs **once**; `Véroilles` **zero
+times**. 🔴 **`file` reports "PDF document", so the Batch 8 check passes it cleanly.** The older trap
+also recurred separately in the same batch (`PNOCDC-Savigny-les-Beaune.pdf` → 6.9 KB of HTML), so
+both checks are now required, in order.
+
+**Consequences.** Any clause cited from an INAO PDF must be accompanied by evidence that the PDF is
+the right appellation's. The Denis Bachelet dossier's `Côte de Nuits-Villages` commune list — the
+finding that overturned a `confidence 1.0` `exact` — was verified this way and carries the PDF's
+md5. ⚠️ **Findings from earlier batches that cite an INAO PDF were not re-verified**; this decision
+is forward-binding and does not assert that any prior citation is wrong.
+
+---
+
+## D-2026-08-08-02 — `CDX-46` is refined again: the challenge is **action-scoped**, and the vintage lag is longer than recorded
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** `D-2026-08-07-04` stands — COLA remains an **intermittent** route, probed per run,
+never assumed in either direction. It is **refined, not replaced**: the intermittency has a measured
+axis. **The probe must be performed per *action*, not per site**, and a successful basic search is
+**not** evidence that label images are reachable.
+
+**Why — Batch 19 measured the split within single browser sessions.**
+
+| Action | Outcome |
+|---|---|
+| `publicSearchColasBasicProcess.do` (browser) | ✅ **Open.** 961 hits on `%BACHELET%`, 24 on `%DENIS BACHELET%` |
+| `viewColaDetails.do?action=publicDisplaySearchBasic` (browser) | ✅ **Open.** Detail pages read |
+| 🔴 `viewColaDetails.do?action=publicFormDisplay` (browser) | 🔴 **Challenged 3/3.** Support IDs `…082437673`, `…082437785`, `…082440601`, `…082441097` |
+| Any action via `curl` | 🔴 **Challenged 0/5 across the batch** |
+| Whole route, Colgin agent (browser) | ✅ **38 records + 6 label images**, all SHA-256-distinct under per-certificate session isolation |
+| Whole route, Barthod agent (browser) | 🔴 **Image CAPTCHA.** Not bypassed |
+
+🔴 **`action=publicFormDisplay` is the only path to label images** (`D-2026-08-07-04`), so the axis
+that is most often closed is the axis that carries the evidence this workstream most needs.
+**Batch totals: `curl` 0/5; browser 1 of 3.** 🔒 **No agent bypassed a challenge, and none may.**
+
+🔴 **The approval-to-vintage lag is longer than recorded.** `D-2026-08-07-04` states 3–7 years.
+Batch 19 measured **11 years** on a single certificate (2013 approval, `Wine Vintage: 2002`).
+**The rule is unchanged — never transfer a retrieved label's values to the menu's vintage — but the
+bound is restated as "up to at least 11 years", not 3–7.**
+
+**Consequences.** A brief may not record "COLA is open" or "COLA is closed" for a producer; it
+records which *actions* answered. **The measured cost is recorded plainly: both of Batch 19's
+sub-bar dossiers (Ghislaine Barthod ~45%, Denis Bachelet ~55%) are sub-bar because no physical label
+could be read**, and for a producer that publishes nothing the label is effectively the whole
+dossier. ⚠️ **Hazard 1 of `D-2026-08-07-04` did not reproduce** — every agent that retrieved
+attachments isolated sessions per certificate and verified byte-distinctness.
+
+---
+
+## D-2026-08-08-01 — Batch 19 runs the Champagne pair plus four, in Closing Mode, and predicts its own failures in advance
+
+**Authority:** Akio (batch approved by name). **Date:** 2026-08-08. **Status:** closed.
+
+**Decision.** Batch 19 ran under **Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged):
+the governing metric is **producer completion**, bottle coverage is informational only, and the
+objective is **completion, not optimisation**. Six producers, **2 concurrent agents**, Opus /
+Medium, research-only — **Bollinger and Bérêche et Fils researched together** as the Champagne
+pair, then **Colgin, Dunn Vineyards, Domaine Ghislaine Barthod, Domaine Denis Bachelet**.
+**No cache existed for any of the six.**
+
+**Outcome: 4 of 6 cleared.** Bollinger ~84% / High; Colgin ~78%, Dunn ~76%, Bérêche ~74%, all
+Medium-High. 🔴 **Sub-bar: Denis Bachelet ~55% and Ghislaine Barthod ~45%, both Low-Medium, both
+with absence proved and neither padded.**
+
+**Why this is recorded as a decision and not just a result.** `NEXT_ACTIONS.md` predicted **~4/6**
+and **named the two small Burgundy domaines in advance** as "the profile that fails, included
+deliberately so the prediction stays honest." ✅ **The batch cleared exactly 4/6 and the two failures
+were exactly the two named producers.** 🔴 **Profile mixing (Champagne ×2 / New World ×2 / Burgundy
+×2) is now confirmed a third time as the selection lever**, and Batch 18's 6/6 was correctly **not**
+carried forward as a baseline.
+
+**Two standing rules were honoured under direct temptation, and both are affirmed.**
+1. 🔒 **The importer refusal.** Barthod's importer pages **assert the existence of a white Chardonnay
+   `Les Graviers`** — precisely the fact the dossier records as unknown. **Seven URLs were isolated
+   into `IMPORTER_urls_not_ingested.txt` and never fetched.** 🔴 **The consequence was accepted: the
+   WHITE-section question is left open rather than answered, and `C-6` was deliberately NOT
+   declared** (🏛 AOC Bourgogne permits *"VINS BLANCS, ROUGES ET ROSÉS"*, so the placement is not
+   statutorily impossible). **Second consecutive batch in which the refusal held against exactly
+   the missing facts.**
+2. 🔒 **The Batch 18 rule against circumstantial section arguments.** Bérêche's two-way `Rive Gauche`
+   `candidate` was resolved on the **physical label and the house's own text**, and the menu's
+   `BLANC DE NOIRS` section was **not used** in the decision.
+
+⚠️ **One selection rule is recommended for change and is NOT decided here.** The remaining 68
+producers split **25 at 2 bottles / 43 at 1 bottle**, so the 1-bottle tail is now 63% of unfinished
+producers and, under Closing Mode, worth exactly as much per producer. **Dropping the tier ordering
+is proposed in `NEXT_ACTIONS.md` for Phase 20 and awaits the next batch's approval.**
+
+🔒 **Canonical, `REGISTER.md`, intake, the matcher and ARIADNE were not modified. Zero canonical
+writes. No engineering work, no repository-wide verification.**
+
+---
+
 ## D-2026-08-07-04 — `CDX-46` is restated: TTB COLA is **intermittent**, not closed. It is probed per run, never assumed
 
 **Authority:** Execution (within the standing Research scope). **Date:** 2026-08-07. **Status:** in force.
@@ -1246,6 +1352,17 @@ prohibited outright**; when no official source exists, record "awaiting material
 
 ## Last Updated
 
+2026-08-08 (updated after **Batch 19** close-out; adds **D-2026-08-08-01** (Batch 19 scope and
+outcome — Closing Mode, **4 of 6 cleared, and the two failures were named in advance**),
+**-02** (`CDX-46` refined: the COLA challenge is **action-scoped**, `publicFormDisplay` challenged
+3/3 while basic search was open; the approval-to-vintage lag restated as **up to at least 11
+years**, not 3–7) and **-03** (a confirmed PDF is not a confirmed source — **read the AOC name in
+the body**, after a valid 120-page PDF of five unrelated AOCs was served from all three
+Chambolle-Musigny INAO pages and `file` passed it). 🔴 **`CDX-45` remains the one outstanding Akio
+ruling on the Research Layer**, now with two batches of rate data (**2 of 6, twice**) and a measured
+coverage cost (Bollinger: **21 of 153 pages fetched**). ⚠️ **One selection-rule change is proposed
+and NOT decided** — dropping the bottle-count tier ordering, since **43 of the 68 remaining
+producers hold 1 bottle**. Earlier:
 2026-08-07 (updated after **Batch 17** close-out; adds **D-2026-08-07-01** (Batch 17 scope and
 outcome — **Research Layer Closing Mode**, 5 of 6 cleared) and **-02** (the Phase 17 selection
 tie-break stated explicitly; the surname rule fired on `Liger` rather than `Cotat`; **the Cotat pair

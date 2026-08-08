@@ -1008,6 +1008,162 @@ there is safe. **Verify the body, never the status code.**
 | **`label=null` family** | 🔴 **A third face, distinct from Batch 12's over-proposal and Promontory's under-proposal.** Kistler row `297018925a` returns `unresolved` — which is **correct, but for a reason the matcher did not have**: the estate supplies **three** evidenced candidates (appellation-level `Russian River Valley Pinot Noir`, `Laguna Ridge Vineyard`, `Silver Belt / Cuvée Natalie`). 🔴 **`label=null` correctness depends on the *producer-side* candidate count, which the matcher never observes.** A `CDX-15` instance was explicitly **declined** here — candidate ① is unproven |
 | **`CDX-15` / `3f-10`** | ✅ **Sixth confirmation that pattern existence is not evidence.** Soter's `'Estates,'` is **not** a category word: it is **printed on the label** (1400 dpi) and the estate calls it a **series** of four wines, with the plural doing real work (2022 = **95% Eola-Amity Hills Estate + 5% Mineral Springs**). Ridge's company, not Grgich's |
 
+### Batch 19 — new entries
+
+#### CDX-60 · Token-subset containment manufactures a false `exact`, and it drops the token that carries the meaning
+
+🔴🔴 **P0. The first wrong `exact` traced to the comparison itself rather than to stored data.**
+Denis Bachelet row `fd41f75d44` is `match_state: exact` at **`confidence: 1.0`** with all four
+sub-states `exact`. Its evidence reads *"名称トークン集合一致: `'cote de nuits'` ≡
+`'Côte de Nuits-Villages'`"* — a **token-subset** match that discards `Villages`. 🏛 The INAO cahier
+des charges (real PDF, md5 recorded, body verified per `D-2026-08-08-03`) admits **five communes
+only** — Brochon, Comblanchien, Corgoloin, Fixin, Premeaux-Prissey — and permits exactly one
+alternative name, `Vins fins de la Côte de Nuits`. 🔴 **There is no AOC called `Côte de Nuits`.**
+⚠️ **The claim is not that the canonical record is wrong** — Gevrey sits in the AOC's *aire de
+proximité immédiate* — **the claim is that nothing supports the `exact`.** Recommended state:
+`candidate`. **Fix: subset containment must not yield `exact` when the discarded token is an
+appellation-defining term; and an appellation-typed field must be validated against a controlled
+AOC vocabulary rather than compared as free tokens.**
+
+#### CDX-61 · The matcher gave opposite verdicts to two identically-shaped rows, and one evidence string is factually false
+
+🔴🔴 **P0, and it is the reason `confidence` cannot be trusted as a filter.** Both Denis Bachelet
+rows have the same shape — printed string ⊂ canonical `name`. Row 1 → `exact` / `1.0` (`CDX-60`).
+Row 2 (`5eb80a89ae`, `Gevrey-Chambertin` 1991) → `unresolved` / `0.0`, with the evidence string
+*"`'Domaine Denis Bachelet'` の canonical キュヴェ 2 件に一致無し"* — 🔴 **which is false**:
+`bachelet-gevrey-1991` exists with **that exact vintage and subregion**, differing only by
+`Vieilles Vignes` inside `name`. **Third consecutive batch in which `confidence 1.0` / `exact` was
+wrong (15, 18, 19).** 🔴 **Consequence: neither `match_state` nor `confidence` carries information
+about which of two identically-shaped rows was judged correctly, so neither can gate an automated
+pass.** ⚠️ Row 2 is **unreachable, not a gap** — creating a record would duplicate (the
+Laurent-Perrier lesson, third firing).
+
+#### CDX-62 · `_parts.label = null` conflates "no cuvée exists" with "the cuvée was not printed"
+
+🔴 **P1. One batch measured both meanings, which is what makes this actionable.**
+**Dunn = no cuvée exists.** The estate's own words in two captures **seven years apart**: *"Dunn
+Vineyards produces **two labels**, Howell Mountain and Napa Valley."* `cuvée`/`cuvee` = **0 across
+164,431 chars**, and the control is decisive — when Dunn *does* have a cuvée it names it
+(`El Camino`, `Trailer Vineyard`). **Denis Bachelet = a cuvée exists and was not printed**
+(`Vieilles Vignes`, which TTB files as a *separate* Fanciful Name and which occurs **0 times** in
+both INAO statutes — an unregulated commercial mention). 🔴 **Making `cuvée` nullable is correct but
+insufficient. Fix: `label_state: absent | unprinted | unknown`**, which is precisely the axis
+Closing Mode needs — it separates a row that is solvable from one that is nonexistent. **Correct key
+for the `absent` case: `producer × appellation × varietal × vintage`.**
+
+#### CDX-63 · No intra-record field-consistency check — one record contradicts itself
+
+⚠️ **P2, cheap to detect.** Bollinger's canonical record states **160 ha** in `house_style` and
+**180 ha** in `terroir` **in the same record** (the house says 180). The `house_style` string is
+**copy-pasted into all four Bollinger records**, so a single error propagates producer-wide. Same
+family as Batch 18's Hubert Lamy record whose `subregion` said Premier Cru while `classification`
+said village. **No check compares two fields of one record against each other.**
+
+#### CDX-64 · No detector for a numeric value with no producer evidence path
+
+🔴 **P1 — this is `CDX-40` extended from producer strings to numeric fields.** Bollinger's
+`aging: "30-36 months"` has **0 hits across FR, EN, JA and the archived fiche**; the house says only
+"more than twice the appellation minimum". 🔴 **And Denis Bachelet's two records carry the
+byte-identical `aging: "18 months barrel (30% new oak)"` for two different wines 15 vintages
+apart** — the **Roumier form baked into canonical**, not merely risked. Also `terroir_en: "Jadda
+soils"`, a word absent from both INAO statutes and every public source checked, and `points: 93/90`
+with no source. **Fix: every numeric/attribute field needs a provenance + source-layer field** —
+which `NEXT_ACTIONS.md` already identifies as the strongest outstanding canonical-schema argument.
+
+#### CDX-65 · Invariant fields drift between vintages of the same cuvée, and nothing notices
+
+🔴 **P1, with a clean control inside one producer.** Bérêche's `bereche-rive-gauche-2020` matches the
+house verbatim (including `4,386 bottles`). **`-2017` and `-2014` are wrong in the same six fields**
+— name, grapes (`PN ~60 / Meunier ~40` vs the house's **100% Meunier**, stated invariably across
+**11 years**), subregion (`Ludes Premier Cru` vs **Mareuil-le-Port**), terroir (**Vesle** vs
+**Marne**), a `Premier Cru` tag (🔴 **Mareuil-le-Port is in neither INAO list — legally
+unclaimable**), and description. 🔴 **One error propagated into four fields and was then duplicated
+into a second vintage record.** **Fix: fields that are invariant across vintages of one cuvée
+(grape composition, commune, terroir, rank) must be checked for consistency across that cuvée's
+records; divergence is a defect signal, not data.**
+
+#### CDX-66 · `_parts.varietal` accepts category words that are not varietals
+
+🔴 **P1, measured project-wide.** `proprietary blend` appears as `_parts.varietal` on **12 rows
+across 8 producers** — Colgin, Dominus, Harlan, Hudson, Joseph Phelps, Mayacamas, Opus One, Ridge.
+🔴 **It is the menu's word, not the producer's**: Colgin's TTB labels read **`NAPA VALLEY RED WINE`**
+and field 10 `GRAPE VARIETAL(S)` = **`N/A`** on all six winery-filed COLAs. `Cabernet Sauvignon` on
+the other Colgin row is likewise not on the label (the winery says "Cabernet Sauvignon-**based**").
+**Fourth instance of the Grgich `'Estate,'` / Mayacamas shape.** **Fix: a controlled varietal
+vocabulary plus a separate `category_word` slot.**
+
+#### CDX-67 · `producer_state: unresolved` conflates "absent from canonical" with "ambiguous candidates"
+
+🔴 **P1, and it directly blocks Closing Mode's arithmetic.** Colgin and Dunn are both
+`producer_state: unresolved` because **they do not exist in canonical at all** (research work),
+which is a different thing from a producer with ambiguous candidates (matcher work).
+**Fix: `producer_absent` vs `producer_ambiguous`** — this would make the binding remaining-producer
+count directly computable from intake instead of hand-mapped in `coverage.py`.
+
+#### CDX-68 · The USA appellation vocabulary cannot express a nested AVA — measured across all 79 records
+
+🔴 **P1, wider than `CDX-53`'s "no Oregon".** All **79** USA canonical records carry
+`region = 'California'` (a single value) and 🔴 **`appellation_id = None` on 79 of 79.** AVA
+granularity survives only as free-text `subregion` — **38 distinct spellings for 79 records**,
+including `Napa Valley — Atlas Peak` and `— Coombsville`. 🏛 Enumerated from the eCFR structure API
+(288 part-9 sections machine-listed): **§9.23 Napa Valley**, **§9.94 Howell Mountain**, whose (c)
+reads verbatim *"is part of the Napa Valley viticultural area"*, with §4.25(e)(3)(ii)'s 85% rule
+retrieved. 🔴 **That parent/child relation is structurally unrepresentable.** ⚠️ **And `Pritchard
+Hill` is not an AVA at all** — **0 hits in 27 CFR Title 27** (positive control: `Howell Mountain` =
+4) — yet canonical stores `subregion = "Napa Valley — Pritchard Hill"` on `Continuum Estate` and the
+menu prints `'Pritchard Hill,'` on a Chappellet row.
+
+#### CDX-69 · The intake evidence template prints a wrong denominator on every unresolved row
+
+⚠️ **P3, trivial, and now confirmed five times.** Every `producer_state: unresolved` row carries
+*"canonical **384** 生産者に一致・別名・近似いずれも無し"*. The measured figure is **383**, now
+re-measured by three further agents in this batch alone. **The verdict is correct; the denominator
+is boilerplate and wrong.** ⚠️ **`CURRENT_STATE.md` already forbids quoting 384.**
+
+#### CDX-70 · A base year printed as a vintage is invisible to the matcher, though canonical already models it
+
+⚠️ **P2, and the fix is cheap because the target representation exists.** Bollinger row
+`a76245c448` prints `'PN VZ15,' Brut` with `source_vintage_raw: 2015`. 🔴 **The `15` is a base year,
+not a vintage declaration** — settled four ways: the house verbatim (*"L'année 2015 est le **socle**
+de cet assemblage"*), 📄 the house's own fiche using the **field name** `Base wine:` with no
+`Vintage` field (design-level evidence), **no 4-digit year on the label**, and the control on the
+same page — `La Côte aux Enfants`, which **does** print `2012`. 🔴 **canonical already stores
+`vintage: "NV (Base: 2019)"`, so this is a data problem, not a schema problem.**
+**Fix: when `_parts.label` ends in two digits matching `source_vintage_raw`, flag a probable base
+year and match against the `NV (Base: YYYY)` form.** Today it surfaces only as bare `unresolved`.
+
+#### CDX-71 · The `dosage` contamination correlates with the English page, not with Champagne
+
+🔴 **P1 — a better hypothesis for `CDX-5`, and it is testable without research.** The
+five-consecutive-Champagne-producer streak **broke at six**: Bérêche's canonical `3 g/L` **matches**
+the house, and two of Bollinger's records at `6 g/L` are **correct**. But Bollinger's Special Cuvée
+is stored `7-8 g/L` — 🔴 **exactly the English page**, while the **French** says **6–7** and the 2014
+fiche says 8–9. Control: PN VZ15's FR and EN both say 7, so the split is real, not an extraction
+artefact. **Fix / detection recipe: list every producer whose FR and EN pages carry different
+numbers for the same field; that set is the predicted contamination population.**
+⚠️ **Related caution for any normalisation work: "always take the French" acquired its first
+counter-example.** Bérêche's **label** and EN `<title>` read `Bérêche` (circumflex) while its
+**French pages carry the house's own typo** `Bérèche` (grave). **The label decides, not the language.**
+
+### Batch 19 — evidence added to existing entries
+
+| Entry | Evidence added |
+|---|---|
+| **`CDX-46`** | 🔴🔴 **Refined again: the challenge is *action-scoped*, not site-scoped** (`D-2026-08-08-02`). Browser: basic search and `publicDisplaySearchBasic` **open** (961 hits on `%BACHELET%`; Colgin read **38 records + 6 label images**, all SHA-256-distinct under per-certificate isolation). 🔴 **`action=publicFormDisplay` — the only path to label images — challenged 3/3** (support IDs `…082437673`, `…082437785`, `…082440601`, `…082441097`); the Barthod agent hit an image CAPTCHA **in a browser too**. **Batch totals: `curl` 0/5, browser 1 of 3. Nothing bypassed.** 🔴 **Cost: both sub-bar dossiers are sub-bar because no label could be read.** ⚠️ **And the approval-to-vintage lag measured at 11 years** (2013 approval, vintage 2002), longer than the recorded 3–7. **A successful basic search is not evidence that images are reachable** |
+| **`CDX-12` / `S-2`** | 🔴 **Measured properly at last, and the project's own figure was an order of magnitude low.** Batches 5–7 said "9+"; Batch 18 said 110 begin with `"`. The scan now gives **89 records whose `name` is *fully wrapped* in literal double quotes and 175 of 928 containing a double quote at all.** ⚠️ **86 of the 175 use quotes meaningfully — a blanket strip would be wrong.** Barthod's `"Les Véroilles"` is one of the 89 |
+| **`CDX-9`** | 🔴🔴 **The sharpest instance yet: the register-name route AND the domain route both land on the wrong producer.** `domaine-bachelet.fr`, `domainebachelet.fr`, `domainebachelet.com`, `bachelet.wine` **all belong to Domaine Jean-Claude Bachelet et Fils, Saint-Aubin**, whose `<meta name="author">` reads `Domaine Bachelet` — while **Denis Bachelet's own viticulture company is literally registered `DOMAINE BACHELET`** (SIREN `424004547`) and 🔴 **no `DENIS BACHELET` exists under NAF `01.21Z` at all.** **21 `Bachelet` legal persons** under 01.21Z; **`Bachelet-Ramonet` is two legal persons** at one address; **`BERNARD BACHELET` is another active vigneron in Gevrey-Chambertin, ~300 m away.** ⚠️ **`Bérêche`: 29 legal persons, 6 in Ludes, three at one address**, plus 5 more Bérêche growers at Verzenay/Verzy. 🔴 **And the menu's misspelling `Berthod` collides with a real active grower** — `DOMAINE AURELIE BERTHOD`, SIREN `829792928`, NAF 01.21Z. ✅ **The mandatory `Bachelet` ↔ `Bachelet-Monnot` pre-check was confirmed at SIRET, not merely repeated** |
+| **`CDX-40`** | 🔴 **Fired again, in the same village as Roumier: no legal person named `Domaine Ghislaine Barthod` exists in the French register** — the person is registered `BARTHOD-MICHEL, Ghislaine`. 🔴 **Her sole trader (SIREN `343319042`, since 1986) was CLOSED on `2025-07-25`; the only active Chambolle vineyard entity is now `BOILLOT-BARTHOD` (SIREN `440146546`).** ⚠️ **Both OBP vintages (2017, 2020) fall in the window where both coexisted — the bottling entity is undetermined.** ✅ **Clean negatives: Bollinger** (label, `<title>`, mentions légales and SIRET `33459477700016` all agree, RCS/SIRET/TVA match the register exactly) |
+| **`CDX-23` family** | 🔴 **Two more producers absent from canonical entirely — the Abreu/Soter shape, now at five.** `Colgin` and `Dunn` both return **0 on producer-equality**. ⚠️ **Both whole-record substring scans returned pure collisions and nothing else**: `colgin` hits two `Aubert Wines` descriptions ("ex-Peter Michael / Colgin"), and `dunn` hits **`Jeb Dunnuck` inside an Egly-Ouriet `obp_note`** — the Bollinger `bolling` / `Claude Bolling` shape. 🔴 **Report collisions separately from hits.** Also `jubilation`/`cariad`/`ix estate`/`tychson`/`herb lamb`/`Trailer`/`Retro` = **0 each** |
+| **`CDX-45`** | ⚠️ **Held at 2 of 6 — the rate is stable at ~1 in 3 across two batches — and the price is now a number.** 🔴 **Bollinger is the purest form: no `robots.txt` at all (404, zero machine-readable limits) plus a database *sui generis* clause in the CGU forbidding "l'extraction ou la réutilisation répétée et systématique". The agent fetched 21 of 153 FR pages, so every negative count in that dossier is scoped to 21 pages, not the site.** Colgin's **superseded 2024** terms forbade "data mining, bots, spiders" and allowed search spiders *"but not caches or archives"*; **its current terms contain none of those words.** Clean negatives: Dunn (0 hits across a 13,773-char ToS), Bérêche (no clause), Barthod and Denis Bachelet (no site to have one). **Quoted as data, acted on in no way, no legal interpretation performed** |
+| **`CDX-31`** | 🔴 **Third and fourth measured instances of `D-2026-08-06-12`'s price, all recorded rather than worked around.** `domaine-magnien.com` disallows seven language paths — **not fetched**; **CCOF's member API sits under a disallowed `/wp-json/` — not fetched**, so CCOF is "not listed", never "not certified"; Colgin's `/credits` — **not fetched, live or archived** |
+| **`CDX-59`** | ⚠️ **Three more soft-404 forms, none caught by status code or size.** Dunn's archived `sitemap.xml` is **md5-identical to `/contact/`**; Bollinger's `charte.pdf` returns **HTTP 200 with HTML** (caught by `file`) and its **404 page is 339,824 bytes**, so a 404 looks like success on size alone; champagne-bollinger.com is a Nuxt SPA whose **URLs require a trailing slash** or 302 to a 333-byte stub. 🔴 **And the hazard reached the statutory layer** — see `D-2026-08-08-03`: a **valid 120-page PDF of five unrelated AOCs** was served from all three Chambolle-Musigny INAO pages, and `file` passes it |
+| **`CDX-41`** | ✅ **`383` re-measured by three more agents. The `384` boilerplate is now `CDX-69`** |
+| **`CDX-15` / `3f-10`** | ✅ **Seventh confirmation, and the largest population yet: `proprietary blend` on 12 rows across 8 producers** — see `CDX-66` |
+| **`CDX-51`** | 🔴 **Reinforced from the producer side.** Bérêche's `Rilly-la-Montagne` is a **real cuvée on an unlinked page** (HTTP 200, full fiche, absent from the grid, the sitemap and the 2026 Livret), 🏛 statutorily valid — the INAO cahier des charges **expressly authorises commune names as wine names**, and this house names five cuvées that way — and `rilly` appears in **0 of 928** canonical records. 🔴 **The menu is right and canonical is empty: a true gap, not the Batch 14 appellation-in-cuvée-position shape.** Use the label/statute spelling `Rilly-la-Montagne`, not the menu's `Rilly La Montagne` |
+| **`CDX-57`** | 🔴 **A rank was never checked at `confidence 0.95` with `cuvee_state: exact`.** Barthod row 2 prints `Premier Cru`; 🏛 `Les Véroilles` is the first of Chambolle's 24 premier cru climats **but its `LIEUDIT` column reads `Les Véroilles (en partie)`**, and Ch. XII §2 lets non-1er-cru parcels carry the same climat name at **≤ half the appellation's type size**. 🔴 **So the name exists legally as both village and premier cru; only the physical label decides.** Flagged **unverified**, not called wrong |
+| **`CDX-55`** | 🔴 **The inverse shape: a producer rewrote its owner's own words.** LVMH's 2017-11-21 release says *"selective **acquisition** of the best existing terroirs"* and states **60% sold / 40% retained**; Colgin's `/history/` prints the same sentence as *"**partnering** with the best terroirs"* and says only "strategic partner" (`majority`/`stake`/`acquire` = 0 hits). 🔴 **The 🏢 layer contradicts the ✅ layer on the ✅ side's own quotation.** ⚠️ **Counterpart at Bollinger: ownership was NOT established** — SJB is Président of five sister companies but **not of `CHAMPAGNE BOLLINGER`**, whose directors are all natural persons, and French registers do not publish shareholders. 🔴 **That is "unconfirmed", not Cheval-Blanc "silence" — do not blur them** |
+| **`CDX-27`** | 🔴 **Inverted at Bollinger: the register says MORE than the producer.** 🏛 Agence Bio records `Production` / `Raisin de cuve` since **2022-07-21**, yet `biologique` occurs **0 times** in the house's pages. Counterpart at Denis Bachelet: **no organic registration at all** (`nbTotal: 0` by SIRET, `est_bio: false`), a different state from Bachelet-Monnot's `ARRETEE` |
+
 ## Standing cautions for whoever writes this code
 
 1. 🔴 **The menu is not reliably the defective side.** Four counter-examples: Billecart's `Le Réserve`
@@ -1027,6 +1183,24 @@ there is safe. **Verify the body, never the status code.**
 
 ## Last Updated
 
+2026-08-08 — **Batch 19 additions appended** (`CDX-60` … `CDX-71`, plus evidence added to `CDX-9`,
+`-12`, `-15`/`3f-10`, `-23`, `-27`, `-31`, `-40`, `-41`, `-45`, `-46`, `-51`, `-55`, `-57`, `-59`),
+under Phase 19 Closing Mode. 🔴🔴 **Batch 19 moves the problem to the matcher's own comparison.**
+Batch 15 found canonical's **values** wrong on rows the pipeline calls correct; Batch 16 found the
+**producer's own material** self-contradictory; Batch 17 found canonical wrong about **who the
+producer is**; Batch 18 traced a customer-facing error to the **importer's physical back label**.
+**Batch 19 finds the defect inside the comparison**: `CDX-60` — a `confidence 1.0` `exact` produced
+by **token-subset containment that discards the token defining the AOC** (`Côte de Nuits` ≡
+`Côte de Nuits-Villages`, where 🏛 no AOC named `Côte de Nuits` exists) — and `CDX-61`, in which the
+**same producer's other row, of identical shape, was called `unresolved` on an evidence string that
+is factually false.** 🔴 **Consequence for anyone building an automated pass: `match_state` and
+`confidence` carry no information about which of two identically-shaped rows was judged correctly,
+so neither can gate one. Third consecutive batch in which `confidence 1.0` / `exact` was wrong.**
+⚠️ **`CDX-62` is the cheapest high-value item here** — one batch measured both meanings of
+`_parts.label = null` (Dunn: no cuvée exists; Denis Bachelet: a cuvée exists and was not printed),
+and `label_state` is the axis Closing Mode needs to count what is actually solvable.
+🔴 **`CDX-45` remains the one outstanding Akio ruling**, now with a measured price: Bollinger was
+researched from **21 of 153 pages**. Earlier:
 2026-08-07 — **Batch 18 additions appended** (`CDX-48` … `CDX-59`, plus evidence added to `CDX-5`,
 `-9`, `-12`, `-23`, `-15`/`3f-10`, `-30`, `-31`, `-41`, `-45`, `-46`, `-47` and the `label=null`
 family), under Phase 18 Closing Mode. 🔴🔴 **Batch 18 does not move the problem upstream again — it

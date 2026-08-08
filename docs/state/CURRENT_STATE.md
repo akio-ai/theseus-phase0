@@ -48,6 +48,64 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
+**Status: Batch 19 complete — 6 of 6 written, 4 of 6 cleared the bar.** The Research Layer remains
+in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
+established quality standard**, and bottle coverage is informational only. Six producers —
+**Bollinger + Bérêche et Fils** (researched together as the Champagne pair), **Colgin, Dunn
+Vineyards, Domaine Ghislaine Barthod, Domaine Denis Bachelet**. Run at **2 concurrent agents**,
+Medium effort, Opus. **No cache existed for any of the six** — all were full research passes.
+
+✅ **Cleared: 4.** Bollinger ~84% / High, Colgin ~78% / Medium-High, Dunn Vineyards ~76% /
+Medium-High, Bérêche et Fils ~74% / Medium-High.
+🔴 **Sub-bar: 2.** Domaine Denis Bachelet ~55% / Low-Medium and Domaine Ghislaine Barthod ~45% /
+Low-Medium — **both absences proved, neither padded.** Barthod's `✅` and `📄` layers are **both
+empty**: absence established on **seven routes**, each with a positive control.
+
+**Coverage: 611 / 704 bottles (86.8%) across 114 dossiers. Remaining: 68 producers / 93 bottles.**
+The binding producer criterion is **114 / 182 (62.6%)**.
+
+✅ **The prediction was correct this time, and it was made in advance.** `NEXT_ACTIONS.md` predicted
+**~4/6** and named the two small Burgundy domaines as the profile that fails. **It cleared exactly
+4/6, and the two failures were exactly the two named producers.** 🔴 **Batch 18's 6/6 was correctly
+not carried forward as a baseline** — profile mixing (Champagne ×2 / New World ×2 / Burgundy ×2)
+remains the lever, and it predicted both the rate and the identity of the failures.
+
+🔴🔴 **The batch's structural finding: `confidence 1.0` / `exact` was wrong for the third
+consecutive batch, and this time the defect is in the matcher's own comparison, not in the data.**
+Denis Bachelet row 1 matches menu `Côte de Nuits` to canonical `Côte de Nuits-Villages` on a **token
+subset**, dropping `Villages` — **the one token that defines the AOC.** 🏛 The INAO cahier des
+charges (real PDF, body verified) admits exactly five communes — **Brochon, Comblanchien, Corgoloin,
+Fixin, Premeaux-Prissey** — and permits exactly one alternative name, `Vins fins de la Côte de
+Nuits`. 🔴 **There is no AOC called "Côte de Nuits".** The same-shaped row 2 (printed string ⊂
+canonical `name`) was called `unresolved`, and **its evidence string — "canonical キュヴェ 2 件に
+一致無し" — is factually false**, since `bachelet-gevrey-1991` exists with that exact vintage and
+subregion. **The matcher gave opposite verdicts to two identically-shaped rows in one producer.**
+
+🔴 **A second structural finding, measured across two agents on the same day: `CDX-46` is
+*action-scoped*, not site-scoped.** In an ordinary browser, COLA's `publicSearchColasBasicProcess.do`
+and `viewColaDetails.do?action=publicDisplaySearchBasic` are **fully open** (961 hits for
+`%BACHELET%` read successfully), while **`action=publicFormDisplay` — the only path to label
+images — was challenged 3/3.** ⚠️ **This refines `D-2026-08-07-04` without contradicting it:** the
+Colgin agent read 38 records and 6 label images in a browser, and the Barthod agent hit an image
+CAPTCHA **in a browser too**. 🔴 **The consequence is concrete and it is what capped two dossiers:
+no physical label could be read for Barthod or Denis Bachelet, and that is the single thing both
+dossiers needed.** Batch totals: **`curl` 0/5; browser 1 of 3.** Nothing was bypassed.
+
+🔴 **`S-2` was re-measured properly and the project's own figure was off by an order of magnitude.**
+Batches 5–7 recorded "9+ records with quote-marks in cuvée names". The machine scan gives **89
+records whose `name` is fully wrapped in literal double quotes, and 175 of 928 containing a double
+quote at all.** ⚠️ **But 86 of the 175 use quotes meaningfully — a blanket strip would be wrong.**
+
+⚠️ **A new PDF trap, and the existing check does not catch it.** All three Chambolle-Musigny INAO
+product pages link a "Cahier des charges" that returns a **valid 120-page PDF of entirely different
+AOCs** (Cassis, Crozes, Gigondas, Languedoc, Pommard; `Chambolle` ×1, `Véroilles` ×0). 🔴 **`file`
+reports "PDF document", so Batch 8's HTTP-200-HTML check passes it.** New rule: after confirming a
+PDF, **read the AOC name in the body.** See §"Batch 19 notes" below.
+
+---
+
+## (Historical) Batch 18 — 6 of 6 written, 6 of 6 cleared the bar
+
 **Status: Batch 18 complete — 6 of 6 written, 🔴 6 of 6 cleared the bar.** The Research Layer remains
 in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
 established quality standard**, and bottle coverage is informational only. Six producers —
@@ -174,7 +232,7 @@ maximum of 2. See §"Batch 12 notes" below.
 
 | # | Criterion | State | Measured |
 |---|---|---|---|
-| **1** | Every OBP producer has a dossier | 🔴 **59.3%** | **108 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6, **Batch 18 +6**). **74 remain.** This — not the 85.1% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: sub-bar dossiers from earlier batches count here. Batch 18 added no sub-bar dossier.** 📈 **Bottle coverage is 85.1% while this figure sits at 59.3% — the two diverge by 25.8 points, narrowing for the first time.** Under `D-2026-08-06-05` only this one is binding |
+| **1** | Every OBP producer has a dossier | 🔴 **62.6%** | **114 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6, Batch 18 +6, **Batch 19 +6**). **68 remain.** This — not the 86.8% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: sub-bar dossiers count here. Batch 19 added 2 sub-bar dossiers, both with proved absences.** 📈 **Bottle coverage is 86.8% while this figure sits at 62.6% — the two diverge by 24.2 points, narrowing for the second consecutive batch.** Under `D-2026-08-06-05` only this one is binding |
 | **2** | Every OBP bottle is linked to a producer | 🟡 **blocked only by ①** | All **704 / 704** rows carry a well-formed producer name (**0** null, **0** malformed). 550 carry a canonical producer id; the **154** that do not are a *canonical* gap, not a research gap — they include producers already dossiered (Pride Mountain 10, Grgich Hills 8, Ganevat 7, Pol Roger 6). Criterion 2 asks for a **producer**, so the **78** rows awaiting a physical label do **not** block it |
 | **3** | Every producer has a documented confidence level | 🟡 **documented, but NOT machine-readable** | Re-measured 2026-08-06 over all **90** dossiers. **85 / 90** carry a `## Confidence` section; **72 / 90** state `reached_70` somewhere. 🔴 **But only 14 / 90 parse with a strict line anchor (`^reached_70:`)** — **50** wrap it in bold (`**reached_70: …`), the remainder embed it in Japanese prose (`ドシエは \`reached_70: NO…`). **18 carry no `reached_70` at all** and **5 have no `## Confidence` section.** All six Batch 15 dossiers use the clean anchored form. ⚠️ **The block described as "machine-readable" is not reliably machine-readable**; any consumer must parse ≥3 shapes. **A formatting fix, not research** |
 
@@ -187,9 +245,9 @@ defect. See §"Batch 12 notes".
 
 | | |
 |---|---|
-| Dossiers | **108** — `research/producers/*.md` (file count verified: 108) |
-| OBP coverage | **599 / 704 bottles (85.1%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12**, **Batch 18 +12** (2-bottle tier — the per-batch yield is flat at +12 from here by construction) |
-| Remaining | **74 producers / 105 bottles** — 🔴 **the 3-bottle tier is exhausted; every remaining producer holds 2 bottles or fewer.** ⚠️ **The 2-bottle tier still has depth: Phase 19 does not yet face the 1-bottle tail** |
+| Dossiers | **114** — `research/producers/*.md` (file count verified: 114) |
+| OBP coverage | **611 / 704 bottles (86.8%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12**, Batch 18 **+12**, **Batch 19 +12** (2-bottle tier — the per-batch yield is flat at +12 from here by construction) |
+| Remaining | **68 producers / 93 bottles** — 🔴 **measured tier split: 25 producers hold 2 bottles (50) and 43 hold 1 bottle (43).** 🔴🔴 **The 1-bottle tail is now the MAJORITY of unfinished producers (43 / 68 = 63%), and under Closing Mode it is worth exactly as much as the 2-bottle tier — the binding criterion counts producers, not bottles.** ⚠️ **Value-ordering the remaining work now actively conflicts with the binding metric. See the Phase 20 recommendation in `NEXT_ACTIONS.md`** |
 | Conflicts register | `research/canonical_conflicts/REGISTER.md` — 20 true conflicts, 54 false positives separated. **Batches 5–11 wrote no new entries.** Batch 8 proposes `C-6` and `P-8`; Batch 10 added evidence to `C-1`, `C-4`, `V-1`, `V-2`, `V-3`, `S-2`, **corrected the recorded impact of `P-2` downward** and left five unnumbered shapes; Batch 11 added evidence to `C-4`, `S-2`, `P-1` and **produced a counter-example to `D-2026-08-05-12`'s reading of `'NV'`**, leaving four further unnumbered shapes; **Batch 12 added evidence to `C-1`, `C-4`, `C-5`, `C-6`, `S-2`, `V-1`, `V-2`, `V-3`, proposes `P-9`, and leaves nine further unnumbered shapes** — all awaiting CTO adjudication, none written |
 | Canonical writes | **Zero.** Read-only throughout |
 
@@ -221,6 +279,191 @@ document use the recomputed basis.**
 | **Batch 16 (6)** | **Kazumi (~86%), René Geoffroy (~86%), Darioush (~85%), Eyrie Vineyards (~80%)** — all four **High** — **+ Gaston Chiquet (~55%, blocked by `robots.txt`), Paul Pillot (~52%, absence proved)**. **The 3-bottle tier's last six** — `D-2026-08-06-11` |
 | Batch 17 (6) | **Château Cheval Blanc (~88%), Joseph Phelps (~86%), Roumier (~85%), Comte Liger-Bélair (~82%)** — all four **High** — **+ FUTO (~78%, Medium-High) + Louis Liger Leblanc (~48%, sub-bar, absence proved on five register paths)** — `D-2026-08-07-01` / `-02` |
 | **Batch 18 (6)** | 🔴 **6 of 6 cleared — no sub-bar dossier.** **Philipponnat (~88%), Soter (~84%), Domaine Hubert Lamy (~84%)** — all three **High** — **+ Pascal Cotat (~80%), François Cotat (~78%), Kistler Vineyards (~78%)** — all three **Medium-High**. **The Cotat pair ran as ONE research unit producing TWO dossiers** — `D-2026-08-07-03` |
+| **Batch 19 (6)** | **Bollinger (~84%, High)** — researched together with **Bérêche et Fils (~74%, Medium-High)** — **+ Colgin (~78%), Dunn Vineyards (~76%)** — all Medium-High — **+ 🔴 Domaine Denis Bachelet (~55%) and Domaine Ghislaine Barthod (~45%), both sub-bar with absence proved, neither padded**. **Predicted 4/6 in advance and hit exactly 4/6, with the two failures correctly named beforehand** — `D-2026-08-08-01` |
+
+**Batch 19 notes (complete — 6 of 6, 4 of 6 cleared).**
+
+- 🔴🔴 **The headline is a matcher defect, and it is the first time the wrong `exact` was traced to
+  the comparison itself rather than to the stored data.** Denis Bachelet row 1 (`confidence 1.0`,
+  all four states `exact`) matches menu `Côte de Nuits` to canonical `Côte de Nuits-Villages` by
+  **token-subset containment**, dropping the token that defines the AOC. 🏛 The INAO cahier des
+  charges (real PDF, md5 recorded, body verified) admits **five communes only** — Brochon,
+  Comblanchien, Corgoloin, Fixin, Premeaux-Prissey — and permits one alternative name,
+  `Vins fins de la Côte de Nuits`. 🔴 **No AOC named "Côte de Nuits" exists.** ⚠️ **The dossier does
+  not claim the canonical record is wrong** — Gevrey sits in the AOC's *aire de proximité
+  immédiate*, so a Gevrey cellar may legally make it. It claims **nothing supports the `exact`**,
+  and recommends `candidate`. 🔴 **Third consecutive batch in which `confidence 1.0` / `exact` was
+  wrong (15, 18, 19).**
+- 🔴🔴 **And the same producer gave the opposite verdict to an identically-shaped row.** Row 2
+  (`Gevrey-Chambertin` 1991, printed ⊂ canonical `name`) was called `unresolved`, and its evidence
+  string **"canonical キュヴェ 2 件に一致無し" is factually false** — `bachelet-gevrey-1991` exists
+  with that vintage and subregion, differing only by `Vieilles Vignes` inside the name. 🔴 **Row 2
+  is therefore *unreachable*, not a gap; creating a record would duplicate** (the Laurent-Perrier
+  lesson, third firing). ⚠️ **But it was still refused resolution**: TTB COLA files
+  `VIEILLES VIGNES` as a *separate* Fanciful Name from blank-fanciful certificates by the same
+  importer, and `vieilles` occurs **0 times** in both INAO statutes — it is an unregulated
+  commercial mention. **VV vs non-VV needs the physical bottle.**
+- 🔴 **`CDX-46` is *action-scoped*, not site-scoped — measured by two agents on one day.** Browser:
+  `publicSearchColasBasicProcess.do` and `viewColaDetails.do?action=publicDisplaySearchBasic`
+  **fully open** (961 hits on `%BACHELET%`; Colgin read 38 records and 6 label images, all
+  SHA-256-distinct under per-certificate session isolation). 🔴 **`action=publicFormDisplay` — the
+  only path to label images — challenged 3/3** (four support IDs recorded). The Barthod agent hit an
+  image CAPTCHA **in an ordinary browser**, contradicting the in-batch observation that the browser
+  route was open. **Batch totals: `curl` 0/5, browser 1 of 3. Nothing bypassed.** ⚠️ **This refines
+  `D-2026-08-07-04` rather than overturning it — the route stays intermittent, but the intermittency
+  now has a measured axis.** 🔴 **It is also the batch's binding cost: the two sub-bar dossiers are
+  sub-bar because no physical label could be read.**
+- 🔴 **COLA's own error rate confirmed again, with a longer lag than the brief assumes.** A
+  `DOMAINE BACHELET` red filed as class **`88 DESSERT/PORT/SHERRY`**; a fanciful name filed as
+  **`VIELLES VIGNES`** (sic); and an approval-to-vintage lag of **11 years** (2013 approval, vintage
+  2002) — 🔴 **longer than the 3–7 years `D-2026-08-07-04` records. Update the assumption.**
+- 🔴 **`S-2` re-measured, and the project's own figure was off by an order of magnitude.** Batches
+  5–7 recorded "9+". The scan gives **89 records whose `name` is fully wrapped in literal double
+  quotes; 175 of 928 contain a double quote at all.** ⚠️ **86 of the 175 use quotes meaningfully —
+  a blanket strip would be wrong.** Barthod's `"Les Véroilles"` is one of the 89.
+- ⚠️🔴 **A new INAO PDF trap that the existing check does not catch.** All three Chambolle-Musigny
+  product pages link a "Cahier des charges" returning a **valid 120-page PDF of entirely different
+  AOCs** (Cassis, Crozes, Gigondas, Languedoc, Pommard — `Chambolle` ×1, `Véroilles` ×0). 🔴 **`file`
+  reports "PDF document", so Batch 8's HTTP-200-HTML test passes it.** The old trap also recurred
+  separately (`PNOCDC-Savigny-les-Beaune.pdf` → 6.9 KB of HTML). **New rule: after `file` confirms a
+  PDF, read the AOC name in the body.**
+- 🔴 **`_parts.label = null` means two different things, and Batch 19 measured both in one batch.**
+  Dunn: **no cuvée exists.** The estate's own words, in two captures seven years apart — *"Dunn
+  Vineyards produces two labels, Howell Mountain and Napa Valley"* — with `cuvée`/`cuvee` = **0**
+  across **164,431 chars**, and a decisive control: when Dunn *does* have a cuvée it names it
+  (`El Camino`, `Trailer Vineyard`). Denis Bachelet: **a cuvée exists and was not printed**
+  (`Vieilles Vignes`). 🔴 **Dunn's "make cuvée nullable" conclusion is correct but insufficient;
+  a `label_state: absent | unprinted | unknown` is what separates a solvable row from a
+  nonexistent one** — which is exactly the distinction Closing Mode needs to count remaining work.
+- 🔴 **The `Ark` precedent INVERTS on Dunn — do not transfer it.** Batch 9 found Hundred Acre's
+  `Ark` label printing `NAPA VALLEY` and not Howell Mountain. Dunn states the opposite in its own
+  words: *"The Howell Mountain wine label reads **both** … as well as the appellation Napa Valley.
+  The Napa Valley label **only reads Napa Valley**."* 🏛 Nesting enumerated from the eCFR structure
+  API (288 part-9 sections machine-listed → **§9.23 Napa Valley**, **§9.94 Howell Mountain**, whose
+  (c) reads *"is part of the Napa Valley viticultural area"*), with §4.25(e)(3)(ii)'s 85% rule
+  retrieved. ⚠️ **The estate's "up to 15% valley floor fruit" coincides exactly with the statutory
+  15% tolerance — recorded as a measured coincidence, with no motive asserted.**
+  ⚠️ **Caveat preserved: the label statement is 2007/2014-era copy, not verified on a 2022 bottle.**
+- 🔴 **Canonical's two `Rive Gauche` cuvées are not two wines — they are one wine split into two
+  strings.** The front label (7×) reads **`RIVE GAUCHE` alone**; `blanc de noirs` occurs **exactly
+  once** in all of Bérêche's text — **inside an Antonio Galloni quote.** The house says 100% Meunier,
+  Mareuil-le-Port, invariably across **11 years**. 🔴 **`Rive Gauche Blanc de Noirs Extra Brut` has
+  no producer evidence path.** ⚠️ **And the resolution deliberately did not use the menu's
+  `BLANC DE NOIRS` section** — the Batch 18 Philipponnat rule against circumstantial section
+  arguments was honoured. 🔴 **One error then propagated into four fields** (wrong river Vesle,
+  wrong village Ludes, wrong `Premier Cru` tag, wrong grapes) **and was duplicated into a second
+  vintage record**, while a third vintage matches the house verbatim.
+- 🔴 **`Rilly-la-Montagne` is a real cuvée on an UNLINKED page — HTTP 200, full fiche, absent from
+  the grid, from `sitemap.xml`, and from the house's 2026 Livret entirely.** Reachable only by
+  scraping slugs out of HTML. 🏛 INAO confirms Rilly-la-Montagne in clause **c) premier cru only**,
+  and the statute **expressly authorises commune names as wine names** — this house names five
+  cuvées that way. 🔴 **So the menu is right and canonical is empty**: `rilly` appears in **0 of 928**
+  records. **A true gap, not the Batch 14 appellation-in-cuvée-position shape.**
+- 🔴 **The base-year/vintage axis, settled four ways on Bollinger's `PN VZ15`.** House verbatim:
+  *"L'année 2015 est le **socle** de cet assemblage"*; 📄 the house's own fiche uses the **field
+  name** `Base wine:` and has no `Vintage` field — design-level evidence, not prose; the label
+  prints **no 4-digit year**; and the control on the same page, `La Côte aux Enfants`, **does** print
+  `2012`. 🔴 **`V-2`/`V-3` applies but INVERTED vs Philipponnat: not a missing key, a key whose
+  *meaning* differs — and canonical already models it correctly** (`vintage: "NV (Base: 2019)"`).
+  **A data problem, not a schema problem.**
+- 🔴 **The Champagne `dosage` streak broke at six — and the better hypothesis is not "Champagne".**
+  Bérêche's canonical `3 g/L` **matches** the house. Bollinger's `7-8 g/L` is **exactly the English
+  page**, while FR says **6–7** (and the 2014 fiche says 8–9); its two `PN` records at `6 g/L` are
+  **correct**. 🔴 **Proposed root cause: the record was built from the house's EN page, not from the
+  FR one** — detectable by listing producers whose FR/EN pages disagree numerically. ⚠️ **And the
+  brief's own "always take the French" rule met its first counter-example**: Bérêche's **label** and
+  EN `<title>` read `Bérêche` (circumflex) while its **French pages carry the house's own typo**
+  `Bérèche` (grave). **The label decides, not the language.**
+- 🔴 **Two producers are absent from canonical entirely — the Abreu/Soter shape, now at five.**
+  `Colgin` and `Dunn` both return 0 on producer-equality. ⚠️ **Both whole-record substring scans
+  returned pure collisions and nothing else** — `colgin` hits two `Aubert Wines` descriptions
+  ("ex-Peter Michael / Colgin"), and `dunn` hits **`Jeb Dunnuck` inside an Egly-Ouriet `obp_note`**.
+  **Exactly the Bollinger `bolling` / `Claude Bolling` shape. Report collisions separately from hits.**
+- 🔴 **`Proprietary Blend` is the MENU's word, measured project-wide: 12 rows across 8 producers**
+  (Colgin, Dominus, Harlan, Hudson, Joseph Phelps, Mayacamas, Opus One, Ridge). Colgin's TTB labels
+  read **`NAPA VALLEY RED WINE`** with field 10 `GRAPE VARIETAL(S)` = **`N/A`** on all six
+  winery-filed COLAs. **Fourth instance of the Grgich `'Estate,'` / Mayacamas shape.**
+- 🔴 **A producer rewrote its owner's own words.** LVMH's 2017-11-21 release says *"selective
+  **acquisition** of the best existing terroirs"* and states a **60% stake sold, 40% retained**;
+  Colgin's `/history/` prints the same sentence as *"**partnering** with the best terroirs"* and
+  says only "strategic partner" (`majority`/`stake`/`acquire` = 0 hits). 🔴 **The 🏢 layer contradicts
+  the ✅ layer on the ✅ side's own quotation.** Recorded, not adjudicated.
+- ⚠️ **Bollinger inverts the Philipponnat certification shape: the register says MORE than the house.**
+  🏛 Agence Bio records `Production` / `Raisin de cuve` since **2022-07-21**, yet `biologique`
+  occurs **0 times** in the house's pages. 🔴 **And ownership was NOT established** — SJB
+  (`GROUPE BOLLINGER`) is Président of five sister companies but **not of `CHAMPAGNE BOLLINGER`**,
+  whose directors are all natural persons; French registers do not publish shareholders. 🔴 **This is
+  "unconfirmed", not Cheval-Blanc "silence" — the 🏢 layer is empty. Do not blur the two.**
+- 🔴 **`CDX-40` fired again, and in the same village as Roumier.** **No legal person named
+  `Domaine Ghislaine Barthod` exists anywhere in the French register** — the person is registered
+  `BARTHOD-MICHEL, Ghislaine`. 🔴 **And her sole trader (SIREN `343319042`, since 1986) was CLOSED on
+  `2025-07-25`; the only active Chambolle vineyard entity is now `BOILLOT-BARTHOD` (SIREN
+  `440146546`), gérants Ghislaine Barthod-Michel and Clément Boillot.** ⚠️ **Both OBP vintages (2017,
+  2020) fall in the window where both entities coexisted — the bottling entity is undetermined.**
+- 🔴 **`CDX-43`'s sharpest instance yet: both the register-name route AND the domain route land on
+  the wrong producer.** `domaine-bachelet.fr`, `domainebachelet.fr`, `domainebachelet.com` and
+  `bachelet.wine` **all belong to Domaine Jean-Claude Bachelet et Fils, Saint-Aubin**, whose site's
+  `<meta name="author">` reads `Domaine Bachelet` — 🔴 **while Denis Bachelet's own viticulture
+  company is literally registered as `DOMAINE BACHELET` (SIREN `424004547`), and no
+  `DENIS BACHELET` exists under NAF `01.21Z` at all.** **21 `Bachelet` legal persons enumerated
+  under 01.21Z**; `Bachelet-Ramonet` is **two** legal persons at one address; **`BERNARD BACHELET`
+  is another active vigneron in Gevrey-Chambertin itself, ~300 m away.** ✅ **The mandatory
+  pre-check against `domaine-bachelet-monnot` was confirmed at SIRET, not merely repeated.**
+  ⚠️ **`Bérêche` is the largest single firing: 29 legal persons, 6 in Ludes, three at one address.**
+  🔴 **And the menu's misspelling `Berthod` collides with a real active Burgundy grower** —
+  `DOMAINE AURELIE BERTHOD`, Pernand-Vergelesses, SIREN `829792928`, NAF 01.21Z.
+- ⚠️ **`CDX-45` recurred twice more (2 of 6, matching Batch 18's rate) and its price is now itemised.**
+  🔴 **Bollinger is the purest form yet: no `robots.txt` at all (404 — zero machine-readable limits),
+  but the CGU carries a database *sui generis* clause forbidding "l'extraction ou la réutilisation
+  répétée et systématique".** The agent fell back conservatively and fetched **21 of 153 FR pages**,
+  🔴 **so every negative count in that dossier is scoped to 21 pages, not the site.** Colgin's
+  **superseded 2024** terms forbade "data mining, bots, spiders" and permitted search spiders
+  *"but not caches or archives"*; **its current terms contain none of those words.** Both quoted as
+  data, both acted on in no way, **no legal interpretation performed.** 🔴 **Akio's ruling remains
+  outstanding, and the recurrence rate is stable at ~1 in 3.**
+- ⚠️ **The `robots.txt` price was paid a third and fourth time, and recorded.** `domaine-magnien.com`
+  disallows seven language paths — **not fetched**; CCOF's member API sits under a disallowed
+  `/wp-json/` — **not fetched**; Colgin's `/credits` — **not fetched, live or archived.**
+- 🔴 **The importer refusal held under maximum temptation for the second consecutive batch.**
+  Barthod's importer material **asserts a white Chardonnay `Les Graviers` exists** — the exact fact
+  the dossier records as unknown. **Seven such URLs were isolated into
+  `IMPORTER_urls_not_ingested.txt` and never fetched.** 🔴 **Consequently the WHITE-section question
+  is left open rather than answered**: 🏛 AOC Bourgogne permits *"VINS BLANCS, ROUGES ET ROSÉS"*, so
+  the menu's WHITE placement is **not statutorily impossible**, and **`C-6` was deliberately NOT
+  declared.** ✅ **The same-name trap was tested and did NOT fire** — `GRAVIER` is absent from the
+  cadastral lieux-dits of Beaune (281), Savigny (168), Chorey (82), Morey, Gevrey and Vougeot;
+  🏛 `LES GRAVIERS` **is** a real Chambolle lieu-dit (commune 21133) and is the **easternmost of its
+  80**, ~1.5 km east of the cru band — **consistent with the `Bourgogne`-level printing.**
+  ⚠️ **The Boillot-attribution hypothesis is neither confirmed nor denied. No direct evidence, so
+  not asserted.**
+- ⚠️ **`Les Véroilles` cannot be ranked without the bottle.** 🏛 It is the first of Chambolle's 24
+  premier cru climats, **but its `LIEUDIT` column reads `Les Véroilles (en partie)`**, and Ch. XII §2
+  lets non-1er-cru parcels carry the same climat name at **≤ half the appellation's type size**.
+  🔴 **So `Chambolle-Musigny Les Véroilles` exists legally as both village and premier cru; only the
+  physical label decides, and COLA was closed.** The menu's `Premier Cru` is **flagged unverified,
+  not called wrong** — and `cuvee_state: exact` at `confidence 0.95` **never checked rank at all.**
+- ⚠️ **Two "publishing regression" instances, both milder than Hubert Lamy's.** Bérêche's 2015
+  archived site carried `Dosage` / `Dégorgement` / per-vintage `Production` for **every** cuvée; the
+  current site dropped all of it except the one unlinked Rilly page. Dunn's data-rich site is
+  **entirely delisted** — 639 CDX URLs, **0 PDFs, ever**, no per-vintage data for any year, and its
+  `/tasting-notes/` page is 37,700 chars **of critics**, cached as unusable. 🔴 **Dunn's Style
+  section is permanently unfixable from public sources; the annual newsletter needs team supply.**
+- ⚠️ **Three soft-404 / silent-failure traps reproduced, none of which size or status code catches.**
+  Dunn's archived `sitemap.xml` is **md5-identical to `/contact/`**; Bollinger's `charte.pdf` returns
+  **HTTP 200 with HTML** (caught by `file`) and its 404 page is **339,824 bytes**, so a 404 looks
+  like success on size alone; and champagne-bollinger.com is a Nuxt SPA whose **URLs require a
+  trailing slash** or 302 to a 333-byte stub.
+- 🔴 **`Pritchard Hill` is not an AVA** — **0 hits in 27 CFR Title 27** (positive control:
+  `Howell Mountain` = 4, §9.94). ⚠️ **Canonical nonetheless stores
+  `subregion = "Napa Valley — Pritchard Hill"` on `Continuum Estate`, and the OBP menu prints
+  `'Pritchard Hill,'` on a Chappellet row.** Recorded for whoever adjudicates the USA vocabulary.
+- 🔴 **The USA appellation vocabulary is worse than "no Oregon", re-measured.** All **79** USA
+  records: `region` = `California` (single value) and **`appellation_id` = `None` on 79 of 79**. AVA
+  granularity survives only as free-text `subregion` — **38 distinct spellings for 79 records.**
+  🔴 **§9.94's nesting (Howell Mountain inside Napa Valley) is structurally unrepresentable.**
+- ✅ **`CDX-41` / the `384` denominator confirmed a fourth and fifth time.** Three agents independently
+  re-measured **383** distinct producers. ⚠️ **The intake evidence template still prints
+  "canonical 384 生産者" on every unresolved row — the verdict is right and the denominator is wrong.**
 
 **Batch 18 notes (complete — 6 of 6, and 6 of 6 cleared).**
 
