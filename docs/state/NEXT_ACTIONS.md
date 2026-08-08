@@ -12,7 +12,153 @@
 
 ---
 
-## 0. ✅ Batch 21 — 6 of 6 written, 5 of 6 cleared. The interrupted batch is finished and the 1-bottle-tail test is measured.
+## 0. ✅ Batch 22 — 6 of 6 written, 4 of 6 cleared. The producer criterion crosses 70% and the quality predictor is corrected.
+
+**The sixth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run under
+`D-2026-08-08-04`'s selection rule with **bottle count not a criterion**: **Opus One, Château La
+Conseillante, Ulysse Collin, Jamet, Leroy, Domaine Coche-Dury**. **2 concurrent agents, Opus /
+Medium. No cache existed for any of the six.** ⚠️ **The permitted substitution of Clinet or Cédric
+Bouchard was evaluated and declined** — same institutional profile as candidates already listed,
+so neither was materially stronger.
+
+Coverage **623 → 629 / 704 (88.5% → 89.3%)** across **128 dossiers**. Remaining: **54 producers /
+75 bottles**. 🔴 **Binding producer criterion: 128 / 182 (70.3%) — across 70% for the first time.**
+
+✅ **Cleared: 4.** La Conseillante ~88%, Opus One ~78%, Jamet ~78%, Leroy ~78%.
+🔴 **Sub-bar: 2.** Coche-Dury ~65% / Medium, Ulysse Collin ~52% / Low-Medium — **absence proved
+positively at every layer, not padded.**
+
+⚠️ **The batch predicted ~4 of 6 in advance and delivered exactly 4 — by the wrong mechanism.**
+
+### 🔴 The findings that should shape Phase 23
+
+🔴🔴 **① The quality predictor is wrong and the corrected version is cheap to apply**
+(`D-2026-08-08-09`). **All three of the batch's institutionally-silent producers were identified
+correctly as silent — and one of them cleared at 78%.** BIVB's sitemap holds **4,194 URLs with 0
+for Leroy**, and lists **1,167 winegrower fiches including 53 in Meursault with Coche-Dury absent**;
+that is enumeration, not inference. What separated them: **Leroy's own former site published
+complete holdings with parcel areas in a 2005 and a 2014 version, still recoverable** — and those
+two lists **bracket the 2009 vintage**, which is what closed the dossier's central question.
+🔴 **Restated: not "does an institution publish for them" but "has a verifiable first-party
+publication ever existed". A voice that was put down can be recovered; a voice never raised
+cannot.** ✅ **Phase 23 action: before selecting any silent producer, check the Internet Archive for
+a former first-party domain. It is the single best available forecast of whether the dossier will
+clear, and it costs one lookup.**
+
+🔴🔴 **② The second consecutive batch to find a hole in this project's own verification method —
+and this time it corrects the previous one.** `D-2026-08-08-10`: **`CDX-78`'s corrective stands;
+its stated mechanism is withdrawn.** The cause is **`grep`'s binary-file detection, not latin-1** —
+three agents, three registers, **zero NUL bytes**, trigger narrowed to `0xE9` at **offset 43 in the
+header line**. 🔴 **`grep -c ""`, the prescribed positive control, is suppressed by the same defect,
+so it cannot detect the failure it exists to detect.** ⚠️ **Every Phase 23 brief must say "decode
+registers in Python; never grep them", and must not repeat the latin-1 explanation** — that framing
+suggests adding an encoding flag and continuing to use `grep`, which does not work.
+
+🔴🔴 **③ Its mirror, found the same day, and it strikes the batch's most-used technique.**
+`CDX-86`: **the COLA label-image endpoint served one image under seven filenames** — 7
+byte-identical streams, all HTTP 200, correct Content-Type; one fresh session per image returned 5
+distinct images. 🔴 **`CDX-78` fabricates absence, `CDX-86` fabricates evidence, and neither is
+visible from status codes, content-type or body length.** ⚠️ **Label images are the decisive route
+for `_parts.label` classification. Phase 23 briefs must require one session per image and a
+checksum before any label is reasoned from.** ✅ **It did not reproduce for a later agent the same
+day — so it is intermittent like `CDX-46` and must be defended against, not probed for.**
+
+🔴🔴 **④ `CDX-87` — the escalation chain reaches the producer axis, and it is the highest-value data
+finding of the batch.** OBP prints `Leroy`; the matcher chose `Domaine Leroy`, stamped
+`producer_state: exact`, searched its 7 cuvées and emitted `unresolved` / `0.0` — **while
+`leroy-fixin-2009` sat in canonical under `Maison Leroy`, matching on appellation and vintage.**
+⚠️ **Both resolutions satisfy the same rule. Two candidates existed, one was chosen silently, and
+`exact` was printed for a coin-flip.** 🔴 **Research closed it: Domaine Leroy did not bottle a Fixin
+at all, so the matcher picked the one entity that could not be right.** ⚠️ **And `_collision_risk`
+said `LOW` while three same-surname producers sat in canonical (`CDX-88`) — the field that should
+have caught this is lowest exactly where `CDX-43` is worst.**
+
+🔴 **⑤ A source-authenticity threat that the existing gate does not catch** (`CDX-93`).
+**Fabricated AI-generated "official" producer sites**: `ulysse-colin.com` (one letter off, titled
+*"Official Website"*, now **HTTP 451** after a takedown, blank on Wayback in 2024 and 2025 — built
+and killed recently); `domaine-leroy.fr` and `maison-leroy.com` sharing **one Google Analytics ID
+across two different legal entities**, same favicon, same IP, `@lovable_dev` meta left in, **zero
+SIREN and zero mentions légales across 911 KB of JS**, while the family's 26-year-old Gandi domains
+sit parked. 🔒 **No content from any of them was used anywhere.** 🔴 **The rule: producers with no
+institution publishing for them are exactly the ones whose vacuum gets filled by fabrication — the
+thinnest dossiers sit in the most contaminated search space.** ⚠️ **Did not reproduce on Coche-Dury
+(squatting, no fabrication), so it is a tendency, not a law.** ✅ **Phase 23 action: `D-2026-08-05-09`'s
+authenticity gate must require a register identifier (SIREN / mentions légales), not a plausible
+domain and title.**
+
+⚠️ **⑥ `D-2026-08-08-03` is insufficient in three ways, all measured** (`CDX-92`). A BO-AGRI
+document held **Pomerol on page 1 but five appellations across 88 pages**, with `file` misreporting
+it as 3. The strengthened "AOC name set is singular" test **false-positives**, because
+*déclassement* / *repli* clauses lawfully name other AOCs. And **version correctness is a separate
+axis**: two retrieved CDCs were **non-final `procédure nationale d'opposition` drafts** printing old
+and new values side by side (`40 50 hl/ha`), with **`pdftotext` unable to render the strikethrough**
+— both agents correctly quoted **no yield figure at all**. ✅ **Phase 23 briefs: test the name under
+`I.-Nom de l'appellation`, and test homologation status separately from appellation identity.**
+
+### 🔴🔴 THE RULINGS OUTSTANDING FROM AKIO — `CDX-45` now at 7 of 20, and it has grown a second question
+
+**`CDX-45`.** 🔴🔴 **The worst case is now measured and it is total, not partial — twice in one
+batch.** **Ulysse Collin: 9 URLs declined, zero requests issued, no alternative route exists** — RM
+number, label photograph, disgorgement date and every historical year live only in the declined
+layer, and the dossier is sub-bar partly because of it. **Opus One: `robots.txt` fully permissive
+(`Disallow:` empty, `Crawl-delay: 10`), ToS forbids automated capture → zero body pages fetched,
+including `/opus-one-2022-domestic/` and `/vintage-notes/`, i.e. exactly the 2022 data needed.**
+⚠️ **New adjacent shape: `bpdr.com` names `User-agent: ClaudeBot` / `Disallow: /` — robots being the
+*stricter* instrument, inverting every prior instance.** ✅ **Four clean negatives (Jamet,
+La Conseillante, Coche-Dury, Leroy).** 🔒 **All quoted as data; no legal interpretation anywhere.**
+
+🔴🔴 **NEW, and it needs a ruling as much as the parent: may the 📄 Internet-Archive layer be used
+when the live site's ToS forbids reproduction?** ⚠️ **Four agents took four positions in one
+batch** — Opus One **declined the archive entirely** (an archive of the same content carries the
+same restriction) and lost its whole ✅ layer as a result; Ulysse Collin took an **explicit middle
+position** (archive only to restore the producer's *own* domains); Leroy **used it fully**, after
+enumerating all 139 archived URLs and establishing the old site **had no ToS page at all**;
+Coche-Dury found the question **never arose**. 🔴 **Batch 21's Rieussec drew much of its
+Farming/Winemaking/Style depth from that layer.** 🔴 **The dossiers are not applying one rule, and
+`D-2026-08-08-09` makes this decisive rather than academic: the corrected predictor says the archive
+is where a silent producer's recoverable voice lives, so this ruling now directly determines how
+many of the remaining 54 producers can clear.**
+
+### Recommended Phase 23 — Archive-check first, then institutional coverage
+
+**54 producers / 75 bottles remain.** Selection stays **① institutional evidence availability
+② official producer-authored evidence ③ profile mixing ④ producer completion**, bottle count
+ignored — **but add a zeroth cheap step: check the Internet Archive for a former first-party
+domain** (`D-2026-08-08-09`).
+
+**A profile-mixed six worth considering:**
+**Champy** (Beaune — one of the oldest négociant houses in Burgundy, with a long institutional and
+publishing trail, and it tests the négociant/domaine axis that `CDX-87` just opened) +
+**Georges Laval** or **Emmanuel Brochet** (Champagne growers — ⚠️ **name the expected failure in
+advance, and run the Archive check on both before choosing**) + **Antica Terra** (Oregon — extends
+the small US set beyond Napa, where this project has no queryable certification register at all,
+a gap Opus One surfaced and which affects every US dossier) + **Beaurenard**
+(Châteauneuf-du-Pape — keeps the Rhône momentum from Jamet and adds a second southern-Rhône AOC) +
+**Pascal Jolivet** (Loire — a region this project has barely touched) + **Cécile Tremblay** or
+**Jean-Luc & Eric Burguet** (Burgundy — profile balance).
+
+⚠️ **Expect ~4/6 again, and say so.** 🔴 **Do NOT carry La Conseillante's 88% forward as a
+baseline** — it was produced by a producer that publishes a full technical sheet for the exact
+vintage on the menu, which is the rarest condition in the remaining pool.
+
+⚠️ **Before launching:** re-probe COLA **per session and per action** (open twice, challenged four
+times, one day — assume nothing); **decode registers in Python, never grep, and do not repeat the
+latin-1 explanation** (`D-2026-08-08-10`); **query certification registers by SIRET, not by name**
+(`CDX-85`); **one session per label image with a checksum** (`CDX-86`); **read the AOC name under
+`I.-Nom de l'appellation` and check homologation status separately** (`CDX-92`); **require a SIREN
+before trusting any producer domain** (`CDX-93`); and **use the label-template control first** for
+any `label = null` row — it settled all six classifications this batch.
+
+📈 **Bottle coverage 89.3%; binding producer criterion 70.3%** — an **19.0-point gap, narrowing for
+the fifth consecutive batch.** 🔴🔴 **The Restaurant Beta trigger question is unchanged and
+still unanswered, but the two figures are now 70.3% and 89.3% — the bottle basis has exceeded 80%
+for the tenth batch running while the binding one has only just passed 70%.**
+Under `D-2026-08-06-05` only the producer criterion is binding. ⚠️ **This still needs one sentence
+from Akio, and it has been carried unanswered for six batches.**
+
+---
+
+## 0a. ✅ (Historical) Batch 21 — 6 of 6 written, 5 of 6 cleared. The interrupted batch is finished and the 1-bottle-tail test is measured.
 
 **The fifth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged). Phase 21
 **resumed Batch 20's selection without redesigning it** — **Hudson, Sylvain Cathiard, Domaine
@@ -1696,6 +1842,18 @@ alcohol and disgorgement dates. Not attempted.
 
 ## Last Updated
 
+2026-08-08 (updated after **Batch 22** close-out — **4 of 6 cleared the bar**; `D-2026-08-08-08`,
+`-09`, `-10`. 🔴 **Research Layer Closing Mode, unchanged.** Coverage **629 / 704 = 89.3%** across
+**128 dossiers**; 🔴 **producer criterion 128 / 182 = 70.3%, across 70% for the first time**;
+remaining **54 producers / 75 bottles**. Figures recomputed with `research/producers/coverage.py`,
+not carried over from memory. 🔴🔴 **The quality predictor is corrected** (`D-2026-08-08-09`): all
+three institutionally-silent producers were identified correctly, **one cleared anyway**, and the
+distinguishing fact was a recoverable *former first-party* publication — so §0 recommends an
+**Archive check as the zeroth selection step** for Phase 23. 🔴🔴 **`CDX-78`'s mechanism is
+withdrawn and replaced** (`D-2026-08-08-10`): the cause is `grep`'s binary-file detection, not
+latin-1, and the prescribed positive control is suppressed by the same defect. 🔴 **`CDX-45` is now
+at 7 of 20 and has grown a second question — the 📄 Internet-Archive layer under a restrictive ToS,
+on which four agents took four positions in one batch.** Earlier:
 2026-08-07 (updated after **Batch 17** close-out — **5 of 6 cleared the bar**, the best rate since
 Batch 14; `D-2026-08-07-01`. 🔴 **Research Layer Closing Mode.** Coverage **587 / 704 = 83.4%** across
 **102 dossiers**; producer criterion **102 / 182 = 56.0%**; remaining **80 producers / 117 bottles**.

@@ -13,6 +13,112 @@
 
 ---
 
+## D-2026-08-08-10 — `CDX-78`'s **corrective stands, its stated mechanism is withdrawn**: the cause is `grep`'s binary-file detection, and the prescribed positive control is nullified by the same defect
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+**Corrects** `D-2026-08-08-05` / `CDX-78` as filed in Batch 21. **The operational rule is unchanged
+and is now stated more strongly.**
+
+**Decision.** **Never `grep` a downloaded public register — decode it explicitly in Python.** That
+corrective was right when filed. **The reason given for it was wrong, and the wrong reason implies
+the wrong fix.**
+
+**Why — reproduced by three Batch 22 agents on three registers.**
+
+| Command on the 25,445-row HVE annuaire | Result |
+|---|---|
+| `grep -i "<name>"` | exit 1, no output |
+| 🔴 `grep -c ""` — pure line count, i.e. **the prescribed positive control** | 🔴 exit 1, **no output** |
+| `LC_ALL=C grep …` | unchanged |
+| `grep -ac ""` | `25446`, agreeing **exactly** with a Python latin-1 decode |
+
+🔴 **The file contains zero NUL bytes.** The trigger was narrowed to the invalid-UTF-8 byte `0xE9`
+at **offset 43, inside the header line** (`Région`). `grep` classifies the file as binary and
+suppresses **all** output. 🔴🔴 **So the control is not merely unhelpful — it is silenced by the
+defect it exists to detect, and an operator who runs it sees "claim absent, control absent" and
+concludes the register is unreachable.**
+
+⚠️ **Why the distinction is not pedantic.** A latin-1 framing suggests "pass an encoding flag and
+carry on with `grep`". The actual failure is `grep`'s file-type classification, which no encoding
+flag addresses. **`-a` fixes it; not using `grep` fixes it better.**
+
+⚠️ **Forward-binding only.** This does not assert any earlier finding is wrong. It replaces the
+explanation carried in `CDX-78` and in every subsequent brief.
+
+---
+
+## D-2026-08-08-09 — The quality predictor is refined: **not "does an institution publish for them" but "has a verifiable first-party publication ever existed"**
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+**Refines** `D-2026-08-08-04` and the Batch 21 heuristic. **Does not replace the selection rule.**
+
+**Decision.** Selection continues to weight **institutional evidence availability** first. But the
+predictor of *dossier outcome* is restated as: 🔴 **a voice that was once put down can be recovered;
+a voice never raised cannot.** Batch 22 measured both halves of that in one run.
+
+| Producer | Institution publishes for them? | First-party publication ever existed? | Result |
+|---|---|---|---|
+| **Leroy** | 🔴 **No** — BIVB's sitemap holds 4,194 URLs and **0** for this producer (its two `leroy` hits are an unrelated grower; control `fixin` → 11); no Côte-d'Or Leroy in the HVE annuaire | ✅ **Yes** — `domaine-leroy.com`, Gandi-registered 2000-03-06, live 2005–2023, **complete holdings with parcel areas published in both a 2005 and a 2014 version** | ✅ **78%, cleared** |
+| **Sylvain Cathiard** (Batch 21) | 🔴 No | 🔴 **No** — the domain never held anything but a parking page | 🔴 **52%, sub-bar** |
+| **Ulysse Collin** | 🔴 No | 🔴 **No** — 4 domains probed + Wayback CDX: 3 registrar placeholders across 13 years | 🔴 **52%, sub-bar** |
+| **Coche-Dury** | 🔴 **No** — BIVB lists **1,167 winegrower fiches, 53 in Meursault, including `roulot` and `coche-bizouard-alain`; Coche-Dury is not among them.** Enumeration, not inference | 🔴 **No** — `coche-dury.com` is a Solidnames parking page created 2024-05-19 | 🔴 **65%, sub-bar** |
+
+🔴 **Leroy is the case that forced the refinement.** It is the Cathiard profile exactly — famous,
+extremely expensive, no institution speaking for it — and it was **named in advance as an expected
+failure**. It cleared, and the recoverable 2005/2014 holdings lists are the entire reason. Without
+them the central identity question (which Leroy entity bottled the Fixin 2009) could not have been
+closed at all.
+
+✅ **A cheap validation route was identified and deliberately NOT run** (out of scope, Closing Mode):
+**BIVB sitemap membership is binary and enumerable, and cross-checking it against the completeness
+scores of the existing 128 dossiers would validate or kill the predictor in a single scan.**
+⚠️ **Recorded as available, not performed — it is a repository-wide sweep and Closing Mode forbids
+optimising completed work.**
+
+⚠️ **Practical consequence for Phase 23 briefs:** before selecting a silent producer, **check the
+Internet Archive for a former first-party domain first**. That check is cheap and it is now the
+single best available forecast of whether the dossier will clear.
+
+---
+
+## D-2026-08-08-08 — Batch 22 scope and outcome: 6 of 6 written, 4 cleared, 2 sub-bar; both named failures were named correctly and one of them cleared anyway
+
+**Authority:** Akio (Phase 22 instruction) + Execution (close-out). **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Phase 22 ran the recommended six under Research Layer Closing Mode
+(`D-2026-08-07-01`) and under `D-2026-08-08-04`'s selection rule — **① institutional evidence
+availability ② official producer-authored evidence ③ profile mixing ④ producer completion, with
+bottle count not a criterion.** **2 concurrent agents, Opus / Medium. No cache existed for any of
+the six.** ⚠️ **The permitted substitution of Clinet or Cédric Bouchard was evaluated and declined:**
+both are single-row producers with the same institutional profile as candidates already on the list
+(Clinet a Pomerol peer of La Conseillante, Cédric Bouchard a grower peer of Ulysse Collin), so
+neither showed *materially stronger* official-source availability. **The recommended six stood.**
+
+✅ **Cleared: 4.** La Conseillante ~88% / Medium-High · Opus One ~78% / Medium-High ·
+Jamet ~78% / Medium · Leroy ~78% / Medium-High.
+🔴 **Sub-bar: 2.** Coche-Dury ~65% / Medium · Ulysse Collin ~52% / Low-Medium — **absence proved
+positively at every layer in both cases, not padded.**
+
+**Coverage: 629 / 704 bottles (89.3%) across 128 dossiers. Remaining: 54 producers / 75 bottles.
+The binding producer criterion is 128 / 182 (70.3%) — the first time it has crossed 70%.**
+
+🔴 **The batch predicted ~4 of 6 in advance and delivered exactly that** — but not by the predicted
+mechanism. **Both named expected failures were correctly identified as institutionally silent, and
+one of them (Leroy) cleared anyway**, which is what produced `D-2026-08-08-09`.
+
+⚠️ **`D-2026-08-08-04` is further vindicated on a second axis.** All six producers hold **exactly
+one bottle each**. Four cleared, and the highest score in the batch (88%) is a 1-bottle producer.
+🔴 **Bottle count remains a non-criterion and this is now the second consecutive batch to measure it
+rather than argue it.**
+
+🔴 **The dossier that scored highest did so for one reason worth naming: La Conseillante publishes a
+full 2017 technical sheet**, so nothing about the actual bottle had to be deferred — including the
+estate's own account of the 27 April 2017 frost, which is a genuine Staff Notes asset rather than a
+fact. **Producer-authored publication about the specific vintage in hand is the difference between
+82% and 88%.**
+
+---
+
 ## D-2026-08-08-07 — `CDX-46` is restated as **session-scoped**; the action axis survives but is no longer sufficient
 
 **Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.

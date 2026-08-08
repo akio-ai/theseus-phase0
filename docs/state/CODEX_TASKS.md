@@ -1366,6 +1366,201 @@ while `style` **already holds `brut`**. 🔴 **Intake is not the culprit: `inven
 *appellation* axis** — the AOC is in `source_section` and nothing reads it. **Fix is scoped to the
 `_parts` builder, not to intake.**
 
+### Batch 22 — new entries
+
+#### 🔴🔴 CDX-78 · **MECHANISM CORRECTED — the cause is `grep`'s binary-file detection, not latin-1**
+
+🔴🔴 **P0, and this supersedes the mechanism stated when `CDX-78` was filed in Batch 21. The
+*corrective* stands unchanged; the *explanation* was wrong, and the wrong explanation is dangerous
+because it implies the wrong fix.** Reproduced independently by **three Batch 22 agents** on
+**three registers**. Measured on the 25,445-row HVE annuaire:
+
+| Command | Result |
+|---|---|
+| `grep -i "<name>"` | exit 1, **no output** |
+| 🔴 **`grep -c ""`** — a pure line count, i.e. the prescribed positive control | 🔴 **exit 1, no output** |
+| `LC_ALL=C grep …` | no change |
+| `grep -ac ""` | `25446` — agrees **exactly** with Python's latin-1 decode |
+
+🔴 **The file contains ZERO NUL bytes.** One agent narrowed the trigger to the invalid-UTF-8 byte
+`0xE9` at **offset 43 — inside the header line** (`Région`). 🔴🔴 **The consequence is the reason
+this is P0: `grep` classifies the file as binary and suppresses *all* output, so the positive
+control is nullified by the same defect it exists to detect.** The operator sees "claim absent,
+control absent" and concludes the register is unreachable. ⚠️ **A latin-1 framing suggests
+"add an encoding flag"; the actual rule is `-a`, or better, do not use `grep` on registers at all.**
+**Standing corrective: decode registers explicitly in Python. Never grep a downloaded register.**
+
+#### 🔴 CDX-85 · A second register false-negative mechanism, immune to `grep -a` and to `CDX-78`'s fix
+
+🔴 **P0. Reproduced on two producers, and unlike `CDX-78` it survives correct decoding entirely,
+because the failure is server-side.** Registers keyed on **name** miss producers filed under a
+different registered or trade name — **and a trade-name positive control fails identically.**
+Measured: Agence Bio `?nom=conseillante` → **0**, while `?nom=heritiers nicolas` → **1** and
+`?siret=…` → **1** (control `?nom=yquem` → 2). Independently: `?nom=coche` returns **27 rows and
+omits the known-certified `DOMAINE COCHE FABIEN`**, which `?siret=` returns reliably.
+🔴 **Together with Batch 21's Cathiard instance — where `?nom=cathiard` returned the *Bordeaux*
+family and would have attached Smith Haut Lafitte's certification to a Burgundy producer — the
+name axis is now wrong in three distinct ways: missing, mis-attributing, and silently partial.**
+**Fix: query certification registers by SIRET/SIREN. Name queries are not evidence of absence.**
+
+#### 🔴🔴 CDX-86 · The COLA label-image endpoint serves the *previous* request's image within a session — a false-**positive** mirror of `CDX-78`
+
+🔴🔴 **P0, and it is the more dangerous of the pair.** Measured: **7 distinct `filename` values
+returned 7 byte-identical streams** (md5 `68cc…`, 32,334 B), **all HTTP 200 with the correct
+Content-Type**. Re-fetching with **one fresh session per image** returned **5 distinct images**.
+🔴 **`CDX-78` fabricates absence; this fabricates evidence — and neither is visible from status
+codes, content-type or body length.** ⚠️ **This matters beyond COLA: label images are the
+project's decisive route for `_parts.label` classification, and a silently duplicated image would
+make a producer's label template look uniform when it is not.** ✅ **Did not reproduce for a later
+agent the same day (three images, three distinct md5s, fresh cookie jar each)** — so it is
+intermittent, exactly like `CDX-46`, and must be defended against rather than probed for.
+**Fix: one session per image, and checksum every image before reasoning from it.**
+
+#### 🔴 CDX-87 · An ambiguous token-set match is stamped `exact`, and the losing candidate holds the right record
+
+🔴🔴 **P0 — this is the `CDX-60`/`CDX-72` escalation chain reaching the producer axis, and it is
+the highest-value single finding of Batch 22.** OBP row `f92114c5cf` prints the bare string
+**`Leroy`**. The matcher resolved it to **`Domaine Leroy`**, stamped `producer_state: exact`,
+searched that producer's **7** cuvées, found no `Fixin`, and emitted `unresolved` / confidence
+**0.0**. 🔴 **But canonical holds `leroy-fixin-2009` — `producer: "Maison Leroy"`, `name: "Fixin"`,
+`vintage: "2009"` — matching on appellation AND vintage.** ⚠️ **Both resolutions are valid under
+the same rule: `'Leroy' ≡ 'Domaine Leroy'` and `'Leroy' ≡ 'Maison Leroy'` are equally supported.
+Two candidates existed, one was chosen silently, and `exact` was printed for a choice that was a
+coin-flip.** 🔴 **Research has since established that Domaine Leroy did not bottle a Fixin at all
+— the producer's own published holdings lists for 2005 and 2014 bracket the 2009 vintage and
+neither contains Fixin or Brochon — so the matcher picked the one entity that could not be right.**
+**Fix: when >1 producer satisfies the match rule, the state must not be `exact`, and the evidence
+must name every candidate.** Related and independently found: `'Coche-Dury' ≡ 'Domaine Coche-Dury'`
+is **prefix-stripped containment, not token-set equality** as the evidence string claims — it
+survives only because `coche` happens to be unique across the 383 producers.
+
+#### 🔴 CDX-88 · `_collision_risk` does not consult the count of same-name candidates
+
+🔴 **P1, and it is the field that should have caught `CDX-87`.** Row `f92114c5cf` carries
+`_collision_risk: "LOW"` while canonical holds **three** producers whose names contain `Leroy`
+(`Domaine Leroy`, `Maison Leroy`, and the unrelated Champagne grower `Rémi Leroy`). Independently
+measured on Jamet: `_collision_risk: "LOW"` against **three real Ampuis growers** sharing the
+surname. 🔴 **The field appears to score canonical-internal collision only and to ignore both
+same-name candidate counts and real-world homonyms — so it is reliably lowest exactly where
+`CDX-43` is worst.** **Fix: derive it from the candidate set the matcher actually considered.**
+
+#### ⚠️ CDX-89 · `appellation` is stored as the cuvée, so a downstream consumer sees a cuvée named after an appellation
+
+⚠️ **P1, found independently on two producers in one batch.** For Coche-Dury the single string
+`Meursault` is held simultaneously in `_parts.appellation`, `appellation_display`, `printed_rest`,
+`normalized_cuvee`, `proposed_canonical_cuvee` **and** canonical's `name`. La Conseillante is the
+same shape with `Pomerol`. 🔴 **Anything reading `normalized_cuvee` is told this producer makes a
+cuvée called Meursault.** ⚠️ **Related canonical defect on the same producer:
+`coche-dury-corton-charlemagne` carries `appellation_id: appellation:meursault` — a different
+grand cru AOC filed under Meursault.** **Fix belongs with `CDX-84`'s `_parts` builder.**
+
+#### ⚠️ CDX-90 · `absent` and `unresolved` are the same state, and Closing Mode needs them separated
+
+⚠️ **P1.** Opus One's row has `producer_state: exact`, a cuvée that is **provably nonexistent** —
+the winery's own TTB filings leave field 7 `FANCIFUL NAME` blank on both brands — and yet reads
+`cuvee_state: unresolved` / confidence `0.0`. 🔴 **A finished row that proved absence is
+indistinguishable from a row nothing has touched.** ⚠️ **This is a reporting defect under
+`D-2026-08-07-01` specifically: Closing Mode's metric is unfinished work, and this field cannot
+express "finished, and the answer is nothing".**
+
+#### ⚠️ CDX-91 · Producer-level shell creation is inconsistent, and unresolved rows can reach no shell at all
+
+⚠️ **P2, two measurements.** ① Of **224 `(brand, menu)` pairs, 120 have a producer shell**:
+`inline_producer` → **64/64**, `producer_heading` → **56 yes / 104 no**. 🔴 **Same section, same
+layout, opposite outcome: Rieussec has a producer shell, Opus One does not; Dunn has one, Harlan
+does not.** ② `shells.json` (1,047 shells) references **620 distinct source lines out of 768
+inventory rows**, and **line 936 has no shell at any level** while 925/926/929/933/941 do.
+**Fix: state the rule, then enforce it — currently neither is true.**
+
+#### ⚠️ CDX-92 · `D-2026-08-08-03` is insufficient in three separate ways, all measured this batch
+
+⚠️ **P1 — this is a *method* defect, filed here because the fix is a check, not a judgement.**
+The standing rule is "read the AOC name inside the PDF body". Batch 22 broke it three ways:
+🔴 **① Multi-AOC bundles.** A BO-AGRI document carried **Pomerol on page 1** but held **five
+appellations across 88 pages** (Quarts de Chaume, Bourgogne, Jurançon, Saint-Julien) — and `file`
+misreported it as **3 pages**. ⚠️ **② The strengthened test false-positives.** "The AOC name set is
+singular" fails on legitimate documents, because *déclassement* / *repli* / transitional clauses
+name other AOCs by design (Bourgogne, Hautes Côtes de Nuits and Hautes Côtes de Beaune all appear
+lawfully inside the Fixin CDC). 🔴 **③ Version correctness is a separate axis entirely.** Two
+retrieved CDCs were **`procédure nationale d'opposition` non-final drafts** printing old and new
+values side by side (`40 50 hl/ha`), and **`pdftotext` cannot render the strikethrough that
+distinguishes them** — so both agents correctly quoted **no yield figure at all**. Also measured:
+two appellations' CDCs sharing file type, page count, *arrêté* date **and** BO publication date,
+separable only by body text. **Fix: test the name declared under `I.-Nom de l'appellation`, and
+test homologation status independently of appellation identity.**
+
+#### 🔴 CDX-93 · Fabricated "official" producer websites — a new species of `CDX-43`, and it targets exactly this project's thinnest producers
+
+🔴🔴 **P0 for research integrity, and it is not a matcher defect — it is a source-authenticity
+defect that `D-2026-08-05-09`'s gate does not catch.** Two independent instances in one batch:
+① **`ulysse-colin.com`** (one letter off) served a polished site titled **"Official Website"**,
+AI-generated, since taken down — apex now **HTTP 451**, `www` shows a Lovable Trust & Safety
+notice. Wayback shows the domain blank in 2024 and 2025, so it was **built and killed recently**.
+② **`domaine-leroy.fr`** (registered 2025-05-02) and **`maison-leroy.com`** (2024-05-18) serve
+polished Leroy-branded bilingual sites that are Lovable-generated, sharing **the same Google
+Analytics ID `G-0YVWCL4LGE` across two *different legal entities***, the same favicon, the same
+IP, `@lovable_dev` meta left in place, and **zero SIREN and zero mentions légales across 911 KB of
+JS** — while the family's own 26-year-old Gandi domains sit parked. 🔒 **No content from any of
+these was used as evidence anywhere.** 🔴 **The testable rule: producers with no institution
+publishing for them are exactly the ones whose information vacuum gets filled by fabricated
+sources — so this project's thinnest dossiers sit in its most contaminated search space.**
+⚠️ **Did not reproduce on Coche-Dury** (squatting and a parking page, but no fabrication), so it
+is a tendency, not a law. **Fix: the authenticity gate must require a register identifier
+(SIREN/mentions légales), not merely a plausible domain and title.**
+
+#### ⚠️ CDX-94 · TTB `class/type` is unusable as style evidence, and a third COLA failure state exists
+
+⚠️ **P2, but it closes off a route that looks authoritative.** ① **Miscoding is endemic and
+bidirectional**: Opus One's own dry red filings are coded **`88 DESSERT/PORT/SHERRY/(COOKING)
+WINE`** (17 of 30 `OPUS ONE` rows; positive control `DOMINUS` 13 of 18), while Coche-Dury's white
+`LES ROUGEOTS` is filed as **both `81 WHITE` and `80 RED`** and a `MEURSAULT ROUGE` is filed as
+`81 WHITE`. 🔴 **This is a registry-wide data-entry habit, not a producer-specific error.**
+② 🔴 **A third COLA state, distinct from open and challenged**: COLAs `14163003000019` / `…021`
+**appear in the results list but return "Unable to process request" on detail**. **"Detail
+unavailable" is not "not registered"** — the same discipline `CDX-46` already requires.
+
+#### ⚠️ CDX-95 · NAF-code filtering drops real producers while returning same-name decoys
+
+⚠️ **P2, and it inverts the intended effect of the filter.** `GAEC JAMET` — the actual Côte-Rôtie
+producer — is registered under **`01.24Z` (pome and stone fruit)**, so the standard `01.21Z`
+(grape-growing) query **omits it** while returning `CHRISTIAN JAMET` and `VIGNOBLE JEAN-LUC JAMET`,
+both real but both the wrong entity. Only full address matching recovered the target.
+⚠️ **Related, same axis:** register **blank fields are not evidence of absence** — HVE's
+`Site internet` column mixes blank / `--` / URL, and Jamet is blank while having a live site.
+
+#### ⚠️ CDX-96 · Canonical id-scheme and name-field inconsistencies within a single producer
+
+⚠️ **P2, cosmetic individually, corrosive in aggregate.** ① **Id scheme splits inside one
+producer**: `collin-les-enfers-2014` and `collin-les-maillons` versus
+`ulysse-collin-maillons-blanc-de-noirs`, while the producer id is uniformly
+`producer:ulysse-collin`. ② **`coche-dury-perrieres` stores its name with literal double-quote
+characters** — `"\"Les Perrières\""` — unlike both its siblings. ③ 🔴 **The containment-uniqueness
+alias rule breaks for siblings sharing a prefix**: `Les Maillons` is contained in **two** canonical
+names, so the rule that correctly resolved `Les Enfers` would be ambiguous on the sibling. **Not
+triggered this run — it is latent, and it will fire the first time that bottle appears on a menu.**
+
+#### ✅ CDX-15 · `producer_carried`母数 measured — the Batch 21 framing was too narrow
+
+✅ **Measured, not a new defect: 77 canonical records have `producer == name` — France 73 / USA 4**
+(`opus-one`, `quintessa`, `promontory`, `harlan-estate`). 🔴 **Batch 21 named this shape
+"Bordeaux-type"; it is general.** ⚠️ **But severity is not uniform, and that is the useful half:
+Opus One's second wine is `Overture`, which does not carry the producer name, so the ambiguity
+nearly closes — whereas La Conseillante is the worst instance yet found, because its range is only
+two wines, both AOC Pomerol, both with a 2017, so *nothing* can be excluded, and the two technical
+sheets share an identical footer.**
+
+### Batch 22 — evidence added to existing entries
+
+| Entry | Evidence added |
+|---|---|
+| 🔴 **`CDX-46`** | **Measured open once and challenged three times, same day, four agents — the exact inverse pairing of Batch 21 and an independent confirmation of `D-2026-08-08-07`.** ✅ **Opus One: fully open.** Search form, POST search, **`viewColaDetails.do?action=publicFormDisplay` reached on 6 COLAs** — 🔴 **the endpoint Batch 21 recorded as never reached** — plus label-image bodies; 30 records returned. ✅ **Coche-Dury: fully open**, 416 hits (1999–2013) and 630 (2012–2026) on `%COCHE%`. 🔴 **Jamet, Ulysse Collin, La Conseillante, Leroy: F5/BIG-IP TSPD interstitial** at `publicSearchColasBasic.do` (44,499–46,754 B; support ID `5964387807085465673` recorded on one). ⚠️ **Positive control `www.ttb.gov` → HTTP 200 / 118,519 B in every session, challenged or not.** 🔒 **Nothing solved, nothing bypassed; every instance recorded as *not retrieved*.** 🔴 **"Open" generalises no better than "closed" — the two Batch 22 dossiers that got label images are the two whose sessions happened to be open, and that is luck, not method** |
+| 🔴🔴 **`CDX-45`** | 🔴🔴 **The worst-case cost is now measured, and it is total rather than partial.** **Ulysse Collin: 9 URLs declined, zero requests issued — and there is no alternative route at all.** The RM number, the label photograph, the disgorgement date and every historical year exist **only** in the declined layer. ⚠️ **Contrast Bollinger (21 of 153 pages) and Rieussec (partial): those had substitutes; this had none, and the dossier is sub-bar partly because of it.** 🔴 **Opus One is the second total instance**: `robots.txt` fully permissive (`Disallow:` empty, `Crawl-delay: 10`) but the ToS forbids automated capture, so **zero body pages were fetched** — including `/opus-one-2022-domestic/` and `/vintage-notes/`, i.e. **the exact 2022 data the dossier needed**; the ✅ producer-authored layer is empty. ⚠️ **New adjacent shape, not `CDX-45` itself: `bpdr.com` names `User-agent: ClaudeBot` / `Disallow: /` in robots.txt** — robots being the *stricter* instrument, the inverse of every prior instance. ✅ **Three clean negatives: Jamet, La Conseillante, Coche-Dury and Leroy encountered no restrictive ToS.** 🔴 **Rate now 7 of 20, still ~1 in 3. Akio's ruling remains outstanding — and Batch 22 opened a second, narrower question underneath it (see `CURRENT_STATE.md`)** |
+| **`CDX-76`** | 🔴 **The sharpest instance yet, and it defeats both answers rather than one.** La Conseillante's Agence Bio record: **engagement `2017-08-01` → `arrêt 2018-08-11`, `etatCertification: ARRETEE`**. 🔴 **The 2017 harvest (5–29 Sept) falls *inside* the window — but it was conversion year 1 and the conversion was abandoned, so "it is organic" and "it is not organic" are *both* false about this bottle.** ⚠️ **A boolean certification flag cannot represent this state at all; even a validity date-range would return the wrong answer.** Also measured: Leroy's `datePremierEngagement` **Domaine 1995-03-15 vs Maison 2012-12-07** with `mixite: "Oui"` — 🔴 **so a 2009 Maison Leroy bottle cannot be called organic, and the two entities' dates differ by 17 years under one surname**; Jamet's HVE certification is **`14/05/2025`**, postdating the 2023 bottle; and Coche-Dury's HVE annuaire lookup returned **HTTP 404**, recorded as *not retrieved*, never *not registered* |
+| **`CDX-43`** | 🔴 **Fired on 5 of 6 again, and produced the new fabricated-site species now filed as `CDX-93`.** Register-level instances: **`GAEC JAMET` vs `CHRISTIAN JAMET` vs `VIGNOBLE JEAN-LUC JAMET`**, all real Ampuis growers (see `CDX-95`); **`Rémi Leroy`**, an unrelated Champagne grower holding 2 canonical records under the same surname as the batch's central identity question; **`Coche-Bizouard` / `Fabien Coche` / `Julien Coche`** in Meursault, with `DOMAINE COCHE FABIEN` demonstrably certified while the subject producer is not. ⚠️ **`Jamet` is simultaneously a surname, a lieu-dit and a commune name — the Rieussec shape recurring** |
+| **`CDX-30`** | ⚠️ **Producer self-contradiction measured inside primary material on two producers.** La Conseillante's own publications carry a **3-way conflict on vineyard area, a 2-way conflict on vine age and a 2-way conflict on production volume**, and its second wine appears under **three spellings** (the label reads `Duo` + `DE CONSEILLANTE`). Jamet publishes **no hectare figure anywhere** — producer, register or Inter Rhône. 🔴 **Both were preserved as conflicts rather than resolved** |
+| **`CDX-9`** | ✅ **Ownership closed from an audited filing rather than a presidency chain — the strongest instance the project has.** 🏢 **Constellation/RMC 10-K FY2004: *"The Opus One joint venture is a general partnership, of which the Company has a 50% general partnership interest"*, with both vehicles named (`Robert Mondavi Investments`, `B.Ph.R. (California), Inc.`) via the *Third Restatement of Joint Venture Agreement… dated January 1, 1991*.** ⚠️ **Rieussec left share `unconfirmed`; here it is a number in an audited document.** 🔴 **Unresolved inside the issuer's own disclosure: `Opus One Winery LLC / Delaware` appears in Exhibit 21.1 FY2012–FY2021 then is absent FY2022–FY2026 (5 consecutive years, measured), while a 2026-02-12 8-K Ex-10.2 treats it as live with a `board of managers` and a defined term `Mondavi Director`. Recorded, not resolved.** Separately, Leroy's registers corroborate the producer's own claim from an independent layer: **`TAKASHIMAYA (FRANCE) S A` is a registered Administrateur of `LEROY S A`**, and **`BIZE (LEROY) MARCELLE` is a registered `associé indéfiniment responsable` of DRC**. 🔒 **Share proportions are not public and were not inferred** |
+| **`CDX-41` / `CDX-69`** | 🔴 **`383` re-confirmed independently by all six agents; the intake template still emits `384` unfixed. Four batches old.** ✅ **All six Batch 22 dossiers print the disavowal in the preamble and quote 383** |
+
 ### Batch 21 — evidence added to existing entries
 
 | Entry | Evidence added |
@@ -1401,6 +1596,19 @@ while `style` **already holds `brut`**. 🔴 **Intake is not the culprit: `inven
 
 ## Last Updated
 
+2026-08-08 — **Batch 22 additions appended** (`CDX-85` … `CDX-96`, plus a **mechanism correction to
+`CDX-78`** and evidence added to `CDX-46`, `-45`, `-76`, `-43`, `-30`, `-9`, `-15`, `-41`/`-69`),
+under `D-2026-08-08-08`. 🔴🔴 **Batch 22's headline is that `CDX-78`'s stated cause was wrong.**
+The corrective — never grep a register — stands, but the mechanism is **`grep`'s binary-file
+detection, not latin-1**, confirmed on three registers by three agents and narrowed to a single
+invalid-UTF-8 byte **in the header line**. 🔴 **The reason it matters: `grep -c ""`, the prescribed
+positive control, is suppressed by the same defect, so the control cannot detect the failure it
+exists to detect.** 🔴🔴 **And `CDX-86` is its mirror — the COLA image endpoint served one image
+under seven filenames, all HTTP 200 — so this file now records a mechanism that fabricates absence
+and a mechanism that fabricates evidence, neither visible from status codes.** 🔴 **`CDX-87` is the
+highest-value data finding: an ambiguous producer match stamped `exact`, where the losing candidate
+held the record that matched on appellation and vintage.** **No new investigation was performed to
+write this section; no CODEX item was worked, and no dossier was revisited.** Earlier the same day:
 2026-08-08 — **Batch 21 additions appended** (`CDX-78` … `CDX-84`, plus evidence added to
 `CDX-46`, `-76`, `-43`, `-5`/`-71`, `-30`, `-45`, `-40`/`-39`, `-9`, `-77`, `-15`, `-41`/`-69`),
 under `D-2026-08-08-06`. 🔴🔴 **`CDX-78` is the first entry in this file that invalidates the
