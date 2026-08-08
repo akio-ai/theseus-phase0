@@ -1549,6 +1549,328 @@ nearly closes — whereas La Conseillante is the worst instance yet found, becau
 two wines, both AOC Pomerol, both with a 2017, so *nothing* can be excluded, and the two technical
 sheets share an identical footer.**
 
+## Batch 23 additions — `CDX-97` … `CDX-131` (`D-2026-08-08-11`)
+
+> 🔴 **Read `CDX-97`, `CDX-101`, `CDX-124` and `CDX-130` first.** They are one family: **the matcher
+> loses a real canonical record because the *string* it was given differs from the *string* the
+> record was filed under** — by a brand prefix, by one grapheme, by a generation of the family, or
+> by nothing at all. `CDX-87` named the coin-flip; these four measure the misses.
+
+#### 🔴 CDX-97 · Registry brand-string search is **not substring matching**, and the two result sets are disjoint
+
+🔴 **P1, and it is `CDX-87` reproduced inside a *federal* registry.** TTB COLA: `Brand Name = CHAMPY`
+returns **102 records**; `MAISON CHAMPY` returns **279**; 🔴 **the two sets do not intersect.**
+Querying only the OBP's printed string (`Champy`) loses the 279 side — **which is exactly where both
+OBP wines' COLAs live.** **Fix is procedural and cheap: always query the bare 商号 *plus* the
+`Maison` / `Domaine` / given-name variants, and union the results.** Untested but presumed general
+across every registry with a "brand" field.
+
+#### 🔴 CDX-98 · Public-CSV row counts are **not a stable positive control**
+
+🔴 **P1 for method, because it invalidates the control this project has been quoting for two
+batches.** The **same file** (HVE annuaire, md5 `19eb9c2c…`) yields **25,446 / 25,331 / 25,330 rows**
+via `splitlines()` / `split('\r\n')` / `csv.reader` — **116 bare `LF`s sit inside quoted fields.**
+Measured independently and identically by two Batch 23 agents. 🔴 **Extends `D-2026-08-08-10`:
+"read it in Python" is not sufficient — CSV needs a CSV parser.** ✅ Batch 22's `25,329` was right;
+the naive re-read was wrong. **Whoever quotes a row count must name the parser that produced it.**
+
+#### ⚠️ CDX-99 · `file` reports `0 pages` for a valid PDF that extracts fully
+
+⚠️ **P2, and it strengthens an existing caution.** The Chablis Grand Cru cahier des charges
+(md5 `3d894dd1…`) is reported by `file` as **0 pages** while `pdftotext` extracts the whole
+document. **Page count is not an identifier and not a validity check** — the same conclusion
+`D-2026-08-08-03` reached from the opposite direction.
+
+#### 🔴 CDX-100 · Structural BO-AGRI decoy for **commune-named AOCs** — it hits most of Burgundy
+
+🔴 **P1 for Research method.** Searching for the **Chassagne-Montrachet** CDC returns
+**`COTEAUX BOURGUIGNONS`**, because Chassagne appears in *other* AOCs' `aire de proximité immédiate`
+lists. 🔴 **Every Burgundian AOC named after a commune is exposed to this**, so it will recur on
+most of the remaining Côte d'Or pool. ⚠️ **The Chassagne CDC was ultimately *not retrieved*** —
+INAO `produit` and `search` both 404. **Recorded as not-retrieved, never as not-published.**
+
+#### 🔴 CDX-101 · A **single-grapheme** difference produces `unresolved` / `0.0` with **no near-miss recorded**
+
+🔴 **P0-adjacent, and the cleanest measured miss in the project.** OBP row `ff6a27c59a` scores
+`0.0` / `unresolved` against canonical `laval-les-hautes-chevres-2017`, which agrees on **producer,
+vintage 2017, rank, dosage and colour**. 🔴 **The only difference is `Hauts` vs `Hautes`.**
+`vintage_state` also collapses to `unresolved` although canonical holds the 2017.
+✅ **Positive control: Brochet's `Les Hauts Meuniers` passes the same containment rule at 0.9.**
+🔴 **The defect that matters most is not the miss — it is that no near-miss is emitted at all**, so
+the row is indistinguishable from a producer that genuinely has no canonical counterpart.
+⚠️ **Note for whoever fixes it: the producer and canonical both write `Les Hautes Chèvres`; the OBP
+prints `Les Hauts Chèvres`. Here the menu is the defective side** — which the standing caution
+says must never be assumed.
+
+#### 🔴 CDX-102 · `_parts.appellation_display` carries the **dosage term** on sparkling rows
+
+🔴 **P1, localised.** All three Champagne rows examined have `_parts.appellation = ""` with
+`appellation_display` holding the **EU dosage term** (`Brut Nature`, `Extra Brut`) and `style`
+holding the same string. The wines are AOC Champagne; the appellation is simply absent.
+✅ **Positive control localising the defect: the shell built from the same source line keeps
+`classification_text: "Premier Cru Brut Nature"` correctly** — so the bug is in the **OBP intake
+`_parts` normaliser only**, not downstream. ⚠️ **Distinct from `CDX-89`** (appellation stored as
+cuvée); this is a different slot taking a different wrong value.
+
+#### 🔴 CDX-103 · Archive Step-0 **same-surname trap** — the probe returned a *different real producer* as the best candidate
+
+🔴 **P1 for Research method, and it is not `CDX-93`** — nothing was fabricated; the site is real and
+its data are good. `champagne-brochet.com` scored **312 archived URLs with 20 cuvée technical PDFs**,
+the strongest candidate for Emmanuel Brochet. 🔴 **It is Brochet-Hervieux of Écueil**, a different
+house (`Dizygotes` / `Héritage` / `Signature` / `HBH 1er Cru 2008`). **Rule: attribution is
+confirmed by cuvée names and address, never by the domain string.** See `D-2026-08-08-13`.
+
+#### ⚠️ CDX-104 · **Name-label cross-swap between INSEE and Agence Bio** on the same operator
+
+⚠️ **P2, visible only because the lookup was SIRET-keyed.** `numeroBio 47891` → SIRET
+`88535717800015` labelled **`GEORGES LAVAL`** (INSEE enseigne: `EARL GEORGES LAVAL`);
+`numeroBio 149948` → ceased SIRET `39962814800021` labelled **`EARL GEORGES LAVAL`** (INSEE:
+`VINCENT LAVAL`, EI, closed 2020-05-31). 🔴 **The two registers apply the two names to opposite
+entities.** ✅ `CDX-85`'s SIRET rule is what made this legible at all.
+
+#### 🔴 CDX-105 · Canonical asserts a **certification that no layer supports**
+
+🔴 **P1, and it is a factual defect in canonical rather than a matching one.** All three Georges
+Laval canonical records assert **"Biodynamic farming (Demeter certified)"**. Agence Bio shows
+**Ecocert / AB only**; the words *biodynamie* and *Demeter* occur **zero times** across 12 live
+pages, 4 archived old-domain pages and the 2009 PDF. 🔴 **A staff member reading canonical would say
+something the producer has never said.** ⚠️ **Companion measurement, same batch, opposite sign:**
+Biodyvin lists Beaurenard as a member (`Code Adhérent 255`) with **`Date d'entrée` and
+`Label Biodyvin` both blank**, while the positive control (Domaine d'Ouréa) fills them — see
+`CDX-115`. **Membership is not a label, and canonical currently cannot express the difference.**
+
+#### 🔴 CDX-106 · **HTTP 200 as a false success signal** — challenge and SPA shells return 200, including for paths that do not exist
+
+🔴 **P1, and it is the `CDX-78` shape at the network layer: the health check reports success.**
+`ttbonline.gov`, `egov.sos.state.or.us` and `organic.ams.usda.gov/integrity/api/*` all return
+**HTTP 200 carrying a challenge interstitial or an empty SPA shell** — **including for deliberately
+nonexistent paths**, so a 404 control cannot distinguish them either. 🔴 **Any status-code-based
+liveness check on these hosts is worthless.** **Fix: assert on body content or a known-present
+string, never on the status code.**
+
+#### 🔴 CDX-107 · `_parts.appellation` preserves a **typo in the normalisation key**, so two rows of the same producer can never join
+
+🔴 **P1.** The menu prints the AVA two ways in one section pair — `Eola-Amita Hills` (white row) and
+`Eola-Amity Hills` (red row). The normaliser preserves the typo **in the key**: `"eola amita hills"`.
+🔴 **The two rows can therefore never join on appellation.** ⚠️ **And `_collision_risk` cannot detect
+it, because that measure only looks at *cross-producer* collision, never at *self-join* failure.**
+
+#### ⚠️ CDX-108 · `appellation_display` retains the varietal while `appellation` strips it
+
+⚠️ **P2, needs triage against `CDX-89`.** `appellation_display` holds
+`"Eola-Amity Hills Pinot Noir"` — appellation and grape concatenated — while the normalised
+`appellation` strips the grape. **The two fields disagree about what an appellation is.**
+
+#### 🔴 CDX-109 · Producer-level shells inherit **wine-scope** strings, and `rs:pro:` prefixes two different levels
+
+🔴 **P1, structural.** ① `rs:pro:29a0c0fe5ebbca3e` is a **producer** shell carrying
+`"Eola-Amita Hills Chardonnay"` — a wine-scope, typo'd string promoted to producer scope.
+② 🔴 **`rs:pro:` prefixes both `level: producer` and `level: product`**, so the id alone does not
+say what tier it is; observed independently on three Batch 23 producers.
+③ Beaurenard: **one product shell `rs:pro:83b6b35dba37bdac` carries both OBP rows**, so the shell
+hierarchy **collapses colour** — red and white survive only inside the release's `source_lines`.
+④ Georges Laval: **the producer-level shell appears to be missing entirely** (product + release
+only, against three tiers for Jamet). 🔴 **Shell generation is not uniform** — extends `CDX-91`.
+
+#### ⚠️ CDX-110 · An authoritative registry with a **wrong field**
+
+⚠️ **P2, but it defeats the authenticity gate if trusted.** Demeter's BFDI record
+`us-0000000126` (Antica Terra) lists the homepage as **`keelerestatevineyard.com`** — a *different*
+Amity producer. **A registry-published URL is not an authenticity credential.**
+
+#### 🔴 CDX-111 · **A broken registry is not an empty registry** — and here the positive control itself failed
+
+🔴 **P1 for method.** ROC's certified-operator directory CSV **404s**, and known certificate holders
+are absent from what does load. 🔴 **The positive control failed, so *no* null result is claimable
+from that source.** ⚠️ **This is the correct handling of the `CDX-78` lesson generalised: when the
+control does not pass, you may not report an absence at all** — not even a hedged one.
+
+#### ⚠️ CDX-112 · `CDX-85` refined — **which** name works is unpredictable, so the rule is not "`?nom=` is broken"
+
+⚠️ **P2, a correction to an existing entry rather than a new defect.** Agence Bio
+`?nom=beaurenard` → **correct**, `nbTotal 1`. `?nom=coulon` → **28 rows, none of them the domaine**,
+with `SAS CHAMPAGNE ROGER COULON` ranked second. 🔴 **The rule should read: query by SIRET *because
+you cannot predict which name will work*, not because name search is uniformly broken.**
+
+#### 🔴 CDX-113 · `CDX-92` frequency trap — in a multi-AOC bundle the **target AOC is the least frequent name**
+
+🔴 **P1 for Research method.** The Châteauneuf-du-Pape CDC arrived as a **58-page, five-AOC bundle**
+(CdP pp. 1–11, Gros Plant 12–, Muscadet 24–, Saint-Bris 36–, Tavel 47–). Quoted-name frequency:
+`Tavel` 15, `Muscadet` 14, `Saint-Bris` 9, 🔴 **`Châteauneuf-du-Pape` 5 — last.** Page footers reset
+`1/11` → `1/12`. 🔴 **Document-wide name frequency selects the wrong AOC. Only per-page header-line
+scanning works.** ⚠️ **Two of six Batch 23 dossiers hit a bundle or a decoy; treat it as the norm.**
+
+#### ✅ CDX-114 · New route — **certifier product lists** carry colour × AOC × cuvée × vintage range
+
+✅ **Not a defect: a capability, and it settled the batch's hardest row question.** Demeter France
+publishes, per certified operator, a list of *products* — `Vin blanc Châteauneuf-du-Pape
+"Boisrenard" 2015 à 2025` and `Vin rouge châteauneuf-du-pape "le boisrenard" 2012 à 2023` (15 items
+for `SCEA PAUL COULON`). 🔴 **This is a producer-independent confirmation of a cuvée's existence,
+colour and vintage span — the only such route the project has found outside COLA.**
+⚠️ **Limits: no certificate dates or numbers, and the URL slugs are not unique per legal entity**
+(`domaine-de-beaurenard` = SAS FAMILLE COULON, `-2` = SCEA PAUL COULON).
+
+#### ⚠️ CDX-115 · Biodyvin **empty-field semantics** — membership listed, label unreadable
+
+⚠️ **P2.** Beaurenard appears with `Code Adhérent 255` but **`Date d'entrée au sein du SIVCBD` and
+`Label Biodyvin` are both blank**, while the positive control (Domaine d'Ouréa) shows
+`2021` / `En conversion`. 🔴 **Membership ≠ label, and for this operator neither is readable.**
+Do not infer certification from a directory listing. Related: `CDX-105`.
+
+#### 🔴 CDX-116 · `source_quality_flags: ["section_colour_conflict"]` is a **false positive**, and it fires on only one row of the pair
+
+🔴 **P1.** Beaurenard's `Le Boisrenard` appears once in the WHITE section (2022) and once in the RED
+(2021). ✅ **Both are real and distinct products** — confirmed by the producer's own per-vintage
+pages, by Demeter's product list (`CDX-114`) and by archived filenames back to **2004**. 🔴 **The
+flag asserts a defect where the menu is correct**, and it is set on the white row only.
+🔴 **The real risk is the inverse of the flagged one: the two labels are typographically identical**
+— only the **capsule colour** (red vs gold) and the **neck-collar year** distinguish them, so the
+`_parts.label` string `Le Boisrenard` genuinely cannot resolve colour on its own.
+
+#### 🔴 CDX-117 · Machine-translated multilingual producer sites **destroy facts** and translate URL slugs
+
+🔴 **P1 for Research method.** On the producer's own domain, `négociant éleveur` renders as
+**`stockbreeder`** in the machine-translated layer — the single term the whole dossier turned on.
+🔴 **The translation also rewrites URL slugs, which silently breaks CDX searches** keyed to the
+original-language path. **Prefer the original-language tree; treat translated pages as a separate,
+lower layer.**
+
+#### 🔴 CDX-118 · The **bottling mention identifies the bottler, not the fruit source**
+
+🔴 **P1, and it retires a heuristic this project has leaned on.** `mis en bouteille à la propriété`
+vs `mis en bouteille par …` was the assumed discriminator for domaine-vs-négoce. Measured against
+four label images: Pascal Jolivet's **`LE GRAND CHEMARIN`** — a plot from the original 1993 estate
+purchase, 100% owned — still prints `Maison Pascal Jolivet, Chemin de Chavignol`, and **none of the
+four prints `à la propriété`.** ✅ **What works instead: Agence Bio's `activites` field**, which
+separates `Production` from `Préparation` at the *entity* level (`MAISON` SAS 11.02B holds only
+`Préparation`+`Exportation`; `SCEV PASCAL JOLIVET` 01.21Z holds `Production`).
+
+#### 🔴 CDX-119 · The **current CDC homologation date is not the version that governed a vintage**
+
+🔴 **P1 for Research method, measured three-deep.** Pouilly-Fumé needed **three** CDC versions: the
+2022 harvest → arrêté **2 Sept 2022**; the 2024 harvest → arrêté **14 June 2023**; the current text
+(**13 Dec 2024**) governs **neither**. 🔴 **A substantive clause changed across them — `élevage sur
+lies fines` became obligatory only in 2023, so it did not apply to the 2022 Indigène.**
+⚠️ **The 2023 text also carried a *suspensive* EU-approval clause**, so its own in-force date is not
+its arrêté date. **Never cite the current CDC for a past vintage.**
+
+#### ✅ CDX-120 · The `📄` Archive layer has a **second use**: dating which side of a live contradiction is stale
+
+✅ **Not a defect — a technique, and it bears directly on the unruled Archive question.** Where a
+producer's live site contradicts itself (`12 mois` vs `9 mois` élevage), the archive establishes
+**which statement is the older one**. 🔴 **A CDX-index-only stance cannot do this** — the index shows
+*that* a 2013 PDF existed, not *what it said*. Recorded as measured cost against that stance in
+`D-2026-08-08-12`.
+
+#### ⚠️ CDX-121 · Producer domains split **by hyphen and by generation** — probe both forms
+
+⚠️ **P2, cheap to fix in procedure.** `pascal-jolivet.com` and the unhyphenated form are different
+generations of the same house's web presence; **the older one held the decisive 2013 PDFs.**
+Likewise a domaine's historic domain often sits under the **father's** name
+(`domainealainburguet.com`, not a Jean-Luc/Éric form). **Enumerate hyphen variants and prior
+generations' given names.**
+
+#### ⚠️ CDX-122 · A `vins-<region>.com` domain can be a **co-op**, not the interprofession
+
+⚠️ **P2, an authenticity-gate item for the 🏢 layer.** The obvious regional domain resolved to a
+**cooperative**, not the syndicat or the interprofessional body. **Confirm the institutional layer's
+identity the same way the producer layer's is confirmed** — the `🏢` symbol currently asserts an
+authority that was never checked.
+
+#### 🔴 CDX-123 · **Certification absence requires the register's population coverage rate**
+
+🔴 **P1, and it weakens every "not certified" statement this project has made from HVE.** The HVE
+annuaire is **opt-out**, and HVE covers only **~29% of Sancerre**. 🔴 **So "absent from the HVE
+annuaire" supports "not listed", not "not certified".** **Rule: an absence claim from a voluntary
+register must state the register's coverage of the relevant population and be corroborated by a
+second source.** ⚠️ **Contrast the enumerable registers** — BIVB's 1,167 fiches, the Comité
+Champagne's 540 entries — where absence is only meaningful once you know **what kind of list it is**
+(the Comité Champagne directory turned out to be **opt-in oenotourism**: Bérêche, Vilmart and
+Egly-Ouriet are all absent from it, so **its absences carry no signal at all**).
+
+#### 🔴🔴 CDX-124 · **Dangling canonical reference** — `producer_state: exact` and `confidence: 0.9` pointing at a producer canonical does not contain
+
+🔴🔴 **P0. This is strictly worse than Jamet's clean `canonical: {}`.** `producer:pascal-jolivet` is
+written into **`mapping.json` (2 rows), `shells.json` (4 shells) and tenant `t-btg` (2 rows, with
+`producer_state: exact` and `confidence: 0.9`)** — while canonical contains **zero** records
+matching `jolivet`. 🔴 **A downstream consumer following that id gets nothing, and the confidence
+score says it should have got something.** ⚠️ **Compounding it, the evidence string
+`canonical の 'X' はキュヴェ 0 件` cannot distinguish "the producer exists with 0 cuvées" from "the
+producer does not exist"** — the two states that most need distinguishing. Related: `CDX-90`.
+
+#### ✅ CDX-125 · Domain **guessing** is near-worthless for thin producers; the institutional directory's outbound link is the finder
+
+✅ **Method, measured: 0 for 11.** Every guessed domain for the Côte-de-Nuits pair missed; the
+working URL came from the 🏢 BIVB fiche's outbound link, first try. 🔴 **Generalises `CDX-103` from
+"the probe can return the wrong producer" to "the probe can return no producer at all."**
+**Derive candidate domains from the registry's declared website field, from RDAP, and from
+institutional directories — not from name permutation.**
+
+#### 🔴 CDX-126 · A **parked domain** is a third state, distinct from "no domain" and from "live site"
+
+🔴 **P1 for the probe procedure.** `domainealainburguet.com` returns **HTTP 200 with a correct
+Content-Type** (a 2,396-byte Gandi parking page) **and gets archived**, so a count-only CDX probe
+reads it as signal. 🔴 **Probe bodies, not counts.** ⚠️ Same family as `CDX-106`: 200 means nothing.
+
+#### ✅ CDX-127 · When live and archived text are identical, the archive's contribution is **the date**
+
+✅ **Method.** All three archived Tremblay pages were byte-equivalent in text to today's. 🔴 **The
+archive layer contributed no content and everything that mattered: the 2020-08-04 capture proves
+the two cuvées existed *between* the 2018 and 2020 harvests.** ⚠️ **A CDX-index-only stance would
+have kept this**, which is the opposite of `CDX-120` — see `D-2026-08-08-12` for why the two
+together mean the stance cannot be evaluated before the probe.
+
+#### ⚠️ CDX-128 · A cuvée name that is **also a registered legal entity name**
+
+⚠️ **P2, and it is a new cross-link route rather than only a hazard.** `LES CABOTTES` is
+simultaneously an **EARL (SIREN 893652065)** and a **Chambolle cuvée**. 🔴 **Name-keyed registry
+search on a cuvée string can therefore return a real company** — and, used deliberately, a
+registry hit on a cuvée name can confirm the cuvée. Same family as `CDX-43` (`Jamet` is a surname,
+a lieu-dit and a commune).
+
+#### 🔴🔴 CDX-129 · **Registry generational-succession seam** — the vintage was made by an entity that no longer exists
+
+🔴🔴 **P0 for Research method; it has now fired twice in one batch.** Georges Laval: the **2017**
+harvest was made under **SIREN `399628148` (`VINCENT LAVAL`, EI, 1995-01-02 → 2020-05-31)**, not
+under today's `EARL GEORGES LAVAL` (`885357178`, created **2020-06-01**). Burguet: `ALAIN BURGUET`
+(EI, état C, activity ended **2004-12-31**) → `DOMAINE ALAIN BURGUET` (EARL, created
+**2005-01-01**) — 🔴 **the 2005 vintage sits exactly on the seam.** **Rule: for any vintage, find the
+entity that existed *at that harvest*. A lookup keyed to the current entity misses it silently, and
+every certification date attached to the current entity is then attached to the wrong company.**
+
+#### 🔴🔴 CDX-130 · **Canonical has the answer and the matcher missed it** — generational renaming
+
+🔴🔴 **P0, and it is `CDX-87`'s twin: same defect, opposite failure.** Both OBP Burguet rows
+(`d2b7001157` 2006, `27fc5c2455` 2005) emit *"no match, no alias, no approximation"* — yet canonical
+holds **`burguet-clos-de-beze-2005` and `burguet-clos-de-beze-2006` under `producer: "Alain Burguet"`,
+matching on appellation and vintage exactly.** 🔴 **The miss is purely the generation of the family:
+`{jean, luc, eric, burguet}` ∌ `{alain, burguet}`.** ⚠️ **`CDX-87` was a coin-flip stamped `exact`;
+this is a certain match reported as absent. Both come from treating a producer name as a token bag.**
+🔒 **Left unresolved and unwritten** — the registry shows `SARL DU DOMAINE ALAIN BURGUET` (`46.34Z`
+négoce, created 1994), which establishes only that a négoce bottling was **legally possible**,
+nothing about what happened. **Do not let this become an assumption when Burguet is written.**
+
+#### ⚠️ CDX-131 · `Les Murgers` vs `Aux Murgers` — an **unmade normalisation decision**
+
+⚠️ **P2, but it must be *decided* rather than defaulted.** The statutory climat (INAO + BIVB) is
+**`Aux Murgers`**; the producer's label and the menu both write **`Les Murgers`**. 🔴 **Either
+normalisation drops matches on the other side.** The same split recurs at
+`Les Beaumonts` / `Les Beaux Monts`. ✅ **Note the menu is *not* the defective side here — it is
+faithfully copying the label**, which is the standing caution in action.
+
+### Batch 23 — evidence added to existing entries
+
+| Entry | Evidence added |
+|---|---|
+| 🔴🔴 **`CDX-45`** | 🔴🔴 **Promoted from an edge case to a *ceiling* — see `D-2026-08-08-12`.** **Antica Terra: `robots.txt` permits all but `/wp-admin/`; the ToS forbids automated retrieval** (*"Systematically retrieve data… to create or compile… a database"*; *"any spider, robot… scraper"*) → **253 URLs declined** (15 wine + 238 page) → 🔴 **66%, the batch's only sub-bar dossier**, with `Winemaking` 5% / `Style` 0% / `History` 15% against `Identity` 95% / `Location` 90% / `Farming` 85%. ✅ **The useful refinement: a ToS takes the producer's *subjectivity*, not the producer's *facts* — `Farming` was first scored 10% as ToS-lost and then recovered to 85% from certification registries alone. Estimated ceiling for a ToS-blocked producer: ~65–70%, i.e. permanently at the bar.** ✅ **Five clean negatives this batch** — Champy (a *reproduction* restriction in mentions légales, not a retrieval prohibition; measured cost **zero**), Georges Laval (**no ToS page exists** across 11 pages + 10 posts), Beaurenard (reproduction clause only), Pascal Jolivet (CGV 404s; only `Photographies : tous droits réservés`), Cécile Tremblay (**mentions légales is identity disclosure only — no reproduction clause at all**). 🔴 **Rate now 8 of 26. Akio's ruling remains outstanding and is now the single highest-value one open.** |
+| 🔴 **`CDX-46`** | **Open once, challenged four times, same day, six agents — `D-2026-08-08-07`'s session scoping confirmed a third time.** ✅ **Champy: fully open on every action**, and it produced the batch's only label image. 🔴 **Antica Terra, Georges Laval, Pascal Jolivet, Cécile Tremblay: F5/BIG-IP TSPD challenge**, support IDs recorded where offered (`5964387807088978411`, `5964387807083496136`); Georges Laval's `publicFormDisplay` additionally presented a **CAPTCHA image**, not bypassed. ⚠️ **Positive control `www.ttb.gov` → HTTP 200 / 118,518 B in every session, challenged or not.** 🔴 **Measured cost is concentrated and consistent: the exact printed label string, existence confirmation for a specific vintage, ABV, importer — and for Champagne the RM number**, which is the same total loss Ulysse Collin took in Batch 22. 🔴 **For Burguet's 2005/2006 COLA was the *only* route that could have reached the vintages at all** (`D-2026-08-08-02`: approval-to-vintage lag runs to at least 11 years, so date filtering is invalid). 🔒 **Nothing bypassed; every instance recorded as *not retrieved*, never *not registered*.** |
+| ✅ **`CDX-86`** | ✅ **Did not reproduce — and the discipline it prescribes was followed rather than tested.** Only **one** label image was fetched session-first (`preuses_front.jpg`, 29,739 B, md5 `2660ac201758b01a6690752c86cb2f44`), so the replay failure mode could not apply. Four further label images were taken from a **producer's own site** (four distinct md5s) and two from Beaurenard (distinct md5s, no replay). 🔴 **Measured cost of the one-image-per-session rule: `Chablis_FL.JPG` on COLA `25171001000018` — the OBP wine's own label — went unread**, and settling both Champy rows by label now needs ≥2 further sessions. **The rule is correct and it is expensive; that trade should be stated when it is next quoted.** |
+| 🔴 **`CDX-76` / `CDX-90`** | 🔴 **Fired in 4 of 6, and for the first time in *both* directions.** ⚠️ **A false alarm:** Georges Laval's `dateArret 2022-11-22` looks like a lapse but is a **same-day entity-name transfer** — the successor record carries the same `datePremierEngagement 1995-03-15`, so the 2017 harvest is inside the window. 🔴 **Two genuine misses:** Pascal Jolivet holds **two** dates under one house — SCEV `2018-06-28` (`Production`, covers both harvests) and Maison `2023-01-24` (`Préparation`, **does not reach the 2022**), with `mixite: "Oui"`; and Antica Terra's USDA NOP `8150026808` is **effective 2025-05-08, CROPS scope only**, so **both** menu vintages predate it and **no registry shows a HANDLING/Winery scope at all** — 🔴 **the wine can never be labelled organic or biodynamic regardless of the vineyard's status.** ✅ **One clean pass:** Cécile Tremblay, Ecocert `2005-08-04`, `dateArret: null`. 🔴 **The fix must carry scope *and* a date range *and* the entity the date belongs to** — three axes, not one flag. |
+| 🔴 **`CDX-43`** | 🔴 **Fired on 5 of 6, and it now has an institutional-layer form.** Champy: **1,232 registry hits**, wine namesakes in the Marne and at Brochon, **a second BIVB fiche `champy-boris-nantoux`**, and a Champagne grower `SCEV POMPON CHAMPY` in the HVE annuaire. Jolivet: collides twice on "Pouilly" (`FLAVIEN JOLIVET` at Pouilly-sur-Loire; `JACQUES JOLIVET` at Chaintré/Pouilly-Fuissé — 🔴 **and canonical's only 7 `pouilly` records are all Pouilly-Fuissé**), plus `SCEV LAURE JOLIVET` in the same hamlet with the same organic date. Tremblay: canonical holds `Bessin-Tremblay`, BIVB's 1,167 fiches hold **3 Tremblays**, HVE holds a Loire `SCEA TREMBLAY` — 🔴 **only the token `cecile` prevented the collision.** Beaurenard: `FAMILLE COULON` SAS (SIREN 831204318) sells a **different** `"famille coulon"` Châteauneuf-du-Pape. 🔴 **The batch's namesake decoys also include two non-wine businesses** (`burguet.fr` = wood panels; `burguet.com` = Spanish furniture). |
+| 🔴 **`CDX-30`** | 🔴 **Producer-vs-institution contradiction, on the batch's own axis.** The 🏢 Pouilly syndicat writes **`On renonce au négoce.`** while ✅ the producer writes **`environ 80% … les autres 20% étant achetés auprès de partenaires vignerons`**. ⚠️ The syndicat also gives a 1993 Pouilly *`association entre Pascal Jolivet et Patrice Moreux`* — 🔴 **and `Patrice Moreux` is registered in the RNE as an unlimited-liability partner of the SCEV**, so the institutional claim is partly corroborated by the register and partly contradicted by the producer. 🔒 **Both preserved; not resolved.** Also: Jolivet's live site contradicts **itself** on élevage (`12 mois` vs `9 mois`), datable only via the archive (`CDX-120`). |
+| ✅ **`CDX-9`** | ✅ **Investor-side disclosure pierced producer silence for the second time** (after Opus One). Houlihan Lokey DEF 14A, **2024-07-26**: *"Antica Terra Winery, which is approximately **14% indirectly owned by Mr. [Scott J.] Adelson**, our Chief Executive Officer"*, $251,267 paid. ⚠️ **Its absence from the 2023 / 2025 / 2026 proxies is the $120k related-party disclosure threshold, not divestment** — recorded, not inferred. 🔴 **A US-only layer with no French equivalent; worth querying for every US producer.** Separately, Champy's 2016 AdVini integration was corroborated 🏛-side by `LECCIA ANTOINE` (b. 1966-06) being Président de SAS of `CHAMPY` **and** Gérant of `ADVINI PATRIMOINE`, plus RDAP `maisonchampy.com` **2016-12-23**. 🔒 **Shareholding is not public and was not inferred.** |
+| 🔴 **`CDX-41` / `CDX-69`** | 🔴 **`383` re-confirmed independently by all six agents; the intake template still emits `384` unfixed. Five batches old.** ✅ **All six Batch 23 dossiers print the disavowal and quote 383.** |
+
 ### Batch 22 — evidence added to existing entries
 
 | Entry | Evidence added |
@@ -1596,6 +1918,28 @@ sheets share an identical footer.**
 
 ## Last Updated
 
+2026-08-08 — **Batch 23 additions appended** (`CDX-97` … `CDX-131`, with evidence added to
+`CDX-45`, `-46`, `-86`, `-76`/`-90`, `-43`, `-30`, `-9`, `-41`/`-69`), under `D-2026-08-08-11`.
+🔴🔴 **Batch 23's headline is that four new entries are one defect: the matcher loses a real
+canonical record because the string it was given differs from the string the record was filed
+under** — by a brand prefix (`CDX-97`: COLA `CHAMPY` → 102 and `MAISON CHAMPY` → 279, **disjoint**),
+by **one grapheme** (`CDX-101`: `Hauts` vs `Hautes`, `0.0` against a record agreeing on producer,
+vintage, rank, dosage and colour, **with no near-miss emitted**), by a **family generation**
+(`CDX-130`: canonical **holds** `burguet-clos-de-beze-2005` and `-2006` under `Alain Burguet` while
+both rows report "no match, no alias, no approximation"), or by **nothing at all** (`CDX-124`:
+`producer:pascal-jolivet` written into mapping, shells and tenant `t-btg` with
+`producer_state: exact` and `confidence: 0.9`, against **zero** canonical records).
+🔴 **`CDX-87` named the coin-flip; these four measure the misses, and `CDX-130` is the one that
+should be fixed first because the correct answer is already in the database.**
+🔴 **`CDX-98` corrects `D-2026-08-08-10` a second time**: "read it in Python" is not sufficient —
+the same HVE file yields **25,446 / 25,331 / 25,330** rows via `splitlines()` / `split('\r\n')` /
+`csv.reader` (**116 bare `LF`s inside quoted fields**), so **CSV needs a CSV parser and every quoted
+row count must name it.** 🔴 **`CDX-106` and `CDX-126` extend the same lesson to the network layer:
+HTTP 200 is returned by challenge shells, empty SPA shells and parked domains alike, including for
+paths that do not exist** — and 🔴 **`CDX-111` states the discipline that follows: when the positive
+control itself fails, no absence may be reported at all.** 🔴 **`CDX-129` fired twice and invalidates
+registry lookups keyed to today's entity — the 2017 and the 2005 vintages were each made by a
+company that no longer exists.** Earlier:
 2026-08-08 — **Batch 22 additions appended** (`CDX-85` … `CDX-96`, plus a **mechanism correction to
 `CDX-78`** and evidence added to `CDX-46`, `-45`, `-76`, `-43`, `-30`, `-9`, `-15`, `-41`/`-69`),
 under `D-2026-08-08-08`. 🔴🔴 **Batch 22's headline is that `CDX-78`'s stated cause was wrong.**

@@ -12,7 +12,134 @@
 
 ---
 
-## 0. ✅ Batch 22 — 6 of 6 written, 4 of 6 cleared. The producer criterion crosses 70% and the quality predictor is corrected.
+## 0. ✅ Batch 23 — 6 of 6 written, **5 of 6 cleared**. The best rate of the Closing Mode; the archive probe becomes a selection instrument and the predictor gains a third term.
+
+**The seventh batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run on
+Akio's Phase 23 selection order — ① official producer-authored evidence ② former first-party archive
+availability ③ institutional publisher availability ④ profile mixing ⑤ producer completion — with
+**bottle count permanently ignored** (`D-2026-08-08-04`). **2 concurrent agents, Opus / Medium,
+three waves. No cache existed for any of the six.**
+
+Coverage **629 → 641 / 704 (89.3% → 91.1%)** across **134 dossiers**. Remaining: **48 producers /
+63 bottles**. 🔴 **Binding producer criterion: 134 / 182 = 73.6%** (was 70.3%).
+
+✅ **Cleared: 5.** Beaurenard 88% / High · Champy 86% / High · Pascal Jolivet 86% / Medium-High ·
+Cécile Tremblay 84% / Medium · Georges Laval 79% / Medium.
+🔴 **Sub-bar: 1.** Antica Terra 66% / Medium — **and the cap is not a research failure**; see ② below.
+
+🔴 **Unwritten and carried forward: Emmanuel Brochet and Jean-Luc & Éric Burguet**, both by probe
+(`D-2026-08-08-13`), not by any failure or budget stop.
+
+⚠️ **Batch 22 predicted ~4 of 6 for this batch and explicitly warned against carrying La
+Conseillante's 88% forward as a baseline. The batch delivered 5 of 6 and equalled the 88%** — the
+prediction was pessimistic because it was still using the *old* predictor.
+
+### 🔴 The findings that should shape Phase 24
+
+🔴🔴 **① The Internet Archive probe is now a *selection* instrument, not a research step**
+(`D-2026-08-08-13`), and it decided both of Akio's paired slots by margins that were not close.
+**Georges Laval beat Emmanuel Brochet 742 recoverable first-party URLs to 3.** **Cécile Tremblay
+beat Jean-Luc & Éric Burguet 32 to 3** — and the decisive fact is not the count but that Tremblay's
+**2020-08-04 capture already carries both menu cuvées**, bracketing the 2018 and 2020 harvests,
+while Burguet's domain was **registered 19–20 years after** its 2005/2006 bottles and its host is a
+**Gandi parking page**: the site never existed. 🔴 **Apply the probe to the vintages on the menu,
+not to the producer in the abstract** — 🏢 BIVB carries a fiche for *both*, so institutional coverage
+would have called it a tie. ✅ **Phase 24 action: keep the probe as step 0 of *selection*, and record
+its numbers in the dossier header whichever way it comes out.**
+⚠️ **Two traps, both now procedure.** `CDX-103`: a name-shaped probe returned
+`champagne-brochet.com` (**312 URLs, 20 cuvée technical PDFs**) as the strongest Brochet candidate —
+🔴 **it is Brochet-Hervieux of Écueil, a different real producer.** `CDX-125`: **domain guessing went
+0 for 11**; the working URL came from the 🏢 BIVB fiche's outbound link, first try. **Confirm
+attribution by cuvée names and address; derive candidate domains from directories and RDAP, never
+from name permutation.** `CDX-126`: **a parked domain returns HTTP 200 and gets archived** — probe
+bodies, not counts.
+
+🔴🔴 **② The predictor needs a third term, and it is the one Akio has not ruled on**
+(`D-2026-08-08-12`). Antica Terra satisfies `D-2026-08-08-09` emphatically — **1,364 archived URLs,
+2001-03-06 → 2026-07-23, 1,116 × HTTP 200, 118 captures in 2022 and 68 in 2023, both menu vintages
+straddled** — and landed **sub-bar at 66%** because its **ToS forbids automated retrieval while
+`robots.txt` permits it**, costing **253 declined URLs**. 🔴 **The predictor is *did a voice speak* ×
+*is it recoverable* × **is recovery permitted***. ✅ **The refinement worth quoting when the ruling
+is made: a ToS takes the producer's *subjectivity* — cellar practice, self-described style,
+narrative — but not the producer's *facts*, because the facts are usually already registered by
+someone else.** The agent scored `Farming` at 10% as ToS-lost and then **recovered it to 85% from
+certification registries alone**; the shortfall is `Winemaking` 5%, `Style` 0%, `History` 15%.
+🔴 **Estimated ceiling for a ToS-blocked producer: ~65–70% — permanently at the bar.** ⚠️ **So "the
+ToS does not forbid automated retrieval" is a *de facto* selection criterion. It is recorded, not
+adopted** — adopting it silently shrinks the remaining pool, which is Akio's call.
+
+⚠️ **③ The derived Archive-vs-ToS question converged — and the convergence was measured to be wrong
+in both directions.** Batch 22 saw four agents take four positions; Batch 23 saw three take the same
+**middle** position (use the **CDX index only**; fetch **no archived page bodies**), two of them at
+**zero** measured cost. 🔴 **But Pascal Jolivet measured a real loss** — index-only would not have
+resolved a live self-contradiction (`12 mois` vs `9 mois` élevage), since metadata shows *that* a
+2013 PDF existed, not *what it said* (`CDX-120`) — **while Cécile Tremblay measured the opposite**:
+the archived pages were textually **identical** to today's, so the archive's whole contribution was
+**the date**, which is the straddle proof, and index-only would have kept it (`CDX-127`).
+🔴 **Cheap for confirming existence, expensive for recovering content — and which a dossier needs
+is not knowable before the probe. This ruling is now the single highest-value one open.**
+
+🔴🔴 **④ Four faces of one defect, and together they are the batch's highest-value data finding: the
+matcher loses a real canonical record because the string it was given differs from the string the
+record was filed under.** `CDX-101` — **one grapheme** (`Hauts` vs `Hautes`) → `unresolved` / `0.0`
+against a record agreeing on producer, vintage, rank, dosage **and** colour, **with no near-miss
+emitted at all**. `CDX-130` — 🔴 **canonical holds `burguet-clos-de-beze-2005` and `-2006` under
+`Alain Burguet`, matching appellation and vintage exactly, while both OBP rows report "no match, no
+alias, no approximation"**; the miss is purely a family generation. `CDX-124` — 🔴🔴 **a dangling
+reference with a high score: `producer:pascal-jolivet` is written into `mapping.json`, `shells.json`
+and tenant `t-btg` with `producer_state: exact` and `confidence: 0.9`, and canonical has zero
+matching records.** `CDX-97` — 🔴 **TTB COLA brand search is not substring matching**
+(`CHAMPY` → 102, `MAISON CHAMPY` → 279, **disjoint**), so the printed string alone loses the side
+both OBP wines live on. ⚠️ **`CDX-87` named the coin-flip; these four measure the misses.**
+
+🔴 **⑤ A third consecutive batch has found a hole in this project's own verification method, and it
+corrects the previous correction.** `CDX-98`: **public-CSV row counts are not a stable positive
+control** — the *same* HVE file yields **25,446 / 25,331 / 25,330** rows via `splitlines()` /
+`split('\r\n')` / `csv.reader`, because **116 bare `LF`s sit inside quoted fields**; measured
+identically by two agents. 🔴 **`D-2026-08-08-10` must be read as "decode in Python **with a CSV
+parser**", and any quoted row count must name the parser.** 🔴 **`CDX-106` is the same shape one
+layer down**: `ttbonline.gov`, `egov.sos.state.or.us` and the USDA INTEGRITY API return **HTTP 200
+carrying challenge or SPA shells, including for paths that do not exist**. 🔴 **`CDX-111` states the
+discipline: when the positive control itself fails, no absence may be reported at all.**
+✅ **Phase 24 briefs must carry all three.**
+
+🔴 **⑥ `CDX-129` fired twice and it invalidates registry lookups keyed to today's entity: the
+vintage was made by a company that no longer exists.** Georges Laval's **2017** was made under
+`VINCENT LAVAL` (EI, closed 2020-05-31), not today's `EARL GEORGES LAVAL` (created 2020-06-01);
+Burguet's **2005** sits exactly on the seam between `ALAIN BURGUET` (ended 2004-12-31) and
+`DOMAINE ALAIN BURGUET` (created 2005-01-01). 🔴 **Every certification date otherwise attaches to
+the wrong company.** ⚠️ **Companion: `CDX-123` — an absence from a *voluntary* register is not an
+absence of certification.** HVE is opt-out and covers **~29% of Sancerre**; the Comité Champagne
+directory is **opt-in oenotourism** (Bérêche, Vilmart and Egly-Ouriet all absent), so its absences
+carry **no signal at all**. ✅ **Phase 24 briefs must require the register's population coverage
+before any "not certified" statement.**
+
+🔴 **⑦ The `CDX-87` négociant/domaine axis resolves, but the expected instrument fails.**
+`CDX-118`: **the bottling mention identifies the bottler, not the fruit source** — Jolivet's
+100%-estate `LE GRAND CHEMARIN` still prints `Maison Pascal Jolivet`, and none of four labels prints
+`à la propriété`. ✅ **What worked instead: Agence Bio's `activites` field**, which separates
+`Production` from `Préparation` at entity level; and Champy's négoce SAS turns out to be **itself
+the sole gérant of the domaine entity**. ✅ **Phase 24 action: for any négociant-shaped producer,
+query the `activites` field before reading a single label.**
+
+⚠️ **⑧ Two menu rows that looked like errors were adjudicated in opposite directions, and one
+intake flag is a false positive.** `CDX-116`: **Beaurenard bottles `Le Boisrenard` in both colours
+and the menu is correct** — so `source_quality_flags: ["section_colour_conflict"]` is wrong, and it
+fires on only one row of the pair. 🔴 **The real risk is the inverse: the two labels are
+typographically identical; only the capsule colour and the neck-collar year differ.** `CDX-131`:
+Tremblay's ranks are both correct, but the statutory climat is **`Aux Murgers`** while producer and
+menu both write **`Les Murgers`** — **an unmade normalisation decision, not a menu error.**
+⚠️ **Both reinforce the standing caution: the menu is not reliably the defective side.**
+
+**Filed `CDX-97` … `CDX-131`**, with evidence added to `CDX-45`, `-46`, `-86`, `-76`/`-90`, `-43`,
+`-30`, `-9`, `-41`/`-69`. ✅ **`CDX-86` did not reproduce, but its cost is measured**: one COLA label
+image only, so `Chablis_FL.JPG` on COLA `25171001000018` — the OBP wine's own label — went unread.
+🔴 **COLA was open once and challenged four times on the same day across six agents** — a third
+independent confirmation of `D-2026-08-08-07`.
+
+---
+
+## 0b. (Historical) Batch 22 — 6 of 6 written, 4 of 6 cleared. The producer criterion crosses 70% and the quality predictor is corrected.
 
 **The sixth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run under
 `D-2026-08-08-04`'s selection rule with **bottle count not a criterion**: **Opus One, Château La
@@ -1842,6 +1969,18 @@ alcohol and disgorgement dates. Not attempted.
 
 ## Last Updated
 
+2026-08-08 (updated after **Batch 23** close-out — 🔴 **5 of 6 cleared the bar, the best rate of the
+Closing Mode**; `D-2026-08-08-11`, `-12`, `-13`. Coverage **91.1% / 641 of 704 bottles** across
+**134 dossiers**; 🔴 **binding producer criterion 134 / 182 = 73.6%**; remaining **48 producers /
+63 bottles**. 🔴 **Emmanuel Brochet and Jean-Luc & Éric Burguet were not written — the archive probe
+chose against them (742:3 and 32:3) and they carry forward intact.** 🔴🔴 **Two rulings are now
+outstanding on Akio and they are the same ruling: `CDX-45`, and the derived question of whether the
+📄 Internet Archive layer may be used when the live ToS forbids copying. Batch 23 measured why it
+matters — a producer with 1,364 recoverable archived URLs still landed sub-bar at 66%, and the
+"CDX-index-only" middle position was measured to cost real content on one dossier and to be exactly
+sufficient on another.** ⚠️ **The Restaurant Beta trigger question is seven batches unanswered:
+bottle coverage 91.1% vs binding producer criterion 73.6%, a 17.5-point gap, and on the bottle
+number the 80% trigger has now been passed for four batches running.** Earlier:
 2026-08-08 (updated after **Batch 22** close-out — **4 of 6 cleared the bar**; `D-2026-08-08-08`,
 `-09`, `-10`. 🔴 **Research Layer Closing Mode, unchanged.** Coverage **629 / 704 = 89.3%** across
 **128 dossiers**; 🔴 **producer criterion 128 / 182 = 70.3%, across 70% for the first time**;

@@ -13,6 +13,209 @@
 
 ---
 
+## D-2026-08-08-13 — The Internet Archive probe is promoted from a research step to a **selection instrument**, and it decided both of Batch 23's paired slots
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+**Implements** `D-2026-08-08-09` operationally.
+
+**Decision.** **Run the CDX probe before choosing a producer, not merely before writing one.** When
+two candidates compete for one slot, the candidate with the greater volume of *recoverable
+first-party publication straddling the vintages actually on the menu* wins the slot. The loser is
+not written and carries forward unwritten.
+
+**Why.** Akio specified two slots as pairs ("Georges Laval **or** Emmanuel Brochet after archive
+probe"; "Cécile Tremblay **or** Jean-Luc & Éric Burguet after archive probe"). Both probes returned
+a margin so wide that the choice was not a judgement call:
+
+| Slot | Winner | Loser | Margin |
+|---|---|---|---|
+| Champagne | **Georges Laval** — `georgeslaval.fr` 683 URLs (2013-11 → 2026-05, **52 captures in 2017**) + `georgeslaval.com` 59 URLs with 3 PDFs incl. a 2008 Ecocert certificate | Emmanuel Brochet — `emmanuelbrochet.com` **3 URLs, one day in 2011, a Flash splash page** | **742 : 3** |
+| Côte de Nuits | **Cécile Tremblay** — `domaine-ceciletremblay.fr` 32 URLs; 🔴 the **2020-08-04** capture already carries `Morey-Saint-Denis Très Girard` and `Nuits-Saint-Georges "Les Murgers"` — after the 2018 harvest, before the 2020 — so it brackets both menu vintages | Jean-Luc & Éric Burguet — `domainealainburguet.com` **3 URLs, all one day (2025-07-11)**, and the live host is a **Gandi parking page**: a site never existed | **32 : 3**, and the loser's domain was registered **19–20 years after** its menu vintages |
+
+🔴 **The probe must be applied to the vintages on the menu, not to the producer in the abstract.**
+Burguet's bottles are 2005 and 2006. No first-party publication for them ever existed; 🏢 BIVB
+carries a fiche for *both* producers, which is exactly why the **corrected** predictor
+(first-party recoverability, not institutional advocacy) is the one that discriminated.
+
+**Two traps measured, and both must be written into the procedure.**
+🔴 **① Attribution must be confirmed by cuvée names and address, never by the domain string.** A
+name-shaped probe returned **`champagne-brochet.com` (312 URLs, 20 cuvée technical PDFs)** as the
+best-scoring Brochet candidate. It is **Brochet-Hervieux of Écueil** — a *different real producer*.
+Uncaught, it would have supplied the wrong house's data as the strongest evidence in the dossier.
+🔴 **② Domain guessing is near-worthless for thin producers; the institutional directory's
+outbound link is the reliable finder.** Guessed domains went **0 for 11** on the Côte-de-Nuits pair.
+The winning URL came from the 🏢 BIVB fiche. Two further namesake decoys were excluded on the way
+(`burguet.fr` = a wood-panel maker, 55 URLs; `burguet.com` = Amalio Burguet, Spanish furniture, 1,000).
+
+**Applied as.** Step 0 of the producer-research procedure, ahead of all fetching. **Reversal:**
+drop the probe and choose on institutional coverage instead — which `D-2026-08-08-09` already
+measured as the wrong predictor.
+
+---
+
+## D-2026-08-08-12 — 🔴🔴 The quality predictor needs a **third** variable: *is recovery permitted?* — `CDX-45` is no longer an edge case, it is a **ceiling**
+
+**Authority:** Execution — **and this raises the priority of the ruling Akio still owes.**
+**Date:** 2026-08-08. **Status:** in force. **Extends** `D-2026-08-08-09`.
+
+**Decision.** The predictor stated in `D-2026-08-08-09` — *did a first-party voice once speak, and
+is it recoverable?* — is **necessary but not sufficient**. Record a third term: **is recovery
+permitted?** A dossier's ceiling is set by the *conjunction* of the three, and the third term is
+currently unruled.
+
+**Why — measured, not argued.** Batch 23's **Antica Terra** satisfies the first two terms
+emphatically: **1,364 archived URLs, 2001-03-06 → 2026-07-23, 1,116 × HTTP 200, 118 captures in
+2022 and 68 in 2023** — both menu vintages straddled, a loud producer with a living voice. It came
+in at **66%, the batch's only sub-bar dossier.** The site's `robots.txt` permits everything but
+`/wp-admin/`; its **Terms of Service forbid automated retrieval** ("*Systematically retrieve
+data … to create or compile … a database*"; "*any spider, robot … scraper*"). **253 URLs were
+declined** (15 wine + 238 page). That is `CDX-45`, and it alone accounts for the shortfall:
+`Winemaking` **5%**, `Style` **0%**, `History` **15%**, against `Identity` 95%, `Location` 90%,
+`Farming` 85%.
+
+✅ **A genuinely useful refinement came out of it, and it should be quoted when the ruling is
+made.** 🔴 **A ToS takes the producer's *subjectivity* — cellar practice, self-described style,
+narrative — but not the producer's *facts*, because the facts are usually already registered by
+someone else.** The agent first scored `Farming` at 10% as ToS-lost and then **recovered it to 85%
+from certification registries alone**. Estimated ceiling for a ToS-blocked producer: **~65–70%** —
+i.e. **right at the bar, permanently**.
+
+**Consequence for selection.** Until Akio rules, "the ToS does not forbid automated retrieval" is a
+**de facto selection criterion**, because a producer that fails it cannot reliably clear 70% no
+matter how loud it is. 🔴 **This is recorded, not adopted** — adopting it would silently shrink the
+remaining pool, which is Akio's call and not Execution's.
+
+**Also measured this batch, on the derived Archive-vs-ToS question that remains unruled.** Batch 22
+saw four agents take four positions. Batch 23 saw **convergence on a middle position** among the
+agents that faced the question: use the **CDX index only** — URLs, timestamps, status codes, MIME —
+and fetch **no archived page bodies**, on the ground that *metadata about what existed is not a copy
+of the protected text*. Three agents took it; two measured its cost at **zero** for their rows.
+⚠️ **But two agents measured a real cost to that stance and both should be put in front of Akio:**
+Pascal Jolivet — index-only would have lost the resolution of a live internal contradiction
+(`12 mois` vs `9 mois` élevage), because metadata shows *that* a 2013 PDF existed, not *what it
+said*; Cécile Tremblay — the archived pages were **textually identical to today's**, so the archive
+layer's entire contribution was **the date**, which is precisely the straddle proof, and index-only
+would have kept it. 🔴 **So the middle position is cheap for confirming existence and expensive for
+recovering content — and which of those a dossier needs is not knowable before the probe.**
+
+**Applied as.** Recorded in the Research Layer's predictor. **Reversal:** Akio's ruling on `CDX-45`
+and on the derived Archive question, which supersedes this entry.
+
+---
+
+## D-2026-08-08-11 — Batch 23 scope and outcome: **5 of 6 cleared**, the best rate of the Closing Mode, and the bottle criterion crosses **91%** while the binding producer criterion reaches **73.6%**
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** applied.
+
+**Decision.** Batch 23 was run in Research Layer **Closing Mode** (`D-2026-08-07-01` — the objective
+is minimising *unwritten producers*, not bottle coverage), on Akio's Phase 23 selection order:
+① official producer-authored evidence ② former first-party archive availability ③ institutional
+publisher availability ④ profile mixing ⑤ producer completion. **Bottle count was not a criterion**
+(`D-2026-08-08-04`). Execution: Opus, medium effort, **2 concurrent**, three waves.
+
+| Producer | Region / profile | `estimated_completeness` | Bar |
+|---|---|---|---|
+| **Beaurenard** | Châteauneuf-du-Pape · loud, fully certified | **88%** | ✅ batch best |
+| **Champy** | Beaune · **négociant × domaine** | **86%** | ✅ |
+| **Pascal Jolivet** | Sancerre / Pouilly-Fumé · **négociant × domaine**, Loire (near-untouched region) | **86%** | ✅ |
+| **Cécile Tremblay** | Côte de Nuits · thin, reticent | **84%** | ✅ |
+| **Georges Laval** | Champagne · RM grower, thin | **79%** | ✅ |
+| 🔴 **Antica Terra** | Oregon · **US registry-stack probe** | 🔴 **66%** | 🔴 sub-bar — see `D-2026-08-08-12` |
+
+**Metrics.** **134 dossiers / 641 of 704 bottles = 91.1%** (was 89.3%). 🔴 **Binding producer
+criterion: 134 / 182 = 73.6%** (was 70.3%). **Remaining: 48 producers / 63 bottles.**
+⚠️ **The divergence narrowed again to 17.5 points** (from 19.0). The Restaurant Beta trigger
+question — *which number is the 80%?* — is now **seven batches unanswered**, and on the bottle
+criterion the trigger has been passed for three batches running.
+
+**Unwritten and carried forward:** **Emmanuel Brochet** and **Jean-Luc & Éric Burguet**, both by
+probe (`D-2026-08-08-13`), not by any failure or budget stop.
+
+**The three axis findings the batch was designed to produce.**
+
+🔴 **① The `CDX-87` négociant/domaine axis is real and it resolves — but not where expected.**
+Champy: the négoce SAS (`CHAMPY`, SIREN 328221874, NAF 46.34Z) is **itself the sole
+`Gérant et associé indéfiniment responsable` of `DOMAINE CHAMPY`** (403578974, 01.21Z); Agence Bio
+independently splits them by *activité* (`Préparation/Stockage` vs `Production/Raisin de cuve`).
+Pascal Jolivet: same two-layer shape, but linked by a **third** entity (`JOLIVET DIFFUSION`) as
+*associé indéfiniment responsable* of the SCEV — 9 family entities mapped.
+🔴 **The evidence that was supposed to settle domaine-vs-négoce does not.** The bottling mention
+(`mis en bouteille à la propriété` vs `par …`) **identifies the bottler, not the fruit source**: at
+Jolivet, a 100%-estate-owned plot (`Le Grand Chemarin`, part of the original 1993 purchase) still
+prints `Maison Pascal Jolivet`. ✅ **What worked instead was the Agence Bio `activites` field**,
+which separates `Production` from `Préparation` at the entity level.
+✅ And Jolivet's house states the split **numerically in its own words** — `environ 80% … les
+autres 20% étant achetés auprès de partenaires vignerons` — while the 🏢 Pouilly syndicat writes
+`On renonce au négoce.` **Both preserved; the conflict is not resolved.**
+
+🔴 **② The US registry stack does not substitute for the French one — and the gap is categorical,
+not one of coverage.** Antica Terra was selected to probe the hole Opus One exposed.
+
+| French layer | US substitute found | Shortfall |
+|---|---|---|
+| INSEE-RNE | Oregon SoS registry + TTB FOIA permittee list | 50 state schemas, no federal ID, no `effectif`, active-only |
+| Agence Bio | **USDA Organic INTEGRITY** (bulk, 78,477 ops) + Demeter USA / LIVE / Salmon-Safe | Stronger than expected — carries Surrendered/Suspended ≈ `ARRETEE`. But **no stable key, so `CDX-85` is unavoidable**; uncertified farming is invisible |
+| HVE | 🔴 **nothing** (LIVE is closest) | private, voluntary, **publishes no dates** |
+| INAO cahier des charges | 27 CFR § 9.202 + § 4.23/4.25 + **OAR 845-010** | 🔴 **categorically different: a CDC is a norm, an AVA is a description.** No yield, farming or winemaking rules at all |
+| Interprofession | Oregon Wine Board census + WVWA | 🔴 **Eola-Amity Hills is not broken out** — 10 AVAs collapsed into one region |
+
+✅ **Three US-only layers have no French equivalent and are worth keeping:** **SEC EDGAR**
+(Houlihan Lokey's 2024-07-26 DEF 14A discloses *"Antica Terra Winery, which is approximately 14%
+indirectly owned by Mr. [Scott J.] Adelson"* — the **second** time investor-side disclosure has
+pierced producer silence, after Opus One; ⚠️ its absence from the 2023/2025/2026 proxies is the
+**$120k disclosure threshold**, not divestment); **state liquor-licence open data**; and
+**USGS EPQS + Census Geocoder**, which works as a boundary instrument *because* AVAs are defined by
+contour lines. 🔴 **`Antica Terra` is not a legal entity** — all three government systems say
+`MAKK WINE, LLC`; a brand-string search of Oregon SoS returns **zero**. 🔴 **Oregon label law beats
+federal**: varietal **90%**, appellation **95%** (vs 75%/85%). 🔴 **Both menu vintages predate the
+organic certification** (NOP `8150026808`, effective **2025-05-08**, CROPS only) and **no registry
+shows a HANDLING/Winery scope**, so the wine can never be labelled organic or biodynamic —
+`CDX-76`/`CDX-90` in its sharpest US form.
+⚠️ **The site-authenticity gate does not port.** `CDX-93` prescribes SIREN + mentions légales; the
+US has neither. The replacement used and recorded: **Oregon SoS registry number + registered agent
++ TTB permit / COLA applicant name + RDAP domain age.**
+
+🔴 **③ Two menu rows that looked like transcription errors were adjudicated in opposite directions,
+and both by first-party evidence.**
+✅ **Beaurenard `Le Boisrenard` is bottled in BOTH colours and the menu is correct.** Settled three
+ways: the producer's own `/vins/` lists it twice (`vin?id=1T7GQF` = Rouge 2021,
+`vin?id=12VQ3F` = Blanc 2022, both with signed technical fiches); 🏢 **Demeter France's
+certified-operator record for `SCEA PAUL COULON` lists them as separate certified products** with
+vintage ranges covering both; 📄 the CDX index shows the red/white pair back to **2004**.
+🔴 **Therefore the intake's `source_quality_flags: ["section_colour_conflict"]` is a false
+positive** — and it fires on only one of the pair. 🔴 **The real risk is the opposite of the flagged
+one: the two labels are typographically identical**; only the **capsule colour** and the
+**neck-collar year** distinguish them.
+✅ **Cécile Tremblay's two rows are both correctly ranked**: `Très Girard` is **not** among
+Morey-Saint-Denis's 20 premier cru climats, so the row rightly omits `Premier Cru`; `Aux Murgers`
+**is** a Nuits-Saint-Georges premier cru, so the other rightly carries it. ⚠️ **But the statutory
+climat is `Aux Murgers` while the producer and the menu both write `Les Murgers`** — the menu is
+copying the producer's label, not erring. The same split recurs at `Les Beaumonts` / `Les Beaux Monts`.
+
+**Three further measurements worth carrying.**
+🔴 **`_collision_risk: LOW` was wrong again, in three of six dossiers** (Champy: 1,232 registry hits
+plus a **second BIVB fiche** `champy-boris-nantoux`; Jolivet: collides twice on "Pouilly" and once
+at the same hamlet on the same organic date; Tremblay: 3 Tremblay fiches in BIVB's 1,167, and only
+the token `cecile` prevented the collision).
+🔴 **Certification date windows held up under `CDX-76`, in both directions.** Georges Laval's
+`ARRETEE` (`dateArret 2022-11-22`) is a **same-day entity-name transfer**, not a lapse — the
+successor record carries the same `datePremierEngagement 1995-03-15`, so the 2017 harvest is
+inside the window. Jolivet has **two** dates: the SCEV's `2018-06-28` (`Production`) covers both
+harvests, the Maison's `2023-01-24` (`Préparation`) **does not reach the 2022**.
+🔴 **Two briefing premises were falsified in the CDC body itself** — the 2011 Châteauneuf-du-Pape
+cahier des charges contains **zero** occurrences of `mise en bouteille` / `région de production`
+(**there is no bottling-in-region obligation**), and **irrigation is not banned**
+(`L'irrigation peut être autorisée … D. 645-5`). The `tri qualitatif` and manual-harvest
+obligations *are* real. ⚠️ Likewise **hand-harvesting is not required** by either the Sancerre or
+the Pouilly-Fumé CDC — it is safely a house choice, the inverse of Jamet.
+
+**Applied as.** Six dossiers under `research/producers/` and their `coverage.py` entries.
+**canonical, `REGISTER.md`, `intake/`, `migration/`, `research/out/`, `research/store/` unchanged.**
+`## Akio's Insight` left empty in all six. **Reversal:** delete the six dossiers and their
+`coverage.py` block.
+
+---
+
 ## D-2026-08-08-10 — `CDX-78`'s **corrective stands, its stated mechanism is withdrawn**: the cause is `grep`'s binary-file detection, and the prescribed positive control is nullified by the same defect
 
 **Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
@@ -1599,6 +1802,22 @@ prohibited outright**; when no official source exists, record "awaiting material
 
 ## Last Updated
 
+2026-08-08 (updated after **Batch 23** close-out; adds **D-2026-08-08-11** (Batch 23 scope and
+outcome — **5 of 6 cleared, the best rate of the Closing Mode**; bottle coverage **91.1%**, binding
+producer criterion **134 / 182 = 73.6%**, remaining **48 producers / 63 bottles**), **-12**
+(🔴🔴 **the quality predictor needs a third term — *is recovery permitted?* — because a producer with
+1,364 recoverable archived URLs still landed at **66%** once its ToS forbade automated retrieval;
+`CDX-45` is a **ceiling**, not an edge case, and the estimated ceiling for a ToS-blocked producer is
+**~65–70%**, permanently at the bar**) and **-13** (🔴 **the Internet Archive probe is promoted from
+a research step to a **selection instrument**; it decided both of Akio's paired slots by
+**742:3** and **32:3**, and two probe traps were measured — a name-shaped probe returning a
+*different real producer*, and domain guessing at **0 for 11***). 🔴 **Emmanuel Brochet and Jean-Luc
+& Éric Burguet are unwritten by probe, not by failure, and carry forward intact.** 🔴🔴 **`CDX-45`
+and its derived Archive question remain the only outstanding Akio rulings on the Research Layer,
+and Batch 23 measured the derived question cutting both ways** — the "CDX-index-only" middle
+position cost real content on Pascal Jolivet and was exactly sufficient on Cécile Tremblay.
+⚠️ **The Restaurant Beta trigger question is seven batches unanswered; the divergence narrowed to
+17.5 points.** Earlier:
 2026-08-08 (updated after **Batch 20** close-out; adds **D-2026-08-08-04** (Akio retires the
 bottle-count tier ordering; selection is now official-source availability × profile mixing ×
 producer completion) and **-05** (Batch 20 scope and outcome — **2 of 6 written, both cleared;
