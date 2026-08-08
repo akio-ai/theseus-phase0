@@ -710,6 +710,174 @@ M={
     # Quoted as data, never acted on. D-2026-08-06-12 covers Disallow, NOT a
     # ToS/robots.txt conflict -> FLAGGED FOR AKIO as a gap in that ruling.
  "joseph-phelps":["Joseph Phelps"],
+    # Batch 18 (6 of 6 cleared - the first batch in the project's history with no
+    # sub-bar dossier at the 2-bottle tier, and the second-best clear rate ever).
+    # Researched as ONE FAMILY, two dossiers, per D-2026-08-07-02. Never split.
+    # !! The pair was PREDICTED sub-bar by NEXT_ACTIONS.md and cleared anyway.
+    # The single reason: TTB COLA opened with NO CAPTCHA and returned 6
+    # certificates + 10 label images including the exact 2024 menu vintages.
+    # !! CHAVIGNOL IS NOT AN APPELLATION - proved on 7 independent routes. The
+    # in-force Sancerre CDC (decret 2011-1021) contains 'Chavignol' 0 times; the
+    # only DGC is 'Val de Loire'. It is a lieu-dit cadastre inside commune
+    # Sancerre. Both producers' physical labels print SANCERRE; Chavignol appears
+    # only as 'VIGNERON A CHAVIGNOL'. INAO's only registered Chavignol
+    # denomination is a GOAT CHEESE. So _parts.appellation='chavignol' on both
+    # Pascal rows is wrong.
+    # !! The menu has the two Monts Damnes forms EXACTLY BACKWARDS. Labels:
+    # Pascal = 'Les Monts Damnes' (plural, with article); Francois = 'Monts
+    # Damnes' (no article). The menu prints Pascal as 'Mont Damnes' - a singular
+    # that exists on NEITHER label. Resolved by reading labels, not assuming.
+    # !! The active legal person named PASCAL COTAT is run by someone who is not
+    # a Cotat: SCEA SIREN 901332601 created 2021-07-01, the day after Pascal's
+    # entreprise individuelle closed; RNE's current gerant is FLEURIET AYMERIC.
+    # Date of the change NOT retrievable. Both OBP rows are 2024. Not interpreted.
+    # CDX-43 reproduced hard: 61 'Cotat' legal persons nationwide, 11 in postcode
+    # 18300 (one is a CAR GARAGE), 8 under NAF 01.21Z of which 4 are in CHABLIS.
+    # Separation holds ONLY at SIRET.
+    # Canonical absence is TOTAL: producer-equality 0, whole-record substring
+    # 'cotat' 0. Abreu-shaped GAP, not forced into a register class.
+    # Producer publishing absence PROVED: 16 domains RDAP'd (14 unregistered),
+    # DNS, Archive CDX over 8 hosts. Batch-11 shape = 'domain held, never
+    # published'. The North Berkeley importer pages contain hectares, the 1998
+    # split and the farming method - every item both dossiers record as unknown.
+    # Cached as IMPORTER_* and REFUSED, per rule 5 / Batch 8.
+ "pascal-cotat":["Pascal Cotat"],
+ "francois-cotat":["François Cotat"],
+    # !! Row 1: the MENU is the defective side, a first for this series. The
+    # estate's own bottle shot (600 dpi) and both tech sheets title the wine
+    # 'Sonoma Coast Chardonnay'; 'Russian River Valley' appears in NO producer
+    # source. Canonical is right, the menu is wrong. (2024 unverifiable, so not
+    # asserted as absolute.) AVAs enumerated independently from the eCFR
+    # structure API: RRV = 9.66, Sonoma Coast = 9.116; they OVERLAP, so 4.25(e)(4)
+    # governs which name is lawful.
+    # !! Both OBP rows are wines the estate ITSELF designates restaurant-channel,
+    # verbatim in its tech sheets ('in order to be able to supply our restaurant
+    # clients'). That is why they are absent from the public site and from all
+    # 137 press pages. ABSENCE FROM A PRODUCER'S SITE IS NOT DISCONTINUATION -
+    # new shape.
+    # 'Hoyu: zero ken' is the ROUMIER shape: all 3 canonical Kistler records
+    # carry vintage '-'. CDX-41's 328/928 = 35.3% independently re-measured and
+    # CONFIRMED. Distinct producers = 383, NOT the intake string's 384.
+    # CDX-40 positive check (unlike 3 of 6 in Batch 17): 'Kistler Vineyards' is
+    # real on 5 paths. The front label prints only 'Kistler', so OBP's printed
+    # form and canonical's are both right at different layers.
+    # Row 2 label=null is a THIRD FACE, neither Batch 12 over-proposal nor
+    # Promontory under-proposal: the estate supplies THREE evidenced candidates,
+    # so unresolved is correct for a reason the matcher did not give. CDX-15
+    # instance explicitly DECLINED - candidate 1 is unproven.
+    # kistler-sonoma-coast-pn has zero evidence path across 5 routes while the
+    # evidenced 'Russian River Valley Pinot Noir' is absent from canonical.
+    # Canonical holds what has no evidence and lacks what does.
+    # Farming: FFF proved negative WITH positive control (5 watersheds, 169
+    # farms). USDA INTEGRITY = JS shell and CCOF = POST-only, so NO positive
+    # control - nothing asserted in either direction on organic certification.
+ "kistler-vineyards":["Kistler Vineyards"],
+    # !! CANONICAL STILL HOLDS ZERO OREGON. Re-measured: 928 records = France 845
+    # / USA 79 / Japan 4, and all 79 USA records are region='California'. Soter,
+    # Willamette, Yamhill, Mineral Springs, Beacon Hill = 0 hits on BOTH
+    # producer-equality and whole-record substring. Bergstrom's Batch 9 finding
+    # holds. Promoting Soter is a REGION-VOCABULARY job, not a producer insert -
+    # same shape as CDX-17 and Batch 14's missing Zinfandel grape category.
+    # !! The menu's 'Yamhill-Carlton' contradicts the producer's own declaration:
+    # the 2022 AND 2023 MSR tech sheets both state APPELLATION: Willamette
+    # Valley. Yamhill-Carlton is where the VINEYARD sits. Soter has a DIFFERENT
+    # wine that genuinely carries Yamhill-Carlton. Lawful either way (9.183 nests
+    # inside 9.90, 85% met both ways); the estate elected the parent AVA.
+    # !! 'Estates' is a COUNTER-EXAMPLE, not another CDX-15. It is printed on the
+    # label (1400 dpi) and the estate calls it a SERIES of 4 wines. The plural
+    # does real work: 2022 = 95% Eola-Amity Hills Estate + 5% Mineral Springs.
+    # 3f-10 confirmed a 6th time - pattern existence still proves nothing.
+    # !! Demeter holds Soter's certification under 'Mineral Springs Ranch', NOT
+    # 'Soter' (185 members enumerated a-z, positive control passes). Searching
+    # the brand name returns nothing and you conclude 'not certified' - wrongly.
+    # CDX-43 in REGISTER form. Canonical has no field for registrant identity.
+    # Registers split three ways: Demeter yes (other name), Salmon-Safe yes
+    # (own name), LIVE absent from 284 enumerated members WHILE the estate claims
+    # LIVE certification on every sheet. Recorded 'not listed', never 'not
+    # certified'.
+    # !! /founders/ on the producer's own domain is a VERBATIM Wine Spectator
+    # reprint (self-declared byline) and /our-story/ is live Lorem ipsum.
+    # PRODUCER DOMAIN != PRODUCER AUTHORSHIP - the mirror image of CDX-27.
+    # Isolated as a non-producer source and used for nothing.
+    # 'ESTATE GROWN' neck band + the estate's own 4.26(c) wording ('long-term
+    # leases and grape contracts ... "Estate" controlled'). Statute quoted, NO
+    # illegality asserted. Joseph Phelps precedent recurring in another state.
+ "soter":["Soter"],
+    # !! The three-way candidate resolved on DIRECT evidence, not circumstance.
+    # The estate publishes its own L.V. release rule - 25 years after harvest for
+    # Clos des Goisses - so a 2014 Long Vieillissement CANNOT EXIST in 2026
+    # (canonical's L.V. is 1999). And the rose's official name is 'Juste Rose', a
+    # word the menu does not print. The BLENDS-section argument is recorded as
+    # circumstantial corroboration ONLY - the Batch 12 matcher defect was not
+    # reproduced by hand.
+    # !! Row 2's printed 'Grand Cru' is a MENU defect; canonical's 'Premier Cru'
+    # is right. Proved by recovering the DELETED 2012 fiche from the Archive and
+    # reading that vintage's own label at 600 dpi, with 1522 Blanc 2018's 'Grand
+    # Cru' label as a control. INAO confirms at clause level: Mareuil-sur-Ay is
+    # Premier Cru only, and the mention attaches to raisins RECOLTES - the Gaston
+    # Chiquet rule (harvest commune, not producer address) firing again.
+    # !! Canonical dosage wrong on BOTH rows - a 5TH CONSECUTIVE Champagne
+    # producer after Billecart (19 items), Roederer, Laurent-Perrier and Krug.
+    # House dosage is an invariant 4.25 g/L across every fiche 2008-2019;
+    # canonical stores 3 g/L and 5 g/L. Grape splits wrong on both rows too
+    # (65/35 vs 71/29; 80/20 vs 73/27), CdG ageing 7+ vs 'neuf ans'.
+    # 'Extra Brut' verified all THREE ways - label (600 dpi), a numeric dosage in
+    # the fiches, and the statutory 0-6 g/L band of Reg. (EU) 2019/33 Annex III.
+    # The rare fully-correct menu field, and the contrast case to Krug.
+    # V-2/V-3: L.V. re-releases the SAME base vintage 20-25 years later, so
+    # producer x cuvee x vintage collides and degorgement state is a 4th key.
+    # NOT written to REGISTER.md.
+    # Farming - the Batch 10 rule fires: Agence Bio first engagement 2023-07-12,
+    # scoped 'Preparation' ONLY, and HVE 2024-02-29. Both POSTDATE the 2012 and
+    # 2014 harvests, so NOTHING is claimable in either direction for these
+    # bottles. The estate itself writes it farms organically 'sans pour autant
+    # entrer en conversion officielle'.
+    # Ownership = complete Cheval Blanc-type silence: Lanson/BCC/Paillard =
+    # 0 hits across 85 French pages / 380,485 chars. Established from the
+    # register and the parent's own site instead.
+    # CDX-43 fired twice: the natural search string returns a SIREN closed in
+    # 1992, one digit off the real one.
+ "philipponnat":["Philipponnat"],
+    # !! THE exact / confidence 1.0 ROW IS WRONG, AND IT IS CANONICAL THAT IS
+    # WRONG. lamy-concis-du-champs-2021 stores subregion 'Chassagne-Montrachet
+    # Premier Cru'. Le Concis du Champs is a VILLAGE wine. Five routes agree: the
+    # domaine's own range list (which has a SEPARATE premier cru heading holding
+    # only Macherelles/Chaumees); its own front label at two vintages (2012,
+    # 2016) with no '1er Cru' anywhere; INAO's Chassagne 1er cru climat table
+    # ('Concis' = 0 hits, 4 positive controls present); and the DGFiP cadastre
+    # (real lieu-dit, not classified). THE MENU IS CORRECT. Exactly the
+    # Chantereves shape - and the record contradicts ITSELF, subregion saying
+    # Premier Cru while classification says village.
+    # !! AND THE SOURCE OF THE ERROR WAS TRACED TO THE IMPORTER'S BACK LABEL.
+    # TTB COLA 15041001000094 (2015) carries a US back label reading '1ER CRU LE
+    # CONCIS DU CHAMP / APPELLATION CHASSAGNE MONTRACHET 1er CRU CONTROLEE',
+    # prepared by the importer. The domaine's OWN front label on the same wine
+    # says village. THIRD measured instance of importer text winning inside
+    # canonical - and the first proved with the physical label.
+    # !! Row 2 is an UNREACHABLE RECORD, NOT A GAP. The domaine lists 'Derriere
+    # chez Edouard' and 'Derriere chez Edouard Haute Densite' as SEPARATE items
+    # under the same Saint-Aubin premier cru heading, both planted 2000, plus a
+    # third red Vieilles Vignes. Same producer/appellation/rank/vintage; the only
+    # axis is INSIDE the cuvee string. Recolte du Domaine shape, 2nd instance.
+    # Treating it as a gap would create a duplicate (the Laurent-Perrier lesson).
+    # 'Haute Densite' IS printed on the label (2019, COLA 26126001000834) and is
+    # the COLA Fanciful Name. But the domaine NEVER states its own parcel's
+    # density - the '~30,000 pieds/ha' is explicitly a HISTORICAL statement about
+    # pre-phylloxera Burgundy. Not transferred to the parcel.
+    # Spelling INVERTS the Niellon precedent: INAO writes 'Derriere Chez Edouard'
+    # and the MENU matches INAO character-for-character, while the DOMAINE writes
+    # lowercase 'chez'. Row 2's printed rank is correct (INAO's 30-climat list).
+    # Proved absence, rule 7: ZERO PDFs across the domaine's entire archived
+    # history. New Batch-11 shape - 'PUBLISHING REGRESSION': a data-rich
+    # 2008-2024 site replaced in 2024-25 by a one-page brochure that DELETED all
+    # parcel and vinification data. Recoverable only via Archive; base year <=2024.
+    # robots.txt Disallow: /document/ honoured and NOT fetched - which is likely
+    # where any distributable material sits, so the per-vintage absence is
+    # inseparable from the directive (D-2026-08-06-12's price, 2nd instance).
+    # Roumier form FIRED here: COLA approval dates lag label vintages by 3-7
+    # years, so the 2019 label's 13% ABV and '1390 FLACONS RECOLTES' must NOT be
+    # transferred to 2021.
+ "domaine-hubert-lamy":["Domaine Hubert Lamy"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
