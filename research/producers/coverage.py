@@ -906,6 +906,13 @@ M={
  "dunn-vineyards":["Dunn"],
  "domaine-ghislaine-barthod":["Domaine Ghislaine Barthod"],
  "domaine-denis-bachelet":["Domaine Denis Bachelet"],
+    # Batch 20. Selection rule changed: bottle-count tier ordering RETIRED
+    # (D-2026-08-08-04). Selection is now official-source availability x profile
+    # mixing x producer completion only. Batch stopped at 2 of 6 by a monthly
+    # spend limit, NOT by any research finding - both dossiers were fully
+    # written to disk before the stop and both clear the bar.
+ "leclerc-briant":["Leclerc Briant"],
+ "marc-hebrart":["Marc Hébrart"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
