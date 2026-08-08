@@ -13,6 +13,110 @@
 
 ---
 
+## D-2026-08-07-04 — `CDX-46` is restated: TTB COLA is **intermittent**, not closed. It is probed per run, never assumed
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-07. **Status:** in force.
+
+**Decision.** `CDX-46` ("TTB COLA is CAPTCHA-gated", recorded in Batch 17 on three independent
+confirmations) is **restated, not deleted**. COLA is **an unstable route, not a closed evidence
+class.** Every batch **probes it once with the corrected request spec** and records the outcome; no
+brief may assert in advance either that it works or that it is closed.
+
+**Why — Batch 18 measured both outcomes on the same registry on the same day.**
+
+| Agent | Outcome |
+|---|---|
+| Cotat pair | ✅ **No challenge at all.** Search results, **6 certificates and 10 label images**, including **the exact 2024 vintages on the menu** |
+| Domaine Hubert Lamy | ✅ **No CAPTCHA. 603 records** for the producer; 8 attachments retrieved |
+| Philipponnat | 🔴 **Imperva CAPTCHA on all three attempts**, with the corrected spec, a session cookie and a `Referer`. `support ID: 5964387807088105562`. **Not bypassed** |
+| Soter | 🔴 **CAPTCHA + support ID.** **Not bypassed** |
+
+🔴 **The corrected request spec, measured — Batch 17's wall was partly a malformed request.**
+The date range must be **≤15 years**; `receivedCodeArray` and `classTypeDesired` must be **POSTed**
+or the form **silently re-renders as if nothing happened**; `?action=search` with
+`productOrFancifulName` + `productNameSearchType` and `%` wildcards is the working search shape.
+⚠️ **Attachments appear only under `action=publicFormDisplay`**, not `publicDisplaySearchBasic` —
+the basic detail page **falsely reads as "no label images"**, which is very likely part of what three
+Batch 17 agents recorded as a wall.
+
+**Two hazards attach to the route and are binding whenever it is used.**
+
+1. 🔴 **`publicViewAttachment.do?filename=…` ignores the filename and returns the *session's
+   last-viewed* COLA's attachment.** Measured: 10 files byte-identical at 267,435 B, and **one
+   producer's request returned another producer's label** — a live **misattribution** risk, i.e. the
+   fabrication failure mode this workstream exists to prevent. **Sessions must be isolated per
+   certificate and every file verified byte-distinct.** The Hubert Lamy agent did exactly this and
+   confirmed all 8 md5s distinct; the hazard did not reproduce under isolation.
+2. 🔴 **COLA carries its own error rate and is `🏛` register data, never ground truth.** Measured
+   *within single producers*: a **Sancerre filed with `origin = 50 ITALY`**; dry whites filed as
+   `88 DESSERT/PORT/SHERRY` and as `80 TABLE RED WINE`; a brand filed as **`HUBERY LAMY`**; a cuvée
+   as `CUVEE HAUT DENSITE`. ⚠️ **And COLA approval dates lag label vintages by 3–7 years**, so values
+   read off a retrieved label **must not be transferred to the menu's vintage** (the Roumier form,
+   which fired on Hubert Lamy).
+
+**Consequences.** No producer is recorded "not registered" on a failed COLA attempt — only **"not
+retrieved"**. 🔒 **No agent bypassed a challenge in this batch, and none may.** The route's value is
+now demonstrated rather than argued: **it is what carried the Cotat pair over the bar** against a
+standing prediction that both would fail, and it is what let Hubert Lamy trace a canonical error to
+an importer's physical back label.
+
+---
+
+## D-2026-08-07-03 — Batch 18 runs the Cotat pair plus four, in Closing Mode. Soter over Dunn, on measured source depth
+
+**Authority:** Akio (the Phase 18 brief) for the batch and its six; Execution for the Soter/Dunn
+tie-break. **Date:** 2026-08-07. **Status:** complete.
+
+**Decision.** Batch 18 ran under **Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged):
+the objective is **minimising unfinished producers**, and bottle coverage is informational only.
+Six producers, **Opus / Medium effort / maximum 2 concurrent agents**. Research only — canonical
+work, Matcher V2, Shape C, Restaurant Beta and repository-wide architecture work all explicitly out
+of scope. Verification limited to dossier structure, required sections, canonical untouched and
+`REGISTER.md` untouched; **no repository-wide git scans or integrity sweeps.** Commit; do not push.
+
+**Selected:** **Pascal Cotat + François Cotat** (as one family) · **Kistler Vineyards** · **Soter** ·
+**Philipponnat** · **Domaine Hubert Lamy**.
+
+**Two calls made deliberately.**
+
+1. 🔴 **The Cotat pair ran as ONE research unit producing TWO dossiers** — not as two independent
+   agents. `D-2026-08-07-02` made "both or neither" binding; this batch makes the stronger reading
+   operational, because the *point* of the pairing is that the distinction has to be drawn **once,
+   with both sets of evidence in hand**. ✅ **Vindicated:** the finding that the menu has the two
+   `Monts Damnés` forms **exactly backwards** is only visible with both labels side by side, and
+   neither dossier could have produced it alone. This is the third confirmation of the `CDX-34` /
+   `CDX-43` lesson.
+2. ✅ **Soter over Dunn, decided on measurement before launch, not on reputation.** The Phase 18
+   brief allowed either. Probed: `sotervineyards.com` → HTTP 200, `robots.txt` = `Disallow:` (empty,
+   all paths allowed) + a `Sitemap:` line, and `sitemap_index.xml` enumerates **7 sub-sitemaps**.
+   `dunnvineyards.com` → HTTP 200, `robots.txt` is `Crawl-delay: 10` only, and **no sitemap exists at
+   any of the three standard paths** (all 404). Soter was therefore not "materially weaker" and the
+   brief's default held. ⚠️ **Dunn is not discarded** — both its rows carry `_parts.label = null` and
+   print an appellation where a cuvée belongs, which is the shape Batch 14 flagged; it is a good
+   Phase 19 candidate for that reason rather than for its $1,105.
+
+**Outcome.** 🔴 **6 of 6 written. 6 of 6 cleared the bar.** Philipponnat ~88% / High, Soter ~84% /
+High, Domaine Hubert Lamy ~84% / High, Pascal Cotat ~80% / Medium-High, François Cotat ~78% /
+Medium-High, Kistler Vineyards ~78% / Medium-High. **+12 bottles.** Coverage **587 → 599 / 704
+(83.4% → 85.1%)** across **108 dossiers**; producer criterion **108 / 182 (59.3%)**; remaining
+**74 producers / 105 bottles.**
+
+✅ **This is the first batch in the project's history with no sub-bar dossier at the 2-bottle tier**,
+and it beat a documented prediction twice over: `NEXT_ACTIONS.md` expected **~4/6**, and named the
+Cotat pair specifically as "deliberately drawn from the profile that fails". **Both Cotats cleared.**
+🔴 **The lever was not profile mixing this time** — profiles were mixed (Loire ×2 / New World ×2 /
+Champagne ×1 / Burgundy ×1), but the two that were predicted to fail cleared **because a closed
+evidence class turned out to be open** (`D-2026-08-07-04`). ⚠️ **Recorded as a caution, not a
+victory: the prediction method was sound and the input to it was wrong.**
+
+**Verification performed (and only this).** 14 required sections present and in order in all six;
+the `reached_70:` block anchored at line start and unwrapped in all six (the `D-2026-08-06-05`
+criterion-3 formatting fix, now clean for the second consecutive batch); `Akio's Insight` empty in
+all six; `git status --short` shows **only the six new dossiers** as untracked additions — `migration/`,
+`REGISTER.md` and `docs/state/` untouched by every agent.
+
+---
+
 ## D-2026-08-07-02 — The Phase 17 selection tie-break, stated explicitly, and the Cotat pair deferred
 
 **Authority:** Execution (within `D-2026-08-06-11`'s standing Research scope, under Akio's Phase 17

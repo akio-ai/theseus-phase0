@@ -12,7 +12,107 @@
 
 ---
 
-## 0. ✅ Batch 17 is closed — 6 of 6 written, 5 of 6 cleared the bar. Closing Mode is working.
+## 0. ✅ Batch 18 is closed — 6 of 6 written, 🔴 6 of 6 cleared the bar. A first at this tier.
+
+**The second batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged): the objective
+is **minimising unfinished producers**, and bottle coverage is informational only. Six producers —
+**Pascal Cotat + François Cotat** (run as **one research unit producing two dossiers**, never split),
+**Kistler Vineyards, Soter, Philipponnat, Domaine Hubert Lamy** — at **2 concurrent agents**,
+Opus / Medium. **No cache existed for any of the six.** Coverage **587 → 599 / 704 (83.4% → 85.1%)**
+across **108 dossiers**. Remaining: **74 producers / 105 bottles**. Binding producer criterion:
+**108 / 182 (59.3%)**.
+
+✅ **Cleared: 6.** Philipponnat ~88% / High, Soter ~84% / High, Domaine Hubert Lamy ~84% / High,
+Pascal Cotat ~80% / Medium-High, François Cotat ~78% / Medium-High, Kistler Vineyards ~78% /
+Medium-High.
+🔴 **Sub-bar: 0 — the first batch in the project's history with no sub-bar dossier at the 2-bottle
+tier**, and the fifth ever after Batches 4, 10, 12 and 14, all of which ran richer tiers.
+
+⚠️ **This document predicted ~4/6 and named the Cotat pair as "deliberately drawn from the profile
+that fails." Both Cotats cleared. Read the reason before treating 6/6 as a new baseline** — the
+prediction method was sound and **one of its inputs was false** (see ① below). **Profile mixing was
+applied** (Loire ×2 / New World ×2 / Champagne ×1 / Burgundy ×1) and remains the right lever, but it
+is **not** what produced this result.
+
+### 🔴 The findings that should shape Phase 19
+
+🔴🔴 **① A closed evidence class was open, and closing it had a measured price.** Batch 17 recorded
+`CDX-46` — TTB COLA is CAPTCHA-gated — on **three independent confirmations**, and the Phase 18 brief
+inherited it as fact. In Batch 18, **two of four agents that tried got straight in with no challenge**
+(6 certificates + 10 label images including **the exact 2024 menu vintages**; **603 records** for
+another producer) while **two hit a genuine Imperva CAPTCHA and correctly refused to bypass it.**
+Part of Batch 17's wall was a **malformed request**: date range ≤15 years; `receivedCodeArray` /
+`classTypeDesired` must be **POSTed** or the form **silently re-renders**; and ⚠️ **attachments exist
+only under `action=publicFormDisplay`**, so the basic detail page **falsely reads as "no label
+images."** 🔴 **`CDX-46` is now restated as *intermittent*, probed per run** (`D-2026-08-07-04`).
+🔴 **Consequence for method, and it is the batch's real lesson: "three agents confirmed it" is the
+strongest negative evidence this workstream generates, and it was still wrong. Re-probe every route a
+brief declares closed, once per batch. It is cheap, and it is what carried the Cotat pair.**
+⚠️ **Two hazards bind whenever the route is used** — the attachment endpoint **returns the session's
+last-viewed COLA's file regardless of filename** (one producer's request returned another producer's
+label: a live **misattribution** risk, defeated by per-certificate session isolation), and COLA's own
+values carry errors (a Sancerre filed `origin = 50 ITALY`; dry whites filed as dessert and as **red**;
+a brand filed `HUBERY LAMY`; **approval dates lag label vintages by 3–7 years**).
+
+🔴🔴 **② The importer-contamination chain was closed end to end for the first time.** Canonical's
+`lamy-concis-du-champs-2021` presents a **$580 village wine as Premier Cru** at `confidence 1.0` —
+and the **importer's physical US back label** (COLA `15041001000094`) says `1ER CRU`, while the
+domaine's own front label says village. Batch 15 showed importer prose winning inside canonical;
+**Batch 18 produced the artefact.** 🔴 **This is the strongest argument yet for a provenance +
+source-layer field on canonical records**, which remains absent. ⚠️ **And the temptation is real: the
+Cotat importer pages contained every fact both Cotat dossiers record as unknown, and were refused.**
+
+🔴 **③ The menu is the defective side twice, and the producer's own label settled both.** Kistler
+row 1 (`Russian River Valley` where the estate says **Sonoma Coast**, in overlapping AVAs) and
+Philipponnat row 2 (`Grand Cru` where INAO says Mareuil-sur-Aÿ is **Premier Cru only**). ⚠️ **Neither
+side of the menu↔canonical pair is reliably the correct one. Only the label and the statute decide.**
+
+⚠️ **④ `CDX-45` is producer-specific, not boilerplate — 2 of 6.** Soter recurs (ToS forbids scraping,
+`robots.txt` allows all); **Kistler and Philipponnat are clean negatives** and Hubert Lamy has **no ToS
+at all**. 🔴 **Akio's ruling is still required**, but the cost estimate should be built on ~1 in 3, not
+on "it will recur everywhere."
+
+### 🔴🔴 THE RULING STILL OUTSTANDING FROM AKIO — unchanged, now with a measured recurrence rate
+
+**`CDX-45`: a producer whose Terms of Service forbid data mining while its `robots.txt` allows
+everything.** `D-2026-08-06-12` makes a `robots.txt` `Disallow` binding and says nothing about a ToS
+stricter than the machine-readable directive. In both instances the text was quoted as data and never
+acted on. ⚠️ **The Chiquet precedent prices the strict reading at roughly one dossier at ~55%.**
+
+### Recommended Phase 19
+
+**Selection stays on `D-2026-08-07-02`'s stated priority** — producer completion > official-source
+availability > existing cache > profile mixing > restaurant value > bottle coverage. Six producers,
+2 concurrent, Opus / Medium. ⚠️ **The 2-bottle tier still has depth (74 producers / 105 bottles), so
+Phase 19 does not yet face the 1-bottle tail.**
+
+**A profile-mixed six worth considering:** **Bollinger** and **Bérêche et Fils** (Champagne — Bollinger
+publishes substantial technical material and is a large house, the profile that clears; Bérêche is the
+grower counterweight) + **Colgin** and **Dunn** (New World, the profile that clears) + **Domaine
+Ghislaine Barthod** and **Domaine Denis Bachelet** (small Burgundy — the profile that fails, included
+deliberately so the prediction stays honest).
+
+🔴 **Dunn is specifically owed a look for a structural reason, not for its $1,105.** Both its rows
+carry `_parts.label = null` and print an appellation (`Napa Valley` / `Howell Mountain`) where a cuvée
+belongs — the shape Batch 14 identified as **one defect with three faces**. It also has **no sitemap at
+any standard path**, so it will test the absence-proof routes rather than the tech-sheet route.
+⚠️ **Check `Denis Bachelet` against the existing `domaine-bachelet-monnot` dossier before launching** —
+same surname, different domaine, and `CDX-43` has now fired on three consecutive batches.
+
+⚠️ **Expect ~4/6, and say so plainly.** Two of the six above are small Burgundy. 🔴 **Do not carry
+Batch 18's 6/6 forward as a baseline** — it was produced by reopening a route, not by a repeatable
+improvement in method. **What *is* repeatable is the corrective: probe every "closed" route once per
+batch.**
+
+📈 **Bottle coverage is 85.1%; the binding producer criterion is 59.3% — the two diverge by 25.8
+points, narrowing for the first time.** 🔴 **The Restaurant Beta trigger question is UNCHANGED and
+still unanswered**: Akio has stated that Research >80% triggers parallel Restaurant Beta Planning, but
+**which figure that refers to remains unconfirmed and planning has NOT been started.** Under
+`D-2026-08-06-05` only the producer criterion is binding. **This still needs one sentence from Akio.**
+
+---
+
+## 0a. ✅ (Historical) Batch 17 is closed — 6 of 6 written, 5 of 6 cleared the bar. Closing Mode is working.
 
 **The first batch under Research Layer Closing Mode** (`D-2026-08-07-01`): the objective is no longer
 bottle coverage but **minimising unfinished producers at the established standard.** Six 2-bottle
