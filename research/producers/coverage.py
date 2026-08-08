@@ -927,6 +927,21 @@ M={
  "domaine-william-fevre":["Domaine William Fèvre"],
  "pommery":["Pommery"],
  "chateau-rieussec":["Rieussec"],
+    # Batch 22 -- selected purely on institutional evidence availability,
+    # official producer-authored evidence, profile mixing and producer
+    # completion. Bottle count was NOT a criterion (D-2026-08-08-04, and
+    # vindicated by measurement in Batch 21). Two producers were named in
+    # advance as expected failures; one of them cleared. See D-2026-08-08-08.
+ "opus-one":["Opus One"],
+ "jamet":["Jamet"],
+ "chateau-la-conseillante":["La Conseillante"],
+ "ulysse-collin":["Ulysse Collin"],
+    # slug is `leroy`, not `domaine-leroy`: which Leroy entity bottled the
+    # Fixin 2009 was the dossier's central question. The matcher normalised the
+    # bare string `Leroy` to `Domaine Leroy`; canonical's counterpart record
+    # sits under `Maison Leroy`. The OBP row keys on the matcher's value.
+ "leroy":["Domaine Leroy"],
+ "domaine-coche-dury":["Domaine Coche-Dury"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
