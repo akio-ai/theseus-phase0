@@ -913,6 +913,20 @@ M={
     # written to disk before the stop and both clear the bar.
  "leclerc-briant":["Leclerc Briant"],
  "marc-hebrart":["Marc Hébrart"],
+    # Batch 21. Resumed Batch 20's four unwritten producers unchanged (the stop
+    # had been financial, not a research finding), plus two added from the
+    # 1-bottle tail on D-2026-08-08-04's rule: institutional evidence
+    # availability x profile mixing x producer completion. 6 of 6 written,
+    # 5 of 6 cleared. The 1-bottle tail test is now MEASURED and the tail did
+    # NOT behave worse than the 2-bottle tier: all four 1-bottle producers
+    # cleared (82-86%), and the single sub-bar dossier holds TWO bottles.
+    # Source depth tracks institutional coverage, not bottle count.
+ "hudson":["Hudson"],
+ "sylvain-cathiard":["Sylvain Cathiard"],
+ "domaine-zind-humbrecht":["Domaine Zind-Humbrecht"],
+ "domaine-william-fevre":["Domaine William Fèvre"],
+ "pommery":["Pommery"],
+ "chateau-rieussec":["Rieussec"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
