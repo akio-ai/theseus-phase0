@@ -48,7 +48,60 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 20 stopped at 2 of 6 — ⚠️ by a monthly spend limit, not by any research finding.
+**Status: Batch 21 complete — 6 of 6 written, 5 of 6 cleared the bar.** The Research Layer remains
+in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
+established quality standard**, and bottle coverage is informational only. Phase 21 **resumed the
+batch a spend limit had interrupted, without redesigning it** — **Hudson, Sylvain Cathiard,
+Domaine Zind-Humbrecht, Domaine William Fèvre** carried forward exactly as selected — **plus two
+added from the 1-bottle tail**: **Pommery** and **Château Rieussec**. Run at **2 concurrent
+agents**, Opus / Medium. **No cache existed for any of the six.**
+
+✅ **Cleared: 5.** Zind-Humbrecht ~86% / Medium-High, Pommery ~86% / Medium-High, Hudson ~84% /
+Medium-High, William Fèvre ~84% / Medium-High, Château Rieussec ~82% / Medium-High.
+🔴 **Sub-bar: 1.** Sylvain Cathiard ~52% / Medium — **absence proved, not padded.**
+
+**Coverage: 623 / 704 bottles (88.5%) across 122 dossiers. Remaining: 60 producers / 81 bottles.**
+The binding producer criterion is **122 / 182 (67.0%)**.
+
+🔴🔴 **The batch's deliverable was the 1-bottle-tail test, and it settled `D-2026-08-08-04` by
+measurement.** That decision retired the bottle-count tier ordering **on an argument**; Batch 20
+never reached the test. 🔴 **All four 1-bottle producers cleared, at 82–86%, and the single sub-bar
+dossier holds TWO bottles.** ⚠️ **The tail is not shallower than the 2-bottle tier — source depth
+tracks institutional coverage, not bottle count. The tier ordering stays retired.**
+
+✅ **`D-2026-08-08-05`'s corrected heuristic held on its first real test, and the failure identifies
+itself.** Selection keyed on **institutional coverage rather than producer size**. The two producers
+chosen *because* an institution publishes for them — Pommery (Euronext-listed parent, audited URD)
+and Rieussec (DBR Lafite) — **both cleared**, and 🔴 **the one failure is the one producer for whom
+nobody publishes at all: Sylvain Cathiard, a famous and expensive Vosne-Romanée domaine.** **Size
+and prestige predicted nothing; institutional coverage predicted the outcome exactly.**
+⚠️ **Two confirmations is not a law.**
+
+🔴🔴 **The batch's structural finding is a method failure, not a data failure — the first one this
+workstream has produced.** Every absence claim here is accepted only when a **positive control**
+proves the route works. **`CDX-78`: a latin-1 official register defeats both halves at once.**
+`grep -i "rieussec"` over the 25,445-row HVE annuaire returns **exit 1**, while Python's `csv` with
+explicit latin-1 finds **two rows**; `grep -c "sauternes\|fargues"` returns **0** where **34 rows**
+exist. 🔴 **The control fails identically, so the operator cannot distinguish "absent" from
+"unreadable".** ⚠️ **Forward-binding; it does not assert that any specific earlier finding is wrong.**
+
+🔴 **Second structural finding: `CDX-46` is restated as *session-scoped* (`D-2026-08-08-07`).**
+Five agents measured **three distinct behaviours in one day** — connection reset with no challenge
+(2), HTTP 200 with an F5/BIG-IP CAPTCHA interstitial (3), and 🔴 **on Rieussec the base landing page
+itself was challenged**, so `D-2026-08-08-02`'s "the basic search is open" did not hold. The action
+axis survives; it is no longer sufficient. 🔒 **Nothing solved, nothing bypassed.**
+
+**Filed `CDX-78` … `CDX-84`.** 🔴 **`CDX-80` is a modelling defect the intake had already flagged
+`_collision_risk: HIGH`** — canonical stores the *product name* `Y by Yoshiki × Pommery` in the
+`producer` field, so the Champagne house has **no producer entity at all**. 🔴 **`CDX-79` extends
+the `label` state enum twice and once onto a different field** — `overloaded` (Alsace) and
+`producer_carried` (Bordeaux) are exact mirrors, found independently in one batch. ✅ **All six
+dossiers carry the column-1 anchored `reached_70:` line** that completion criterion 3 requires.
+🔴 **`CDX-45` is unchanged and still the one outstanding Akio ruling, now at 5 of 14.**
+
+---
+
+### (Historical) Batch 20 — stopped at 2 of 6 — ⚠️ by a monthly spend limit, not by any research finding.
 🔴 Both written dossiers cleared the bar.** Selection ran for the first time under
 `D-2026-08-08-04`, which **retires the bottle-count tier ordering**: priority is now **① official
 producer-authored evidence availability ② profile mixing ③ producer completion**, and bottle count
@@ -274,7 +327,7 @@ maximum of 2. See §"Batch 12 notes" below.
 
 | # | Criterion | State | Measured |
 |---|---|---|---|
-| **1** | Every OBP producer has a dossier | 🔴 **63.7%** | **116 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6, Batch 18 +6, Batch 19 +6, **Batch 20 +2**). **66 remain.** This — not the 87.4% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: sub-bar dossiers count here. Batch 20 added none — both its dossiers cleared.** ⚠️ **Batch 20 is +2 rather than +6 because a monthly spend limit ended it, not because of any research finding; four selected producers were never started.** 📈 **Bottle coverage is 87.4% while this figure sits at 63.7% — the two diverge by 23.7 points, narrowing for the third consecutive batch.** Under `D-2026-08-06-05` only this one is binding |
+| **1** | Every OBP producer has a dossier | 🔴 **67.0%** | **122 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6, Batch 18 +6, Batch 19 +6, Batch 20 +2, **Batch 21 +6**). **60 remain.** This — not the 88.5% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: sub-bar dossiers count here. Batch 21 added one (Sylvain Cathiard, ~52%, absence proved).** 📈 **Bottle coverage is 88.5% while this figure sits at 67.0% — the two diverge by 21.5 points, narrowing for the fourth consecutive batch.** Under `D-2026-08-06-05` only this one is binding |
 | **2** | Every OBP bottle is linked to a producer | 🟡 **blocked only by ①** | All **704 / 704** rows carry a well-formed producer name (**0** null, **0** malformed). 550 carry a canonical producer id; the **154** that do not are a *canonical* gap, not a research gap — they include producers already dossiered (Pride Mountain 10, Grgich Hills 8, Ganevat 7, Pol Roger 6). Criterion 2 asks for a **producer**, so the **78** rows awaiting a physical label do **not** block it |
 | **3** | Every producer has a documented confidence level | 🟡 **documented, but NOT machine-readable** | Re-measured 2026-08-06 over all **90** dossiers. **85 / 90** carry a `## Confidence` section; **72 / 90** state `reached_70` somewhere. 🔴 **But only 14 / 90 parse with a strict line anchor (`^reached_70:`)** — **50** wrap it in bold (`**reached_70: …`), the remainder embed it in Japanese prose (`ドシエは \`reached_70: NO…`). **18 carry no `reached_70` at all** and **5 have no `## Confidence` section.** All six Batch 15 dossiers use the clean anchored form. ⚠️ **The block described as "machine-readable" is not reliably machine-readable**; any consumer must parse ≥3 shapes. **A formatting fix, not research** |
 
@@ -287,9 +340,9 @@ defect. See §"Batch 12 notes".
 
 | | |
 |---|---|
-| Dossiers | **114** — `research/producers/*.md` (file count verified: 114) |
-| OBP coverage | **615 / 704 bottles (87.4%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12**, Batch 18 **+12**, Batch 19 **+12**, **Batch 20 +4** (2 producers only — spend-limit stop). 🔴 **The per-batch bottle yield is no longer predictable: `D-2026-08-08-04` retired the tier ordering, so a batch may now mix 1- and 2-bottle producers freely and bottle count is no longer a selection input** |
-| Remaining | **68 producers / 93 bottles** — 🔴 **measured tier split: 25 producers hold 2 bottles (50) and 43 hold 1 bottle (43).** 🔴🔴 **The 1-bottle tail is now the MAJORITY of unfinished producers (43 / 68 = 63%), and under Closing Mode it is worth exactly as much as the 2-bottle tier — the binding criterion counts producers, not bottles.** ⚠️ **Value-ordering the remaining work now actively conflicts with the binding metric. See the Phase 20 recommendation in `NEXT_ACTIONS.md`** |
+| Dossiers | **122** — `research/producers/*.md` (file count verified: 122) |
+| OBP coverage | **623 / 704 bottles (88.5%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12**, Batch 18 **+12**, Batch 19 **+12**, Batch 20 **+4** (2 producers only — spend-limit stop), **Batch 21 +8** (6 producers: two 2-bottle + four 1-bottle). 🔴 **The per-batch bottle yield is no longer predictable and is no longer a target: `D-2026-08-08-04` retired the tier ordering, a batch now mixes 1- and 2-bottle producers freely, and Batch 21 confirmed by measurement that the 1-bottle tail is no shallower** |
+| Remaining | **60 producers / 81 bottles** — 🔴 **measured tier split: 21 producers hold 2 bottles (42) and 39 hold 1 bottle (39).** 🔴🔴 **The 1-bottle tail is 39 / 60 = 65% of unfinished producers, and Batch 21 measured it directly: all four 1-bottle producers cleared at 82–86%, while the single sub-bar dossier holds two bottles.** ✅ **The tail is not a lower-quality tier. Select on institutional coverage; ignore bottle count entirely** |
 | Conflicts register | `research/canonical_conflicts/REGISTER.md` — 20 true conflicts, 54 false positives separated. **Batches 5–11 wrote no new entries.** Batch 8 proposes `C-6` and `P-8`; Batch 10 added evidence to `C-1`, `C-4`, `V-1`, `V-2`, `V-3`, `S-2`, **corrected the recorded impact of `P-2` downward** and left five unnumbered shapes; Batch 11 added evidence to `C-4`, `S-2`, `P-1` and **produced a counter-example to `D-2026-08-05-12`'s reading of `'NV'`**, leaving four further unnumbered shapes; **Batch 12 added evidence to `C-1`, `C-4`, `C-5`, `C-6`, `S-2`, `V-1`, `V-2`, `V-3`, proposes `P-9`, and leaves nine further unnumbered shapes** — all awaiting CTO adjudication, none written |
 | Canonical writes | **Zero.** Read-only throughout |
 
@@ -322,7 +375,167 @@ document use the recomputed basis.**
 | Batch 17 (6) | **Château Cheval Blanc (~88%), Joseph Phelps (~86%), Roumier (~85%), Comte Liger-Bélair (~82%)** — all four **High** — **+ FUTO (~78%, Medium-High) + Louis Liger Leblanc (~48%, sub-bar, absence proved on five register paths)** — `D-2026-08-07-01` / `-02` |
 | **Batch 18 (6)** | 🔴 **6 of 6 cleared — no sub-bar dossier.** **Philipponnat (~88%), Soter (~84%), Domaine Hubert Lamy (~84%)** — all three **High** — **+ Pascal Cotat (~80%), François Cotat (~78%), Kistler Vineyards (~78%)** — all three **Medium-High**. **The Cotat pair ran as ONE research unit producing TWO dossiers** — `D-2026-08-07-03` |
 | ⚠️ **Batch 20 (2 of 6)** | **Leclerc Briant (~88%, Medium-High)** and **Marc Hébrart (~76%, Medium-High)** — 🔴 **both cleared; 0 sub-bar**. ⚠️ **Stopped at 2 of 6 by a monthly spend limit, not by any finding** — **Hudson, Sylvain Cathiard, Domaine Zind-Humbrecht, Domaine William Fèvre** were selected and never started. 🔴 **First batch under `D-2026-08-08-04`** (bottle-count tier ordering retired). ⚠️ **The prediction failed in the useful direction: Hébrart was named as the profile that fails and cleared with no website at all, because a trade association publishes on its behalf** — `D-2026-08-08-05` |
+| 🔴 **Batch 21 (6)** | **Domaine Zind-Humbrecht (~86%), Pommery (~86%), Hudson (~84%), Domaine William Fèvre (~84%), Château Rieussec (~82%)** — all five **Medium-High** — **+ 🔴 Sylvain Cathiard (~52%, sub-bar, absence proved on three routes with positive controls, not padded)**. **Batch 20's four unwritten producers resumed unchanged, plus Pommery and Rieussec added from the 1-bottle tail on institutional coverage.** 🔴🔴 **The 1-bottle-tail test is MEASURED: all four 1-bottle producers cleared at 82–86% and the single sub-bar dossier holds two bottles — `D-2026-08-08-04` is confirmed by measurement** — `D-2026-08-08-06` / `-07` |
 | **Batch 19 (6)** | **Bollinger (~84%, High)** — researched together with **Bérêche et Fils (~74%, Medium-High)** — **+ Colgin (~78%), Dunn Vineyards (~76%)** — all Medium-High — **+ 🔴 Domaine Denis Bachelet (~55%) and Domaine Ghislaine Barthod (~45%), both sub-bar with absence proved, neither padded**. **Predicted 4/6 in advance and hit exactly 4/6, with the two failures correctly named beforehand** — `D-2026-08-08-01` |
+
+**Batch 21 notes (complete — 6 of 6, 5 of 6 cleared).**
+
+- 🔴🔴 **The headline is a method failure, and it is the first this workstream has produced.**
+  `CDX-78`: **a latin-1 official register makes `grep` return a false negative AND makes the
+  positive control fail identically.** Measured on the official HVE annuaire (**25,445 rows**):
+  `grep -i "rieussec"` → **exit 1**; Python `csv` with explicit latin-1 → **two rows**.
+  `grep -c "sauternes\|fargues"` → **0** where **34 rows** exist. 🔴 **Every absence claim in this
+  project is licensed by a positive control, and here the control runs through the same broken
+  path** — so the operator sees "claim absent, control absent" and concludes *unreachable*, or sees
+  a pure-ASCII control succeed and trusts an accented negative. ⚠️ **Forward-binding. It does not
+  assert that any specific earlier finding is wrong.**
+- 🔴🔴 **The 1-bottle-tail test was the batch's deliverable and it came back negative in the useful
+  direction.** `D-2026-08-08-04` retired the tier ordering on an **argument**; Batch 20 never
+  reached the measurement. **Batch 21: all four 1-bottle producers cleared (82–86%), and the one
+  sub-bar dossier is a 2-bottle producer.** 🔴 **Source depth tracks institutional coverage, not
+  bottle count.** ✅ **The decision is now confirmed by measurement rather than reasoning.**
+- ✅ **`D-2026-08-08-05`'s corrected heuristic held on its first real test, and the failure names
+  itself.** The two additions were chosen *because* an institution publishes for them — Pommery's
+  Euronext-listed parent and Rieussec's DBR — and **both cleared**. 🔴 **The single failure is the
+  single producer for whom nobody publishes: Sylvain Cathiard, a famous, expensive Vosne-Romanée
+  domaine. Size and prestige predicted nothing.** ⚠️ **Two confirmations is not a law.**
+- 🔴🔴 **canonical stores a *product name* in the `producer` field, and the intake had already
+  flagged it.** `y-by-yoshiki-pommery` carries `producer = "Y by Yoshiki × Pommery"`, so **the
+  Champagne house has no producer entity at all**. Proved a product name on **five routes**:
+  🏛 `q=yoshiki` returns **12 legal persons, zero under any wine NAF** (controls `q=pommery` 1,016,
+  `q=vranken` 65); ✅ the label read at 5–9× prints `by YOSHIKI × CHAMPAGNE POMMERY / BRUT /
+  A Reims France` — **only POMMERY carries `CHAMPAGNE`**; 🏢 the 2024 URD names
+  `Vranken-Pommery Production` SAS (SIREN `337280911`) as the producing entity and contains
+  **`Yoshiki` 0 times in 1,710,519 characters**; the blender is a registered officer of three group
+  companies. 🔴 **The intake row already says `_collision_risk: HIGH` with the consequence spelled
+  out.** → `CDX-80`.
+- 🔴 **The `label` state enum grew twice in one batch, and the two additions are mirrors of each
+  other.** `CDX-79`. **`overloaded`** — Zind-Humbrecht's `label` fuses a lieu-dit with a **statutory
+  mention** (🏛 `Sélection de Grains Nobles`: Pinot gris **306 g/l must, 18.2% natural TAV**,
+  enrichment forbidden, codified 1984-03-01), and **all three `_parts` fields have swapped roles**.
+  **`producer_carried`** — Rieussec's `label` is correctly `absent` **and the row is still not
+  unique**, because the Bordeaux producer column carries producer *and* wine identity and the estate
+  makes two Sauternes. ⚠️ **Label field overloaded in Alsace, producer field overloaded in Bordeaux,
+  found independently by two agents.** Plus `present_and_correct` (Pommery): the four-way split
+  applies **only when `label` is null**, which no consumer currently knows.
+- ✅🔴 **The `label = null` question was settled three times by the same cheap method — a control
+  inside the producer's own label template.** Hudson: the 2019 `Little Bit` Chardonnay prints a
+  cuvée on the third line while the 2021 estate bottling leaves that line **blank** → `absent`.
+  Rieussec: two bottle images from the estate's own template read `CARMES DE RIEUSSEC / SAUTERNES /
+  MIS EN BOUTEILLE A LA PROPRIÉTÉ` and `R / RIEUSSEC / BORDEAUX BLANC SEC` — **no cuvée line exists
+  in the template at all** → `absent`, with an in-menu control (all 9 `FRANCE | WHITE > BORDEAUX`
+  rows have empty `product_name` while the Ganevat rows three lines later carry cuvée names, so the
+  transcription path demonstrably works). 🔴 **This is far cheaper than Dunn's route, which needed
+  164,431 characters of the estate's prose, and it should be the default test.**
+- 🔴 **`D-2026-08-08-03` earned its keep three times, and one instance is a 26-byte decoy.** The
+  Sauternes and Barsac cahiers are **453,033 B vs 453,059 B** — indistinguishable by size, separable
+  only by reading the AOC name in the body (Sauternes md5 `5ce74d76c6a60014ac88cf7c6032c06b`; the
+  INAO extranet's `CDC-Sauternes.pdf` separately returned HTTP 200 **HTML**). On Chablis, **3 of 4
+  candidate PDFs were valid PDFs of Bourgogne Aligoté, Champagne and Beaujolais.** All INAO
+  citations this batch carry md5s and a body-verified AOC name.
+- 🔴 **Two cuvée names proved to have zero statutory standing, both by enumeration with controls.**
+  `Champs Royaux` is absent from the in-force Chablis climat list **and** from **1,797 cadastral
+  lieux-dits across 17 of 17 AOC Chablis communes** (controls: Les Clos / Les Preuses / Les
+  Vaudésirs returned). `Clos Jebsal` is absent from all **51** Alsace Grand Cru names (controls: the
+  estate's six actual GC holdings all present) — it is a **1.3 ha cadastral lieu-dit** below GC
+  Brand. 🔴 **And the lieu-dit framework only entered AOC Alsace with décret 2011-1373, so on a
+  1995 bottle `Clos Jebsal` had no statutory standing — making the empty `_parts.appellation`
+  arguably correct for that vintage.**
+- 🔴 **The FR/EN axis produced one clean negative and one hit, on different fields.** ⚠️ **Pommery
+  refutes `CDX-71`'s recipe**: the FR and EN pages **agree numerically on every value tested** and
+  **neither publishes a dosage at all**; the producer's 10 g/L is published **only by the group's
+  Japanese subsidiary**, and canonical's 8 g/L matches none of the three languages. **Sixth
+  consecutive Champagne producer with a wrong `dosage`, third distinct mechanism.** ✅ **William
+  Fèvre is the hit, and the EN version hides the fact that matters**: FR *«sélection de 37 hectares
+  parmi nos meilleurs **approvisionnements en raisins**»* vs EN **`DOMAIN SURFACE: 37 hectares`** —
+  **bought fruit reading as estate vineyard.**
+- 🔴 **`CDX-76` fired in 4 of 6, and every instance is a *temporal* miss.** Zind-Humbrecht's
+  biodynamic certification post-dates the 1995 bottle by four years (and the house says the mention
+  appears on labels only from 2007); Rieussec's Agence Bio engagement (2021-08-13), HVE (2024-07-10)
+  and B Corp (Dec 2023) all post-date the 2020 bottle; Fèvre carries `mixite: "Oui"`, bought fruit
+  and **no AB/EU leaf on the label** (read at 2× from the producer's own 2350×5928 image); Pommery's
+  Champagne holding is **288 ha with 8 ha organic and 0 in conversion**, and `POMMERY` SAS returns
+  Agence Bio `nbTotal 0` against **three sibling SIRETs each returning 1**. 🔴 **A producer-level
+  flag is wrong on all four in the same direction. The fix needs a validity date range, not only a
+  scope.**
+- 🔴 **`CDX-43` fired on 5 of 6, and one instance makes the register itself the trap.**
+  🔴🔴 **Agence Bio searched by name for `cathiard` returns exactly one record — `D.CATHIARD`,
+  Martillac, the *Bordeaux* family — while the Vosne domaine's own SIRET returns `nbTotal: 0`**
+  (control `?nom=leflaive` → 4). **Name-matching would attach Smith Haut Lafitte's organic
+  certification to a Burgundy producer that does not hold it.** Elsewhere: **14 `Humbrecht`** legal
+  persons under 01.21Z (7 in Gueberschwihr alone); **7 active `Fèvre` growers** around Chablis plus
+  Chile's `williamfevre.cl` registered to `Exportadora San Luis S.A.`; **21 `Rieussec` entities**
+  with one in the Gironde, while `rieussec.fr` is **the town hall of the commune of Rieussec (34220,
+  Hérault)** and `EARL DOMAINE DE RIEUSSEC` (Minervois) is *also* in the HVE annuaire.
+  ✅ **Pommery is a clean negative** — the mustard brand has **0** legal persons under `10.84Z` and
+  sits inside `LES ASSAISONNEMENTS BRIARDS`. **It collides in search, not in the register.**
+- ⚠️ **Two ownership chains closed in the register, and both stopped short of shareholding.**
+  William Fèvre runs **four levels** — SIREN `379093016` ← `ALPHA URSAE` `954030458` ←
+  `DBR (LAFITE) DOMAINES & CHÂTEAUX` `805105194` ← `LES DOMAINES BARONS DE ROTHSCHILD (LAFITE)`
+  `308382928`, with the estate's archived footer flipping from `Maisons & Domaines Henriot`
+  (2022-08) to DBR (2024-12); Rieussec runs **three** onto the same two DBR entities. 🔴 **Both are
+  chains of *presidency*, not proof of shareholding — the Bollinger discipline was applied and
+  "unconfirmed" written rather than inferred.** ⚠️ **Fèvre's 1998 `rachat` buyer is unevidenced and
+  was not asserted.** Separately, Pommery: 🏢 `Compagnie Vranken` holds **70.933% capital /
+  82.427% votes**, and 🔴 **`VRANKEN MONOPOLE` was RENAMED `Maison Pommery & Associés` in 2026 —
+  same RCS Reims `348 494 915` throughout, i.e. not a sale.** ⚠️ **Talks with Henkell International
+  opened 2026-06-02 and, per the group's own 2026-08-05 release, "have not resulted in an agreement
+  at this stage", with conciliation opened 2026-07-29. Must-Not-Say: "Henkell bought it."**
+- ⚠️ **A producer's primary material served from its *former* parent's infrastructure** (`CDX-83`).
+  William Fèvre's official fiches and bottle images are still generated on demand by
+  **`api-vins.bouchard-pereetfils.com`** and an S3 bucket (`bpfbdd`) belonging to the previous
+  owner's group, while the estate was retired into `lafite.com` between 2025-06-24 and 2025-08-17.
+  🔴 **Any provenance check that gates on "host matches the producer's domain" cannot reach this
+  producer's primary material at all.** ⚠️ **And `lafite.com`'s `robots.txt` carries an empty
+  `Disallow:` while the Akamai edge 403s any non-browser UA — including on `robots.txt` itself.**
+- 🔴 **Two producers published *less* over time, by two different mechanisms — and neither
+  substituted a neighbouring vintage.** Fèvre's fiche is **vintage-agnostic by design** (no vintage
+  field on the live PDF or on 20 archived ones; `lafite.com` has **zero** per-wine pages), so **no
+  2024 sheet exists and none ever will**. Rieussec's per-vintage pages ran **1996–2010** and the
+  loss is **the 2023 site redesign, not the 1984 acquisition** — a different mechanism from Fèvre's.
+  ⚠️ **Hudson is the sharpest case: `store.hudsonranch.com` no longer resolves in DNS while the live
+  site still links to it, so all four trade-kit tech-sheet links are dead and every wine fact in
+  that dossier came via the Internet Archive** (22 sheets enumerated, 13 retrieved). 🔴 **From
+  currently-published material alone, not one composition or label could have been written.**
+- ✅ **Zind-Humbrecht's 1995 absence is the strongest evidential shape this project has produced for
+  `CDX-77`, and it is at the *old* end of the range.** The estate publishes a **complete** vintage
+  list, so the gap is measurable rather than inferred: **730 products across 20 pages, vintages
+  1996–2024, zero 1995**; a nav facet with the same range; **category id 32 returning 404** between
+  31=1998 and 33=1997; a product-id sweep showing no orphan; and **6,461 Archive CDX rows containing
+  no 1995 URL** — with the 1996 and 1997 Clos Jebsal SGN present as controls. 🔴 **Substitution
+  would have been actively wrong: those two vintages differ at acidity 7.6 vs 4.7 and alcohol
+  10.0 vs 14.1.**
+- 🔴 **Cathiard's sub-bar result is correct and the absence is proved three ways.** RDAP over
+  **18 domains** against the *correct* authority (AFNIC for `.fr`, Verisign for `.com`/`.net` — note
+  AFNIC returns 404 for any `.com`, so a wrong-authority check proves nothing): **16 unregistered**;
+  the two registered are a **Vinovest-owned** parked lander and a Hostinger park. Internet Archive
+  CDX over the full history of the one candidate that ever existed: **11 rows**, every capture a
+  **united-domains.de parking template**. BIVB `sitemap.xml`: **4,194 `<loc>` entries, `cathiard` =
+  0**, control `nuits-saint-georges` = **42**. ⚠️ **The 20 importer URLs holding exactly the missing
+  tasting data were isolated and not fetched — which is why `Style` is thin and the bar was not
+  reached. The trade was made correctly.**
+- ✅ **What Cathiard produced instead is worth more than a padded dossier.** 🏛 **Both menu names are
+  cadastred lieux-dits in the same commune (21464 Nuits-Saint-Georges)** — `AUX THOREY` (1 polygon)
+  and `LES DAMES HUGUETTES` (2) — and IGN altimetry on the centroids gives Dames Huguettes
+  **391.3 m / 313.6 m** against Aux Thorey **265.2 m** and Les Saint-Georges **250.3 m**. 🔴 **The
+  Hautes Côtes wine is not another village; it is the same village, 63–141 m upslope.** `Aux Thorey`
+  is **climat #9 of the 41** enumerated from the statute, spelled exactly as printed (`Aux Thoreys`
+  does not exist). ⚠️ **One-letter discrepancy left open, not settled**: the cadastre says
+  `LES DAMES HUGUETTES` (plural) where OBP prints the singular, and no label was obtainable.
+- ⚠️ **Rieussec's `absent` classification still leaves the row ambiguous, and the dossier says so.**
+  `R de Rieussec` is excluded by its own label (`BORDEAUX BLANC SEC`), but 🔴 **`Carmes de Rieussec`
+  cannot be excluded from a line printing only `Sauternes`.** 🏛 The Sauternes statute's labelling
+  chapter **mandates only the AOC name**, so `Sauternes` alone is legally complete and the menu's
+  missing 1855 rank is an **omission, not a defect** (Fargues confirmed as one of the five communes
+  from the statute's own enumeration). **The physical bottle decides.**
+- ⚠️ **A cross-dossier byproduct, deliberately not acted on.** The Sauternes cahier's §X states
+  *"le seul « premier cru supérieur » décerné au château d'Yquem, 11 premiers crus et 15 seconds
+  crus"*, which answers **Open Question 7 in the completed `chateau-d-yquem.md`** (that estate's own
+  site says "twelve seconds"). 🔒 **The agent did not edit that dossier. Closing Policy limits
+  revisiting a completed dossier to new *producer-authored* evidence, and this is institutional** —
+  carried to Phase 22 as a candidate.
+
+---
 
 **Batch 19 notes (complete — 6 of 6, 4 of 6 cleared).**
 

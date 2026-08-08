@@ -1267,6 +1267,121 @@ before selling that row.**
 | **`CDX-9`** | ✅ **Two clean authenticity passes, one of them non-trivial.** Leclerc Briant: 🏛 INSEE/RNE RCS + SIREN + TVA match the house's own legal page exactly, and **SIREN `325397875` runs continuously from 1982 with no closure record — so the 2010s ownership change was NOT a change of legal person.** Hébrart: **SIREN `411662596`** confirmed against the label's own `Elaboré par EARL HEBRART` |
 | **`CDX-40`** | ⚠️ **The "label decides, not the language" rule (`CDX-71`) needs a tie-break of its own.** The menu prints `Hebrart`, canonical prints `Hébrart` — and **the label is not decisive here**, because the same label also drops the accent in `Elaboré`. 🔴 **An in-label control showed the label's typography, not the house's spelling, was doing the work. Do not apply the rule mechanically** |
 
+### Batch 21 — new entries
+
+#### CDX-78 · `grep` silently returns a false negative on a latin-1 official register — and the positive control runs through the same broken path
+
+🔴🔴 **P0 for method, not for the product — this is the first entry that invalidates the
+project's own verification discipline rather than a data value.** Every absence claim in this
+workstream is accepted only when a **positive control** proves the route works. 🔴 **A latin-1
+register defeats both halves at once.** Measured on the official HVE annuaire (**25,445 rows**,
+June 2025): `grep -i "rieussec"` returned **exit 1** (no match), while Python's `csv` module with
+explicit `encoding="latin-1"` found **two rows**. `grep -c "sauternes\|fargues"` returned **0**
+where **34 rows** exist. ⚠️ **The control fails identically**, so the operator sees "claim absent,
+control absent" and concludes the register is unreachable — or worse, sees a control that happens
+to be pure-ASCII succeed and trusts the accented negative. **Fix: decode official registers
+explicitly and never grep a downloaded register file as bytes. Any prior batch's negative finding
+taken by `grep` over a non-UTF-8 register is unverified** — ⚠️ **this is forward-binding and does
+not assert that any specific earlier finding is wrong.**
+
+#### CDX-79 · The `_parts.label` state enum is at four values and the batch measured three more — one of them on a different field
+
+🔴 **P1, and it extends `CDX-62` / `CDX-73` twice over.** The enum stands at
+`absent | unprinted | section_carried | unknown`. Batch 21 measured:
+**① `overloaded`** — Zind-Humbrecht's `label` holds `Clos Jebsal, Sélection de Grains Nobles`,
+which is a **lieu-dit plus a statutory mention** fused by the parser. 🏛 `Sélection de Grains
+Nobles` is defined in the AOC Alsace cahier des charges (Pinot gris: **306 g/l must, 18.2 % natural
+TAV**, enrichment forbidden, codified 1984-03-01). **All three `_parts` fields have swapped roles**
+on that row — `appellation` is empty while `appellation_display` holds `Pinot Gris`, a *dénomination
+en usage*. **② `present_and_correct`** — Pommery's `label` is right and the failure is entirely
+upstream in `producer`; the four-way split applies **only when `label` is null**, which no consumer
+currently knows. **③ 🔴 `producer_carried`, and it is on the PRODUCER field** — Rieussec's `label`
+is correctly `absent` (proved on the estate's own label template) **and the row is still not
+unique**, because in Bordeaux the producer column carries producer *and* wine identity, and the
+estate makes two Sauternes. ⚠️ **`producer_carried` is the exact mirror of `overloaded`, found
+independently in the same batch: label field overloaded in Alsace, producer field overloaded in
+Bordeaux.** **Fix: the state belongs on the row, not on one field.**
+
+#### CDX-80 · canonical stores a *product name* in the `producer` field, and the intake already flagged the collision risk
+
+🔴🔴 **P0 for modelling. The single record `y-by-yoshiki-pommery` carries
+`producer = "Y by Yoshiki × Pommery"`, so the Champagne house has no producer entity in canonical
+at all.** Proved a product name, not a legal person, on **five routes**: 🏛 `q=yoshiki` over the
+French register returns **12 legal persons, zero under any wine NAF** (positive controls
+`q=pommery` **1,016**, `q=vranken` **65**); ✅ the label read at 5–9× from the house's own image
+prints `by YOSHIKI × CHAMPAGNE POMMERY / BRUT / A Reims France` — **only POMMERY carries the word
+`CHAMPAGNE`**; 🏢 the parent's 2024 URD names `Vranken-Pommery Production` SAS (SIREN `337280911`)
+as the producing entity and contains **`Yoshiki` 0 times in 1,710,519 characters**; and the blender
+is a registered officer of three group companies. 🔴 **The intake row already carries
+`_collision_risk: HIGH` with the exact consequence spelled out — "Pommery の他キュヴェが将来コラボ
+実体にぶら下がる".** ⚠️ **Every other Pommery cuvée would have to hang off a collaboration entity.**
+**Fix: a collaboration/co-branding relation distinct from `producer`.** 🔒 No schema is proposed here.
+
+#### CDX-81 · A `producer:` id exists on the matcher side with no canonical counterpart, and the evidence string is true while implying the opposite
+
+🔴 **P1, and it is a third distinct shape.** The project has recorded producers **absent from
+canonical entirely** (Abreu, Soter, Colgin, Dunn, and now Cathiard, Hudson, Rieussec — **eight
+instances**) and producers **present with a real cuvée gap** (Zind-Humbrecht, verified 2 records).
+**William Fèvre is neither**: `proposed_canonical_producer_id: producer:domaine-william-fevre`
+resolves, `producer_state` is `exact`, and 🔴 **the id does not exist in
+`migration/out/export/` at all** — it lives only in `research/store/t-01/shells.json` and
+`intake/store/t-btg/*.json`. ⚠️ **The evidence string `producer_has_no_cuvee` is literally true and
+tells a reviewer to look for a missing cuvée, when what is missing is the producer record.**
+**Fix: `producer_state` must distinguish "matched in canonical" from "matched in a store that is
+not canonical".** ⚠️ **This defect was found because a brief asserted the wrong shape and the agent
+checked** — it is not visible from the intake row alone.
+
+#### CDX-82 · When the producer is absent, the evidence string is byte-identical across rows for different wines
+
+🔴 **P1.** Sylvain Cathiard's two rows differ in `label` (`Les Dames Huguette` /
+`Aux Thorey`), `appellation`, `rank` (null / `Premier Cru`) and price ($330 / $1,300) — and their
+`evidence` arrays are **byte-identical**: *"canonical 384 生産者に一致・別名・近似いずれも無し"*.
+🔴 **Because the producer never resolves, the matcher never evaluates the cuvée, so the fact that
+these are two different wines is erased from the evidence entirely.** ⚠️ **A reviewer triaging by
+evidence string cannot tell a $1,300 premier cru from a $330 regional wine.** Related: canonical
+holds **zero** `Hautes Côtes de Nuits` records — a whole appellation class is missing, so promoting
+that row has no structural precedent. **Fix: emit row-distinguishing evidence even when the parent
+is unresolved.** ⚠️ **The `384` denominator is still being emitted unfixed in Batch 21 — `CDX-69`
+is now three batches old.**
+
+#### CDX-83 · A producer's primary material is served from its *former* parent's infrastructure
+
+⚠️ **P2, and it defeats a plausible ingestion rule.** William Fèvre's official fiches and bottle
+images are still generated on demand by **`api-vins.bouchard-pereetfils.com`** and an S3 bucket
+(`bpfbdd`) belonging to the **previous** owner's group, while the estate itself was retired into
+`lafite.com` between 2025-06-24 and 2025-08-17 and `williamfevre.fr` now 301s there. 🔴 **Any
+crawler or provenance check that gates on "the URL host matches the producer's domain" cannot reach
+this producer's primary material at all.** ⚠️ **Related and separately measured: `lafite.com`'s
+`robots.txt` carries an empty `Disallow:` (all-allow) while the Akamai edge 403s any non-browser
+user-agent — including on `robots.txt` itself.** **Fix: provenance must record the retrieved host
+*and* the producer relationship, not infer one from the other.**
+
+#### CDX-84 · The `appellation_display` type error is introduced downstream of intake, which stored the value correctly
+
+⚠️ **P2, and it narrows where to look.** Pommery's row has `appellation` empty and
+`appellation_display = "Brut"` — a **statutory dosage category** sitting in an appellation field,
+while `style` **already holds `brut`**. 🔴 **Intake is not the culprit: `inventory.json` stores
+`Brut` correctly in a dedicated `classification_text` field.** The mistyping appears only once
+`_parts` is built. ⚠️ **So `CDX-73`'s "read `source_section`" recipe applies here on the
+*appellation* axis** — the AOC is in `source_section` and nothing reads it. **Fix is scoped to the
+`_parts` builder, not to intake.**
+
+### Batch 21 — evidence added to existing entries
+
+| Entry | Evidence added |
+|---|---|
+| 🔴🔴 **`CDX-46`** | **Three distinct behaviours measured on ONE day across five agents, and `D-2026-08-08-02`'s action axis does not survive it.** ① **HTTP 000 / `Recv failure: Connection reset by peer`** on *every* action including `publicFormDisplay`, TLS handshake succeeding, **no CAPTCHA ever presented** — 2 agents (Hudson: 5 attempts × 2 hosts; Cathiard: all 5 actions). ② **HTTP 200 carrying an F5/BIG-IP TSPD interstitial with embedded image+audio CAPTCHA**, 43,690–49,754 B — 3 agents (Zind-Humbrecht support IDs `5964387807086337755`/`…93026506`; Fèvre on all three actions; Pommery `…86419675`/`…84870041`). 🔴 **On Rieussec even the base landing page `publicSearchColasBasic.do` was challenged**, so "the basic search is open" did **not** hold today. ⚠️ **Positive controls in the same sessions: `www.ttb.gov` 200 throughout — the failure is `ttbonline.gov`-specific, not network.** 🔴 **Restate as *session-scoped*: the action axis is real but not the only axis, and no state may be inherited in either direction.** 🔒 **Nothing solved, nothing bypassed; every instance recorded as *not retrieved*, never *not registered*.** **Measured cost this batch: Pommery's CIVC professional number is unknown, so the dossier says "large négociant house" and never "NM"** |
+| **`CDX-76`** | 🔴 **Fired in 4 of 6 producers — its widest confirmation yet, and every instance is a *temporal* miss rather than a scope miss.** Zind-Humbrecht: biodynamics trialled 1997, converted 1998, Biodyvin from 1998, Agence Bio `dateEngagement` 1999-01-01 — **all after the 1995 harvest**, and the house states the mention appears on bottles only **from 2007**; Biodyvin's own certificate is scoped *per harvest* ("pour sa Récolte 2024"). Rieussec: Agence Bio `datePremierEngagement` **2021-08-13**, HVE certified **2024-07-10**, B Corp Dec 2023 — **all post-date the 2020 bottle**. William Fèvre: `mixite: "Oui"`, first engagement **2020-07-08**, bought fruit, and **no AB/EU leaf on the label** (read at 2× from the producer's own 2350×5928 image). Pommery: 🏢 the URD splits organic (Provence/Camargue/Portugal) from HVE+VDC (Champagne); **Champagne is 288 ha with 8 ha organic and 0 in conversion**; `POMMERY` SAS returns Agence Bio `nbTotal 0` against **three sibling SIRETs each returning 1**. 🔴 **A producer-level certification flag is wrong on all four in the same direction — it would claim certification for bottles predating it.** **The fix needs a validity *date range*, not only a scope** |
+| **`CDX-43`** | 🔴 **Fired on 5 of 6, and one instance makes the register itself the trap.** 🔴🔴 **Agence Bio searched by name for `cathiard` returns exactly one record — `D.CATHIARD` / Martillac, i.e. the *Bordeaux* family — while the Vosne domaine's own SIRET returns `nbTotal: 0`** (control `?nom=leflaive` → 4). **Name-matching would attach Smith Haut Lafitte's organic certification to a Burgundy producer that does not hold it.** Scale elsewhere: **14 `Humbrecht` legal persons** under NAF 01.21Z (7 in Gueberschwihr alone); **7 active `Fèvre` growers** around Chablis plus 4 further `WILLIAM FEVRE`-named companies still controlled by the Fèvre family, and Chile's `williamfevre.cl` registered to `Exportadora San Luis S.A.`; **21 `Rieussec` entities under 01.21Z with only one in the Gironde**, while `rieussec.fr` is **the town hall of the commune of Rieussec (34220, Hérault)** and `EARL DOMAINE DE RIEUSSEC` (Minervois) is *also* in the HVE annuaire. ✅ **One clean negative: Pommery does not fire** — NAF `11.02A` + `pommery` returns exactly 2 legal persons, both group; the mustard brand has **0** legal persons under `10.84Z` and sits inside `LES ASSAISONNEMENTS BRIARDS`. **It collides in search, not in the register** |
+| **`CDX-5` / `CDX-71`** | 🔴 **Dosage wrong for a SIXTH consecutive Champagne producer — and Batch 19's FR/EN hypothesis gets a clean NEGATIVE.** Pommery's producer figure is **10 g/L**; canonical says **8**. ⚠️ **The FR and EN brand pages agree numerically on every value tested** (`40 villages` / `40 selected villages`, `6 mois` / `six months`) **and neither publishes a dosage at all** — the 10 g/L is published **only by the group's Japanese subsidiary**, and canonical matches none of the three languages. 🔴 **So `CDX-71`'s "list producers whose FR and EN disagree" recipe would not surface this one either. Third mechanism, same symptom** (after Bollinger's EN-page and Leclerc Briant's canonical-internal). ✅ **Counter-instance on a different field: William Fèvre's FR and EN fiches DO disagree, and the EN hides the fact that matters** — FR *«sélection de 37 hectares parmi nos meilleurs **approvisionnements en raisins**»* vs EN **`DOMAIN SURFACE: 37 hectares`**. **Bought fruit reads as estate vineyard.** 🔴 **`CDX-71` is therefore right about the mechanism and wrong to expect it on `dosage` specifically** |
+| **`CDX-30`** | ⚠️ **Two more producer-side self-contradictions, one of which defeats the authenticity gate.** Zind-Humbrecht's own CGV prints **two different RCS numbers**, and the header's — `RCS de COLMAR n° 435 580 477` — resolves in the register to **M. CHAPOUTIER, Tain-l'Hermitage**; the footer's `353 397 136` is correct. 🔴 **`D-2026-08-05-09`'s gate passes only if you read the footer**; it was confirmed independently via RDAP. Hudson: the tech-sheet **filename** says `EstateChardonnay` while the **visible title** says `2021 Chardonnay`. Pommery: the collaboration site ships a literal **`XXXXXXXXXX` placeholder** in the rosé's production-method field, and `champagnepommery.com` returns **HTTP 500 on 14 of 18** cuvée URLs |
+| **`CDX-45`** | ⚠️ **Recurred at 2 of 6 — the rate is stable at ~1 in 3 across four batches, now 5 of 14.** William Fèvre / `lafite.com`: `robots.txt` permits, ToS forbids reproduction → the EN/ES/ZH mirrors (15 URLs) were **not fetched**; the decisive FR/EN gap was caught by another route, so the measured cost was translation-diff verification only. Pommery: the DE brand site and **458 of 461 press releases** not fetched → **the FR/EN test had no third language**. Hudson is a **weak, undecidable instance worth recording separately**: `robots.txt` allows everything, the archived store ToU forbids reproduction — 🔴 **but that ToU belongs to a now-dead host and the live site's privacy policy is unfilled Lorem ipsum, so *which* ToS is in force is itself undetermined.** ✅ **Two clean negatives: Cathiard (no estate site exists, so no ToS and no `robots.txt` — zero pages foregone) and Zind-Humbrecht (the CGV clause is trademark/label-image, not database extraction).** 🔒 **All quoted as data; no legal interpretation performed anywhere.** 🔴 **Akio's ruling remains outstanding** |
+| **`CDX-40` / `CDX-39`** | ✅ **A clean negative worth recording, because the natural inference was wrong.** Cathiard's sole officer is **`CATHIARD, SEBASTIEN JULIEN` (b.1984)** and Sylvain is not an officer — **but the legal name `DOMAINE SYLVAIN CATHIARD ET FILS` (SIREN `497497719`) is unchanged and active**, so the canonical producer string `Sylvain Cathiard` **remains supportable**. 🔴 **"The domaine renamed itself to Sébastien" is NOT supported by the register.** `GFA FAMILLE CATHIARD` carries both generations, establishing family and nothing more. ⚠️ **Also: `SYLVAIN CATHIARD` SIREN `340405091` exists under NAF `68.20B` (real estate) and is not the bottler** |
+| **`CDX-9`** | ✅ **Ownership chains closed in the register on two producers, and both stop short of shareholding.** 🔴 **William Fèvre, 4 levels:** `WILLIAM FEVRE` SIREN `379093016` ← `ALPHA URSAE` `954030458` ← `DBR (LAFITE) DOMAINES & CHÂTEAUX` `805105194` ← `LES DOMAINES BARONS DE ROTHSCHILD (LAFITE)` `308382928`, with DBR's own statement *«Reprise… en janvier 2024»* and the estate's archived footer flipping from `Maisons & Domaines Henriot` (2022-08) to DBR (2024-12). **Rieussec, 3 levels** onto the same two DBR entities. ⚠️ **Both are chains of *presidency*, not proof of shareholding — the Bollinger discipline was applied and "unconfirmed" was written rather than inferred.** ⚠️ **Fèvre's 1998 `rachat` buyer is unevidenced and was not asserted** |
+| **`CDX-77`** | 🔴 **Sharpened by an inverse instance.** Zind-Humbrecht's **1995** is absent from the producer's own catalogue on **six independent routes** — full catalogue enumeration (**730 products / 20 pages / vintages 1996–2024, zero 1995**), a nav facet with the same range, category id 32 returning **404** between 31=1998 and 33=1997, a product-id sweep showing no orphan, and **6,461 Archive CDX rows containing no 1995 URL** — with the 1996 and 1997 Clos Jebsal SGN present as controls. ⚠️ **This is `CDX-77` at the *old* end of the range rather than the new end**, and it is the stronger evidential shape: **the producer publishes a complete vintage list, so the gap is measurable rather than inferred.** 🔴 **Neighbouring vintages were NOT substituted, and the 1996/1997 figures show why that would have been actively wrong (acidity 7.6 vs 4.7, alcohol 10.0 vs 14.1)** |
+| **`CDX-15`** | ✅ **`Proprietary Blend` tested on its own label and resolved as the Ridge Geyserville shape — measured, not transferred.** Hudson's own field says **`Bordeaux Blend`**, its prose says "Bordeaux-style blend", and **`proprietary` occurs 0 times across 26 pages**. 🔴 **The same-vintage producer page gives 58 % Merlot / 28 % CS / 14 % CF — below 27 CFR §4.23(b)'s 75 % floor, so a varietal designation was NOT legally available** (2018 at 60 % and 2019 at 64 % agree). ⚠️ **A retailer claim of 84 % Merlot for the 2020 would have flipped this to the Dominus shape; it was isolated to `IMPORTER_urls_not_ingested.txt` and not fetched.** **Hudson is now a content-confirmed member of the 12-row / 8-producer set** |
+| **`CDX-41` / `CDX-69`** | 🔴 **`383` re-confirmed independently by all six agents; the intake template still emits `384` unfixed. Three batches old** |
+
 ## Standing cautions for whoever writes this code
 
 1. 🔴 **The menu is not reliably the defective side.** Four counter-examples: Billecart's `Le Réserve`
@@ -1286,6 +1401,19 @@ before selling that row.**
 
 ## Last Updated
 
+2026-08-08 — **Batch 21 additions appended** (`CDX-78` … `CDX-84`, plus evidence added to
+`CDX-46`, `-76`, `-43`, `-5`/`-71`, `-30`, `-45`, `-40`/`-39`, `-9`, `-77`, `-15`, `-41`/`-69`),
+under `D-2026-08-08-06`. 🔴🔴 **`CDX-78` is the first entry in this file that invalidates the
+project's own verification method rather than a data value** — a latin-1 official register makes
+`grep` return a false negative **and makes the positive control fail identically**, so the operator
+cannot tell "absent" from "unreadable". 🔴 **`CDX-46` is restated as *session-scoped*: five agents
+measured three distinct behaviours in one day, and on one producer even the base landing page was
+challenged, so `D-2026-08-08-02`'s action axis is real but is not the only axis.** 🔴 **`CDX-80` is
+a modelling defect the intake had already flagged `_collision_risk: HIGH` — canonical stores a
+*product name* in the `producer` field, so a Champagne house has no producer entity at all.**
+**No new investigation was performed to write this section; no engineering finding was investigated,
+Matcher V2 was not begun, Shape C was not begun and canonical was not written to.** Earlier the
+same day:
 2026-08-08 — **Batch 20 additions appended** (`CDX-72` … `CDX-77`, plus evidence added to
 `CDX-46`, `-45`, `-64`, `-62`, `-5`/`-71`, `-65`, `-6`/`-58`, `-9`, `-40`), under
 `D-2026-08-08-05`. 🔴🔴 **Batch 20 closes the escalation chain rather than extending it.** Batches

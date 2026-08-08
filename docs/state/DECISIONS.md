@@ -13,6 +13,82 @@
 
 ---
 
+## D-2026-08-08-07 — `CDX-46` is restated as **session-scoped**; the action axis survives but is no longer sufficient
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+**Refines** `D-2026-08-07-04` and `D-2026-08-08-02`. **Does not replace either.**
+
+**Decision.** TTB COLA remains an **intermittent** route, probed per run, never assumed in either
+direction. `D-2026-08-08-02` added an **action axis** — basic search open, `publicFormDisplay`
+challenged. 🔴 **That axis is real but is not the only one, and it did not hold in Batch 21.**
+**The route must be probed per *session*, and a state observed on one producer may not be carried
+to the next producer in the same batch, let alone the next batch.**
+
+**Why — five agents measured three distinct behaviours on a single day.**
+
+| Signature | Agents | Detail |
+|---|---|---|
+| **HTTP 000, `Recv failure: Connection reset by peer`** | 2 | Every action including `publicFormDisplay`. TLS handshake **succeeded**, request sent, then reset. 🔒 **No CAPTCHA was ever presented** |
+| **HTTP 200 + F5/BIG-IP TSPD interstitial, embedded image+audio CAPTCHA** | 3 | 43,690–49,754 B. Support IDs recorded on each |
+| 🔴 **Base landing page challenged** | 1 | On Rieussec, `publicSearchColasBasic.do` itself returned the interstitial — **"the basic search is open" did not hold** |
+
+⚠️ **Positive controls in the same sessions: `www.ttb.gov` returned 200 throughout**, so the
+failure is `ttbonline.gov`-specific and not a network condition. 🔒 **Nothing was solved and nothing
+was bypassed; every instance is recorded as *not retrieved*, never as *not registered*.**
+
+**Measured cost this batch.** Pommery's **CIVC professional number could not be read**, so that
+dossier says "large négociant house" and never asserts `NM`. ⚠️ **Contrast with Batch 20, where the
+same route was open 6/6 and returned 7 label images.** 🔴 **The standing corrective from Batch 18 is
+reaffirmed and widened: never inherit a route state — not from a prior batch, and not from a
+sibling agent in the same batch.**
+
+---
+
+## D-2026-08-08-06 — Batch 21 scope and outcome: 6 of 6 written, 5 of 6 cleared; the 1-bottle tail test is measured and `D-2026-08-08-04` is vindicated
+
+**Authority:** Akio (Phase 21 instruction) + Execution (selection of the two additions and close-out).
+**Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Phase 21 resumed the batch a monthly spend limit had interrupted, **without
+redesigning it.** The four unwritten producers carried forward exactly as selected —
+**Hudson, Sylvain Cathiard, Domaine Zind-Humbrecht, Domaine William Fèvre** — and **two were added
+from the 1-bottle tail** under `D-2026-08-08-04`'s rule (① official/institutional evidence
+availability ② profile mixing ③ producer completion; **bottle count is not a criterion**):
+**Pommery** (Champagne — a Euronext-listed parent publishes audited filings, a 🏢 source class this
+project rarely gets) and **Château Rieussec** (Sauternes — 1855 classified, DBR Lafite publishes,
+and the existing `chateau-lafite-rothschild` and `chateau-d-yquem` dossiers supply a 🏢 route and a
+Sauternes control). Run at **2 concurrent agents**, Opus / Medium. **No cache existed for any of
+the six.**
+
+✅ **Cleared: 5.** Zind-Humbrecht ~86% / Medium-High, Pommery ~86% / Medium-High, Hudson ~84% /
+Medium-High, William Fèvre ~84% / Medium-High, Château Rieussec ~82% / Medium-High.
+🔴 **Sub-bar: 1.** Sylvain Cathiard ~52% / Medium — **absence proved on three independent routes
+with positive controls, not padded.**
+
+🔴🔴 **The deliverable was the 1-bottle-tail test, and it came back negative in the useful
+direction.** `D-2026-08-08-04` retired the tier ordering **on an argument, not a measurement**;
+Batch 20 never reached the test. **Batch 21 measured it: all four 1-bottle producers cleared, at
+82–86%, and the single sub-bar dossier is a 2-bottle producer.** 🔴 **The 1-bottle tail is not
+shallower than the 2-bottle tier. `D-2026-08-08-04` is confirmed by measurement and the tier
+ordering stays retired.**
+
+✅ **`D-2026-08-08-05`'s corrected heuristic held on its first real test.** Selection keyed on
+**institutional coverage rather than producer size**, and the prediction was correct: the two
+producers chosen *because* an institution publishes for them (Pommery's listed parent, Rieussec's
+DBR) both cleared, and **the one failure is the one producer for whom nobody publishes at all.**
+🔴 **Cathiard is a famous, expensive Vosne-Romanée domaine — size and prestige predicted nothing;
+institutional coverage predicted the outcome exactly.** ⚠️ **Two confirmations is not a law.**
+
+**Numbers.** **122 dossiers · 623 / 704 bottles (88.5%) · binding producer criterion 122 / 182
+(67.0%) · remaining 60 producers / 81 bottles** (21 hold two bottles, 39 hold one).
+
+**Filed `CDX-78` … `CDX-84`** plus evidence on eleven existing entries. **canonical, `REGISTER.md`,
+`intake/` and `migration/` untouched; zero canonical writes.** ✅ **All six dossiers carry the
+column-1 anchored `reached_70:` line**, which is the machine-readable form completion criterion 3
+requires. Committed, **not pushed.**
+
+---
+
 ## D-2026-08-08-05 — Batch 20 scope and outcome: 2 of 6 written, both cleared; stopped by a spend limit, not by a finding
 
 **Authority:** Akio (Phase 20 instruction) + Execution (selection and close-out).

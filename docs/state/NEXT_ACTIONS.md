@@ -12,7 +12,124 @@
 
 ---
 
-## 0. ⚠️ Batch 20 — 2 of 6 written, 🔴 both cleared. Stopped by a spend limit, not by a finding.
+## 0. ✅ Batch 21 — 6 of 6 written, 5 of 6 cleared. The interrupted batch is finished and the 1-bottle-tail test is measured.
+
+**The fifth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged). Phase 21
+**resumed Batch 20's selection without redesigning it** — **Hudson, Sylvain Cathiard, Domaine
+Zind-Humbrecht, Domaine William Fèvre** — and added **two from the 1-bottle tail** under
+`D-2026-08-08-04`: **Pommery** and **Château Rieussec**, both chosen because an institution
+publishes on their behalf. **2 concurrent agents, Opus / Medium. No cache existed for any of the six.**
+
+Coverage **615 → 623 / 704 (87.4% → 88.5%)** across **122 dossiers**. Remaining: **60 producers /
+81 bottles**. Binding producer criterion: **122 / 182 (67.0%)**.
+
+✅ **Cleared: 5.** Zind-Humbrecht ~86%, Pommery ~86%, Hudson ~84%, William Fèvre ~84%, Rieussec ~82%
+— all Medium-High.
+🔴 **Sub-bar: 1.** Sylvain Cathiard ~52% / Medium — **absence proved on three routes with positive
+controls, not padded.**
+
+### 🔴 The findings that should shape Phase 22
+
+🔴🔴 **① The batch's most important finding is a hole in this project's own verification method.**
+Every absence claim here is licensed by a **positive control**. `CDX-78`: **a latin-1 official
+register defeats the claim and the control at once.** `grep -i "rieussec"` over the 25,445-row HVE
+annuaire returns **exit 1**; Python's `csv` with explicit latin-1 returns **two rows**.
+`grep -c "sauternes\|fargues"` returns **0** where **34 rows** exist. 🔴 **The operator sees "claim
+absent, control absent" and concludes the register is unreachable — or runs a pure-ASCII control,
+watches it succeed, and trusts an accented negative.** ⚠️ **Forward-binding; it does not assert any
+earlier finding is wrong. But every Phase 22 brief must require explicit decoding of downloaded
+registers, and no register file may be grepped as bytes.**
+
+🔴🔴 **② The 1-bottle-tail test is measured, and `D-2026-08-08-04` is vindicated.** That decision
+retired the bottle-count tier ordering **on an argument**; Batch 20 never reached the measurement.
+**Batch 21: all four 1-bottle producers cleared at 82–86%, and the only sub-bar dossier holds two
+bottles.** 🔴 **The tail is not shallower. Source depth tracks institutional coverage, not bottle
+count.** ✅ **Phase 22 should stop treating the tail as a risk and select purely on institutional
+coverage** — 39 of the 60 remaining producers (65%) live there.
+
+✅ **③ The corrected heuristic held on its first real test, and the failure names itself.** Both
+producers chosen *because* an institution publishes for them cleared; 🔴 **the single failure is the
+single producer for whom nobody publishes — Sylvain Cathiard, a famous and expensive Vosne-Romanée
+domaine.** ⚠️ **Size and prestige predicted nothing.** ⚠️ **Two confirmations is not a law, and the
+next batch should still name its expected failure in advance.**
+
+🔴 **④ `CDX-46` is restated as *session-scoped* (`D-2026-08-08-07`), and this is the third
+consecutive restatement.** Five agents, one day, **three distinct behaviours**: connection reset
+with no challenge (2), HTTP 200 + F5/BIG-IP CAPTCHA interstitial (3), and 🔴 **on Rieussec the base
+landing page itself was challenged**, so `D-2026-08-08-02`'s "the basic search is open" did not
+hold. **Controls: `www.ttb.gov` returned 200 throughout.** 🔒 Nothing solved, nothing bypassed.
+**Measured cost: Pommery's CIVC professional number is unknown, so that dossier never says `NM`.**
+
+🔴 **⑤ Two modelling defects worth a CTO's attention before Matcher V2 is scoped.** `CDX-80`:
+canonical stores the **product name** `Y by Yoshiki × Pommery` in the `producer` field, so a
+Champagne house has **no producer entity at all** — and 🔴 **the intake row already carries
+`_collision_risk: HIGH` naming the exact consequence.** `CDX-79`: the `label` state enum needs
+`overloaded` (Alsace) and `producer_carried` (Bordeaux) — **exact mirrors, found independently in
+one batch** — plus `present_and_correct`, because the four-way split applies only when `label` is
+null and no consumer knows that.
+
+✅ **⑥ A cheap technique was confirmed three times and should become standard.** The `label = null`
+classification was settled on Hudson and Rieussec by **finding a control inside the producer's own
+label template** — a sibling cuvée that prints a cuvée line where the subject leaves it blank.
+🔴 **Far cheaper than Dunn's route, which needed 164,431 characters of estate prose. Put it in the
+Phase 22 brief as the default test.**
+
+### 🔴🔴 THE RULING OUTSTANDING FROM AKIO — unchanged, now at 5 of 14
+
+**`CDX-45`.** Recurred twice this batch: William Fèvre (`lafite.com` — `robots.txt` permits, ToS
+forbids reproduction → 15 mirror URLs not fetched) and Pommery (DE site and **458 of 461 press
+releases** not fetched → **the FR/EN test had no third language**). ⚠️ **Hudson is a new,
+*undecidable* variant worth Akio's attention specifically:** `robots.txt` allows everything, the
+archived store ToU forbids reproduction — 🔴 **but that ToU belongs to a now-dead host and the live
+site's privacy policy is unfilled Lorem ipsum, so which ToS is in force cannot be determined at
+all.** ✅ **Two clean negatives (Cathiard has no site and therefore no ToS; Zind-Humbrecht's clause
+is trademark/label-image, not database extraction).** 🔒 **Everything quoted as data; no legal
+interpretation performed anywhere.** **The rate is stable at ~1 in 3.**
+
+### Recommended Phase 22 — select purely on institutional coverage; ignore the tier split
+
+**60 producers / 81 bottles remain — 21 hold two bottles, 39 hold one.** 🔴 **Batch 21 removed the
+last reason to distinguish them.** Selection should be **① institutional coverage ② profile mixing
+③ producer completion**, exactly as `D-2026-08-08-04` states, with bottle count ignored outright.
+
+**A profile-mixed six worth considering, chosen for institutional publishers rather than size:**
+**Opus One** (a joint venture whose parent files with the SEC — the strongest remaining 🏢 layer,
+and it is one of the 8 producers in the measured `Proprietary Blend` set, so it extends a recorded
+finding) + **Château La Conseillante** or **Clinet** (Pomerol — appellation body plus, for
+La Conseillante, substantial estate publishing) + **Pommery's counterweight in Champagne**, e.g.
+**Ulysse Collin** or **Cédric Bouchard** (⚠️ **named in advance as the expected failures** — both
+are growers with thin institutional coverage) + **Jamet** (Côte-Rôtie — adds the Rhône, which this
+project has barely touched: only Chave, Allemand and Gonon) + **Domaine Leroy** or **Coche-Dury**
+(⚠️ **famous, expensive, and famously silent — the Cathiard profile again; include one deliberately
+so the prediction stays honest**).
+
+⚠️ **Expect ~4/6, and say so plainly.** 🔴 **Do NOT carry Batch 21's 5/6 forward as a baseline** —
+it was produced by a selection deliberately weighted toward institutional publishers, and the
+remaining pool is thinner in exactly that respect.
+
+⚠️ **Before launching:** re-probe COLA **per session and per action** (three states in one day —
+assume none); **decode registers explicitly rather than grepping them** (`CDX-78`); **read the AOC
+name inside every INAO PDF body** (`D-2026-08-08-03` — it caught a **26-byte** Sauternes/Barsac
+decoy and 3 of 4 wrong-appellation Chablis PDFs this batch); and **use the label-template control
+first** for any `label = null` row.
+
+🔴 **One Phase 22 candidate carried over deliberately.** The Sauternes cahier §X states *"11 premiers
+crus et 15 seconds crus"*, answering **Open Question 7 in the completed `chateau-d-yquem.md`**
+(that estate's own site says twelve). 🔒 **Not acted on** — Closing Policy limits revisiting a
+completed dossier to new **producer-authored** evidence, and this is institutional. **Akio's call
+whether institutional evidence should also reopen a closed dossier.**
+
+📈 **Bottle coverage 88.5%; binding producer criterion 67.0% — a 21.5-point gap, narrowing for the
+fourth consecutive batch.** 🔴 **The Restaurant Beta trigger question is UNCHANGED and still
+unanswered**: Akio has stated that Research >80% triggers parallel Restaurant Beta Planning, but
+**which figure that refers to remains unconfirmed and planning has NOT been started.** Under
+`D-2026-08-06-05` only the producer criterion is binding. ⚠️ **Both figures now exceed 80% on the
+bottle basis for the ninth batch running while the binding one does not — this still needs one
+sentence from Akio.**
+
+---
+
+## 0a. ⚠️ (Historical) Batch 20 — 2 of 6 written, 🔴 both cleared. Stopped by a spend limit, not by a finding.
 
 **The fourth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), and the
 **first under the new selection rule** (`D-2026-08-08-04`: Akio retired the bottle-count tier
