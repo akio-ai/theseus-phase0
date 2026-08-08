@@ -878,6 +878,34 @@ M={
     # years, so the 2019 label's 13% ABV and '1390 FLACONS RECOLTES' must NOT be
     # transferred to 2021.
  "domaine-hubert-lamy":["Domaine Hubert Lamy"],
+    # Batch 19 (Phase 19) - Closing Mode. 4 of 6 cleared the bar.
+    # Bollinger ~84% High: 'PN VZ15' - the '15' is a BASE YEAR, not a vintage
+    # declaration (house verbatim "L'annee 2015 est le socle"; the house fiche's
+    # own field is named 'Base wine:'; no 4-digit year on the label; control =
+    # 'La Cote aux Enfants' which DOES print 2012). canonical already models it
+    # as 'NV (Base: 2019)' - a data gap, not a schema gap.
+    # Bereche ~74% Medium-High: canonical's TWO 'Rive Gauche' cuvees are ONE
+    # wine split into two strings ('blanc de noirs' occurs once in all house
+    # text, inside a critic quote). 'Rilly-la-Montagne' page is HTTP 200 but
+    # UNLINKED - absent from the grid, the sitemap and the 2026 Livret.
+    # Colgin ~78% Medium-High: absent from canonical entirely (Abreu/Soter
+    # shape). Both labels read 'NAPA VALLEY RED WINE'; COLA field 10 GRAPE
+    # VARIETAL = 'N/A' on all six winery-filed COLAs. 'Proprietary Blend' is
+    # the MENU's word - 12 rows across 8 producers.
+    # Dunn ~76% Medium-High: the estate's own words, in two captures 7 years
+    # apart - "Dunn Vineyards produces two labels, Howell Mountain and Napa
+    # Valley." cuvee/cuvee = 0 across 164,431 chars. _parts.label = null is
+    # CORRECT. The Ark precedent INVERTS here: the Howell label prints BOTH
+    # names, the Napa label prints only Napa Valley.
+    # Barthod ~45% SUB-BAR, absence proved on 7 routes with positive controls.
+    # Denis Bachelet ~55% SUB-BAR, absence proved; and its row 1 'exact'/1.0 is
+    # unsupported - there is no AOC called 'Cote de Nuits'.
+ "bollinger":["Bollinger"],
+ "bereche-et-fils":["Bérêche et Fils"],
+ "colgin":["Colgin"],
+ "dunn-vineyards":["Dunn"],
+ "domaine-ghislaine-barthod":["Domaine Ghislaine Barthod"],
+ "domaine-denis-bachelet":["Domaine Denis Bachelet"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
