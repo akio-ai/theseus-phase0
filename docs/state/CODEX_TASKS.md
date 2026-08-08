@@ -1549,6 +1549,37 @@ nearly closes — whereas La Conseillante is the worst instance yet found, becau
 two wines, both AOC Pomerol, both with a 2017, so *nothing* can be excluded, and the two technical
 sheets share an identical footer.**
 
+## Batch 24 — pre-research documentation of `CDX-130` (documentation only)
+
+> **Written 2026-08-08, before the Batch 24 Burguet dossier was researched, on Akio's explicit
+> instruction: *"Before Burguet: document the existing `CDX-130` finding only. Do not implement.
+> Do not modify canonical. Do not modify matcher."*** **This section adds no new investigation and
+> no new entry number.** It records the state `CDX-130` is in at the moment Burguet is written, so
+> that the dossier cannot later be read as having silently resolved it.
+
+**Status: open, unworked, and deliberately not acted on.** The finding as filed
+(see `CDX-130` below, Batch 23) stands unchanged and unrevised:
+
+| | Measured value, unchanged |
+|---|---|
+| **OBP rows** | `obp-beverage-2026-08:27fc5c2455` (2005, $1,400) and `obp-beverage-2026-08:d2b7001157` (2006, $1,000), both `FRANCE \| RED > BURGUNDY`, both `Chambertin-Clos-de-Bèze Grand Cru` |
+| **Menu producer string** | `Jean-Luc & Eric Burguet` |
+| **Emitted result** | `producer_state: unresolved` / `match_state: unresolved` / `confidence: 0.0`, evidence string *"canonical 384 生産者に一致・別名・近似いずれも無し"* on **both** rows |
+| **Canonical reality** | `burguet-clos-de-beze-2005` and `burguet-clos-de-beze-2006` **exist**, filed under `producer: "Alain Burguet"`, agreeing on appellation and on vintage |
+| **The whole of the miss** | the generation of the family: `{jean, luc, eric, burguet}` ∌ `{alain, burguet}` |
+| ⚠️ **Also wrong in the same evidence string** | `384` — the measured producer cardinality is **383** (`CDX-69`), five batches unfixed |
+
+🔴 **This is a *certain* match reported as absent**, and it is the twin of `CDX-87` (a coin-flip
+stamped `exact`). Both follow from treating a producer name as an unordered token bag.
+
+🔒 **What Batch 24 does *not* do, by instruction:** it does not repair the matcher, does not write
+to canonical, does not adjudicate `REGISTER.md`, and does not treat `Alain Burguet` and
+`Jean-Luc & Éric Burguet` as established to be the same bottler. 🔴 **The registry fact recorded in
+Batch 23 remains the boundary: `SARL DU DOMAINE ALAIN BURGUET` (SIREN `394303770`, NAF `46.34Z`,
+created 1994) establishes that a négoce bottling was legally *possible* and nothing whatever about
+what happened.** **The Batch 24 dossier is written on evidence gathered independently of canonical;
+where it cannot reach an answer it says so rather than borrowing canonical's.**
+
 ## Batch 23 additions — `CDX-97` … `CDX-131` (`D-2026-08-08-11`)
 
 > 🔴 **Read `CDX-97`, `CDX-101`, `CDX-124` and `CDX-130` first.** They are one family: **the matcher
