@@ -942,6 +942,27 @@ M={
     # sits under `Maison Leroy`. The OBP row keys on the matcher's value.
  "leroy":["Domaine Leroy"],
  "domaine-coche-dury":["Domaine Coche-Dury"],
+    # Batch 23 -- Closing Mode. Selection order set by Akio for this phase:
+    # (1) official producer-authored evidence, (2) former first-party archive
+    # availability, (3) institutional publisher availability, (4) profile
+    # mixing, (5) producer completion. Bottle count permanently ignored
+    # (D-2026-08-08-04). Every producer got the D-2026-08-08-09 Internet
+    # Archive probe as step 0, BEFORE any writing. Two slots were pairs
+    # decided by that probe: Georges Laval beat Emmanuel Brochet 742
+    # recoverable first-party URLs to 3; Cecile Tremblay beat Jean-Luc & Eric
+    # Burguet 32 URLs straddling the menu vintages to 3 on a single day two
+    # decades after them. Emmanuel Brochet and Jean-Luc & Eric Burguet
+    # therefore remain UNWRITTEN and carry forward. 5 of 6 cleared the bar.
+ "champy":["Champy"],
+ "georges-laval":["Georges Laval"],
+ "beaurenard":["Beaurenard"],
+ "pascal-jolivet":["Pascal Jolivet"],
+ "cecile-tremblay":["Cécile Tremblay"],
+    # sub-bar at 66%, and the cap was NOT a research failure: the site's ToS
+    # forbids automated retrieval while robots.txt permits it (CDX-45), so 253
+    # URLs were declined. Farming/Location/Identity are strong; Winemaking and
+    # Style are what the ToS took. See D-2026-08-08-XX (Batch 23 close-out).
+ "antica-terra":["Antica Terra"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
