@@ -48,7 +48,49 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 19 complete — 6 of 6 written, 4 of 6 cleared the bar.** The Research Layer remains
+**Status: Batch 20 stopped at 2 of 6 — ⚠️ by a monthly spend limit, not by any research finding.
+🔴 Both written dossiers cleared the bar.** Selection ran for the first time under
+`D-2026-08-08-04`, which **retires the bottle-count tier ordering**: priority is now **① official
+producer-authored evidence availability ② profile mixing ③ producer completion**, and bottle count
+is no longer a criterion. Six were selected — **Leclerc Briant, Marc Hébrart, Hudson, Sylvain
+Cathiard, Domaine Zind-Humbrecht, Domaine William Fèvre** — at **2 concurrent agents**, Opus /
+Medium. **Both wave-1 agents terminated on the spend limit; waves 2 and 3 never launched.**
+
+✅ **Cleared: 2 of 2 written.** Leclerc Briant ~88% / Medium-High, Marc Hébrart ~76% / Medium-High.
+🔴 **Sub-bar: 0.**
+
+**Coverage: 615 / 704 bottles (87.4%) across 116 dossiers. Remaining: 66 producers / 89 bottles.**
+The binding producer criterion is **116 / 182 (63.7%)**.
+
+✅ **The dossiers survived the stop, which refines the Batch 9 / Batch 13 lesson.** Both files were
+**complete on disk** (101,639 B and 74,176 B, all fourteen headings in order) when the agents died
+mid-verification. 🔴 **What a mid-batch stop actually loses is the agents' final report, not the
+writing** — reconstructed by reading the dossiers, at **zero re-research cost.**
+
+⚠️ **The prediction was wrong, and the correction is the more useful output.** Hébrart was selected
+as the grower counterweight — *"the profile that fails"* — and **cleared**. 🔴 **It has no website
+at all, and cleared because a trade association publishes on its behalf; one bottle photograph that
+association hosts settled the legal entity, the RM status, the `Premier Cru` label legality and the
+identity of both OBP rows.** ⚠️ **"Small grower" is not the predictor; "no institution publishes on
+their behalf" is.** Phase 21 must key profile mixing on **institutional coverage**, not size.
+🔴 **A 2-of-2 sample is not a baseline.**
+
+🔴 **The 1-bottle-tail test was not reached.** Zind-Humbrecht and William Fèvre were in the
+selection specifically to measure whether the 1-bottle tail's source depth differs from the
+2-bottle tier. **`D-2026-08-08-04` therefore stands on an argument, not a measurement**, and the
+test carries into Phase 21 unchanged.
+
+**Filed `CDX-72` … `CDX-77`.** 🔴 **`CDX-73` is the first entry in `CODEX_TASKS.md` that is fully
+solvable from data already present in the row** — the cuvée name sits in `source_section`, a field
+nothing reads. 🔴 **`CDX-76` is the second customer-facing-harm entry after `CDX-26`** —
+certification is granted per cuvée but stored per producer. ✅ **`CDX-46` recorded its first clean
+negative in four batches** (`publicFormDisplay` 6/6 HTTP 200, 7 label images, no challenge) — **do
+not generalise Batch 19's 3/3 to "always challenged".** 🔴 **`CDX-45` is unchanged and still the one
+outstanding Akio ruling, now at 3 of 8.**
+
+---
+
+### (Historical) Batch 19 — 6 of 6 written, 4 of 6 cleared the bar. The Research Layer remains
 in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
 established quality standard**, and bottle coverage is informational only. Six producers —
 **Bollinger + Bérêche et Fils** (researched together as the Champagne pair), **Colgin, Dunn
@@ -232,7 +274,7 @@ maximum of 2. See §"Batch 12 notes" below.
 
 | # | Criterion | State | Measured |
 |---|---|---|---|
-| **1** | Every OBP producer has a dossier | 🔴 **62.6%** | **114 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6, Batch 18 +6, **Batch 19 +6**). **68 remain.** This — not the 86.8% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: sub-bar dossiers count here. Batch 19 added 2 sub-bar dossiers, both with proved absences.** 📈 **Bottle coverage is 86.8% while this figure sits at 62.6% — the two diverge by 24.2 points, narrowing for the second consecutive batch.** Under `D-2026-08-06-05` only this one is binding |
+| **1** | Every OBP producer has a dossier | 🔴 **63.7%** | **116 / 182 producers** (was 76/182 when this scorecard was written; Batch 13 +2, Batch 14 +6, Batch 15 +6, Batch 16 +6, Batch 17 +6, Batch 18 +6, Batch 19 +6, **Batch 20 +2**). **66 remain.** This — not the 87.4% bottle figure — is the binding constraint. ⚠️ **Criterion 1 counts dossiers, not scores: sub-bar dossiers count here. Batch 20 added none — both its dossiers cleared.** ⚠️ **Batch 20 is +2 rather than +6 because a monthly spend limit ended it, not because of any research finding; four selected producers were never started.** 📈 **Bottle coverage is 87.4% while this figure sits at 63.7% — the two diverge by 23.7 points, narrowing for the third consecutive batch.** Under `D-2026-08-06-05` only this one is binding |
 | **2** | Every OBP bottle is linked to a producer | 🟡 **blocked only by ①** | All **704 / 704** rows carry a well-formed producer name (**0** null, **0** malformed). 550 carry a canonical producer id; the **154** that do not are a *canonical* gap, not a research gap — they include producers already dossiered (Pride Mountain 10, Grgich Hills 8, Ganevat 7, Pol Roger 6). Criterion 2 asks for a **producer**, so the **78** rows awaiting a physical label do **not** block it |
 | **3** | Every producer has a documented confidence level | 🟡 **documented, but NOT machine-readable** | Re-measured 2026-08-06 over all **90** dossiers. **85 / 90** carry a `## Confidence` section; **72 / 90** state `reached_70` somewhere. 🔴 **But only 14 / 90 parse with a strict line anchor (`^reached_70:`)** — **50** wrap it in bold (`**reached_70: …`), the remainder embed it in Japanese prose (`ドシエは \`reached_70: NO…`). **18 carry no `reached_70` at all** and **5 have no `## Confidence` section.** All six Batch 15 dossiers use the clean anchored form. ⚠️ **The block described as "machine-readable" is not reliably machine-readable**; any consumer must parse ≥3 shapes. **A formatting fix, not research** |
 
@@ -246,7 +288,7 @@ defect. See §"Batch 12 notes".
 | | |
 |---|---|
 | Dossiers | **114** — `research/producers/*.md` (file count verified: 114) |
-| OBP coverage | **611 / 704 bottles (86.8%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12**, Batch 18 **+12**, **Batch 19 +12** (2-bottle tier — the per-batch yield is flat at +12 from here by construction) |
+| OBP coverage | **615 / 704 bottles (87.4%)** — Batch 5 **+44**, Batch 6 **+36**, Batch 7 **+34**, Batch 8 **+30**, Batch 9 **+30** (15 + 15 on resume), Batch 10 **+25**, Batch 11 **+24**, Batch 12 **+47**, Batch 13 **+6** (stopped at 2 of 6), Batch 14 **+18**, Batch 15 **+18**, Batch 16 **+18**, Batch 17 **+12**, Batch 18 **+12**, Batch 19 **+12**, **Batch 20 +4** (2 producers only — spend-limit stop). 🔴 **The per-batch bottle yield is no longer predictable: `D-2026-08-08-04` retired the tier ordering, so a batch may now mix 1- and 2-bottle producers freely and bottle count is no longer a selection input** |
 | Remaining | **68 producers / 93 bottles** — 🔴 **measured tier split: 25 producers hold 2 bottles (50) and 43 hold 1 bottle (43).** 🔴🔴 **The 1-bottle tail is now the MAJORITY of unfinished producers (43 / 68 = 63%), and under Closing Mode it is worth exactly as much as the 2-bottle tier — the binding criterion counts producers, not bottles.** ⚠️ **Value-ordering the remaining work now actively conflicts with the binding metric. See the Phase 20 recommendation in `NEXT_ACTIONS.md`** |
 | Conflicts register | `research/canonical_conflicts/REGISTER.md` — 20 true conflicts, 54 false positives separated. **Batches 5–11 wrote no new entries.** Batch 8 proposes `C-6` and `P-8`; Batch 10 added evidence to `C-1`, `C-4`, `V-1`, `V-2`, `V-3`, `S-2`, **corrected the recorded impact of `P-2` downward** and left five unnumbered shapes; Batch 11 added evidence to `C-4`, `S-2`, `P-1` and **produced a counter-example to `D-2026-08-05-12`'s reading of `'NV'`**, leaving four further unnumbered shapes; **Batch 12 added evidence to `C-1`, `C-4`, `C-5`, `C-6`, `S-2`, `V-1`, `V-2`, `V-3`, proposes `P-9`, and leaves nine further unnumbered shapes** — all awaiting CTO adjudication, none written |
 | Canonical writes | **Zero.** Read-only throughout |
@@ -279,6 +321,7 @@ document use the recomputed basis.**
 | **Batch 16 (6)** | **Kazumi (~86%), René Geoffroy (~86%), Darioush (~85%), Eyrie Vineyards (~80%)** — all four **High** — **+ Gaston Chiquet (~55%, blocked by `robots.txt`), Paul Pillot (~52%, absence proved)**. **The 3-bottle tier's last six** — `D-2026-08-06-11` |
 | Batch 17 (6) | **Château Cheval Blanc (~88%), Joseph Phelps (~86%), Roumier (~85%), Comte Liger-Bélair (~82%)** — all four **High** — **+ FUTO (~78%, Medium-High) + Louis Liger Leblanc (~48%, sub-bar, absence proved on five register paths)** — `D-2026-08-07-01` / `-02` |
 | **Batch 18 (6)** | 🔴 **6 of 6 cleared — no sub-bar dossier.** **Philipponnat (~88%), Soter (~84%), Domaine Hubert Lamy (~84%)** — all three **High** — **+ Pascal Cotat (~80%), François Cotat (~78%), Kistler Vineyards (~78%)** — all three **Medium-High**. **The Cotat pair ran as ONE research unit producing TWO dossiers** — `D-2026-08-07-03` |
+| ⚠️ **Batch 20 (2 of 6)** | **Leclerc Briant (~88%, Medium-High)** and **Marc Hébrart (~76%, Medium-High)** — 🔴 **both cleared; 0 sub-bar**. ⚠️ **Stopped at 2 of 6 by a monthly spend limit, not by any finding** — **Hudson, Sylvain Cathiard, Domaine Zind-Humbrecht, Domaine William Fèvre** were selected and never started. 🔴 **First batch under `D-2026-08-08-04`** (bottle-count tier ordering retired). ⚠️ **The prediction failed in the useful direction: Hébrart was named as the profile that fails and cleared with no website at all, because a trade association publishes on its behalf** — `D-2026-08-08-05` |
 | **Batch 19 (6)** | **Bollinger (~84%, High)** — researched together with **Bérêche et Fils (~74%, Medium-High)** — **+ Colgin (~78%), Dunn Vineyards (~76%)** — all Medium-High — **+ 🔴 Domaine Denis Bachelet (~55%) and Domaine Ghislaine Barthod (~45%), both sub-bar with absence proved, neither padded**. **Predicted 4/6 in advance and hit exactly 4/6, with the two failures correctly named beforehand** — `D-2026-08-08-01` |
 
 **Batch 19 notes (complete — 6 of 6, 4 of 6 cleared).**
@@ -2112,6 +2155,12 @@ Everything below is **waiting on Akio**, not on execution capacity. See
 
 ## Last Updated
 
+2026-08-08 (updated after **Batch 20** — ⚠️ **2 of 6 written, both cleared**; stopped by a monthly
+spend limit, not by a research finding; `D-2026-08-08-04` / `-05`. Coverage **615 / 704 = 87.4%**
+across **116 dossiers**; producer criterion **116 / 182 = 63.7%**; remaining **66 producers / 89
+bottles**. Figures recomputed with `research/producers/coverage.py`, not carried over from memory.
+🔴 **The four unwritten producers carry forward to Phase 21 unchanged, including the unmeasured
+1-bottle-tail test.** Earlier:
 2026-08-07 (updated after **Batch 17** — 6 of 6 written, **5 of 6 cleared the bar**;
 `D-2026-08-07-01`. 🔴 **The Research Layer is in Closing Mode**: the objective is minimising
 unfinished producers, not maximising bottle coverage. Coverage **587 / 704 = 83.4%** across **102

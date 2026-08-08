@@ -12,7 +12,153 @@
 
 ---
 
-## 0. ✅ Batch 19 is closed — 6 of 6 written, 4 of 6 cleared. The prediction was right, in advance.
+## 0. ⚠️ Batch 20 — 2 of 6 written, 🔴 both cleared. Stopped by a spend limit, not by a finding.
+
+**The fourth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), and the
+**first under the new selection rule** (`D-2026-08-08-04`: Akio retired the bottle-count tier
+ordering; selection is **official-source availability × profile mixing × producer completion**, and
+bottle count is no longer a criterion). Six producers were selected — **Leclerc Briant, Marc
+Hébrart, Hudson, Sylvain Cathiard, Domaine Zind-Humbrecht, Domaine William Fèvre** — at **2
+concurrent agents**, Opus / Medium. **No cache existed for any of them.**
+
+🔴 **Both wave-1 agents terminated on a monthly spend limit. Waves 2 and 3 never launched. The stop
+has no research cause and says nothing about the four unwritten producers.**
+
+Coverage **611 → 615 / 704 (86.8% → 87.4%)** across **116 dossiers**. Remaining: **66 producers /
+89 bottles**. Binding producer criterion: **116 / 182 (63.7%)**.
+
+✅ **Cleared: 2 of 2 written.** Leclerc Briant ~88% / Medium-High, Marc Hébrart ~76% / Medium-High.
+🔴 **Sub-bar: 0.**
+
+✅ **The dossiers survived the stop — and that is a refinement of the Batch 9 / Batch 13 lesson.**
+Both files were **complete on disk** (101,639 B and 74,176 B, all fourteen headings present and in
+order) when the agents died mid-verification. 🔴 **The old lesson was "a mid-batch stop loses the
+writing, not the research." Batch 20 shows what is actually lost is the agents' final report** —
+reconstructed by reading the dossiers, at a cost of a few reads and **zero re-research**.
+
+### 🔴 The findings that should shape Phase 21
+
+🔴🔴 **① The escalation chain closes: the false `exact` and the wrong-reasoned `unresolved` are one
+rule, and the missing information was never lost.** Batches 15→19 pushed the problem upstream five
+times (stored values → the producer's own material → producer identity → the importer's back label
+→ the matcher's comparison). **Batch 20 finds the far side of that comparison.** Leclerc Briant
+row 2 is `unresolved` / `0.0` on the evidence *"canonical キュヴェ 8 件に一致無し"* — but 🔍 **token
+`brut` is contained in 6 of those 8 names.** The rule (containment **and** unique) rejected
+correctly; **the evidence stated the wrong reason.** 🔴 **"No match" tells a reviewer to suspect a
+canonical gap; "not unique" tells them to find a disambiguator — and the disambiguator was in the
+same row, as the section heading `ROSÉ`.** → `CDX-72`. 🔴🔴 **And the cause is shared with
+`CDX-60`: the containment rule takes `_parts.label` as its input, so a `null` label cannot enter
+the branch at all.** Both failures are the same rule seen from opposite sides.
+
+🔴🔴 **② A third variant of `label = null` — and it is the only one that is fully solvable.**
+Hébrart's two rows print `Premier Cru Brut` with `label = null` under the section
+`… > CHAMPAGNE | SPÉCIAL CLUB`. **`Spécial Club` is the cuvée identity** — a collective designation
+of the Club Trésors de Champagne with per-vintage blind approval, and 🏛 **not an AOC term**
+(`club` = 0 occurrences in the 28-page cahier des charges). 🔴 **Where `absent` (Dunn) and
+`unprinted` (Denis Bachelet) are unrecoverable from the row, `section_carried` is 100% recoverable:
+the information was parsed into `source_section`, a field nothing reads.** → `CDX-73`, extending
+`CDX-62` to `absent | unprinted | section_carried | unknown`. ⚠️ **Two independent instances in one
+batch** — Leclerc Briant's colour is likewise carried only by its `ROSÉ` heading.
+
+🔴🔴 **③ Certification is granted per cuvée and stored per producer, and the gap is customer-facing.**
+Leclerc Briant is organic at producer level on 🏛 three concordant routes with positive controls
+(Agence Bio `numeroBio 115094`, Ecocert's own certificate registry, the physical label). 🔴 **But
+Demeter is per cuvée and per year**: the Demeter France register lists **11 named cuvée+year items**,
+the house's own fiches mark **7 of 19**, and **both OBP wines are `Certifié bio` only** — no Demeter
+mark on fiche or label; Biodyvin membership negative on a full 224-name roster with an 11-house
+control. 🔴 **A producer-level "biodynamic" flag would make a sommelier say something false about
+these two specific bottles.** ⚠️ **The house's own page invites the error** (*"l'ensemble du vignoble
+Maison est certifié bio et biodynamie"*) while the next paragraph explains why it does not reach
+these wines — **bought fruit, "certifiés bio ou en conversion."** Not a contradiction; a different
+subject. → `CDX-76`, the second customer-facing-harm entry after `CDX-26`.
+
+🔴 **④ A canonical cuvée name contains a word that exists nowhere — and the match still verifies.**
+`Biodynamique` occurs **0 times** in the house's 26 FR pages (39,781 chars), **0 times** across all
+91 `LECLERC BRIANT` TTB COLA fanciful names, and **0 times** on four physically-read labels. The
+matcher excuses it as *"canonical merely carries style words"* — **true for `Brut`, false for
+`Biodynamique`.** 🔴 **A synthesised canonical name still produces a *supported* containment match:
+`match_state` being right does not validate the name it matched to.** → `CDX-74`.
+
+🔴 **⑤ The menu's `Brut` is not a menu defect — the house printed it, and the name has moved four
+times in five years.** Two independent routes agree (📄 Archive captures of the house's own
+`Les Classiques` list, 🏛 COLA `FANCIFUL NAME`): `Brut Réserve` → `Réserve Brut` → `Réserve Extra
+Brut`, and `Brut Rosé` → `Rosé Extra Brut`. ⚠️ **Two 2019 front labels confirm it on one template:
+cuvée name on one line, `BRUT` on the next.** 🔴 **Without a cuvée-name-over-time axis, every rename
+becomes a false gap.** → `CDX-65`. **And a surrogate key exists here in plain text** — the back
+label prints harvest year, tirage month, disgorgement month, dosage and lot code, on captures seven
+years apart. 🔴 **Stronger than the Krug iD, which needs a lookup — but not applicable to these two
+rows, because the menu prints no year.** → `CDX-75`.
+
+🔴 **⑥ Two evidence strings were checked and came out opposite ways.** Hébrart's *"canonical
+キュヴェ 4 件"* is **true** (counted independently). Leclerc Briant's *"8 件に一致無し"* is
+**misleading** (⑤ above). ⚠️ **`CDX-69`'s lesson holds: verify the denominator AND the claim.**
+
+### ⚠️ The prediction was wrong, and the correction matters more than the miss
+
+**This document predicted ~4/6 and named Hébrart as *"the grower counterweight … the profile that
+fails."* Only two were written — but 🔴 Hébrart cleared.** 🔴 **The reason falsifies part of the
+heuristic: Hébrart has no website at all, and cleared anyway, because a trade association publishes
+on its behalf** — and because **one bottle photograph the association hosts** settled the legal
+entity, the RM status, the `Premier Cru` label legality, the spelling question and the identity of
+both OBP rows. ⚠️ **"Small grower" is therefore not the predictor. "No institution publishes on
+their behalf" is.** Barthod and Denis Bachelet failed in Batch 19 because **nobody** spoke for them,
+not because they were small. 🔴 **Profile mixing survives as the selection lever, but Phase 21 must
+key it on institutional coverage — appellation body, growers' association, importer, certifier —
+rather than on producer size.** ⚠️ **A 2-of-6 sample proves nothing about the rate; do not claim
+6/6-equivalent performance from it.**
+
+### 🔴🔴 THE RULING OUTSTANDING FROM AKIO
+
+**`CDX-45` — unchanged, now at 3 of 8 across three batches, with a second measured coverage cost.**
+Leclerc Briant reproduced the Bollinger shape exactly: `robots.txt` present (HTTP 200, 106 B) with
+**0 `Disallow` lines**, while `/fr/legal/` §4 invokes CPI L.342-1 to **"interdit l'extraction … de
+la totalité ou d'une partie substantielle du contenu."** 🔒 **Quoted as data, no legal
+interpretation performed, not acted on in either direction.** ⚠️ **Conservative measures were taken
+in place of a ruling: the ~26-page EN mirror was not fetched, no long quotations, every negative
+count scoped to the 27 pages retrieved.** 🔴 **And here the denominator cannot even be stated —
+`sitemap.xml` returns HTTP 500, so "27 of N" has no N.** **`D-2026-08-06-12` still does not reach a
+ToS stricter than the machine-readable directive.**
+
+✅ **One thing improved without a ruling: `CDX-46` recorded its first clean negative in four
+batches.** `action=publicFormDisplay` returned **HTTP 200 with the complete form 6/6** on Leclerc
+Briant, plus **7 label images** — no CAPTCHA, no bot check. 🔴 **Batch 19's 3/3 challenge must not
+be generalised to "always challenged": the behaviour varies by session, not only by action.**
+🔒 **No challenge was encountered and none was solved or bypassed.**
+
+### Recommended Phase 21 — finish the batch that was interrupted, unchanged
+
+**The four unwritten producers carry forward exactly as selected: Hudson, Sylvain Cathiard, Domaine
+Zind-Humbrecht, Domaine William Fèvre.** 🔴 **Nothing was learned that changes the selection** — the
+stop was financial. **No research was performed on any of the four, so there is no cache and no
+partial state to resume from; they start clean.**
+
+🔴 **The 1-bottle-tail test is still unmeasured and remains the batch's real deliverable.**
+`D-2026-08-08-04` retired the tier ordering on the strength of an argument, not a measurement:
+**43 of the then-68 remaining producers hold one bottle**, and nothing is yet known about their
+source depth. **Zind-Humbrecht and William Fèvre exist in the selection to measure it.** Until they
+are written, the new rule is reasoned but untested.
+
+**Two producers may be added to refill the batch to six, selected on institutional coverage per the
+correction above** — i.e. prefer producers with an appellation body, growers' association, certifier
+or importer publishing on their behalf, and draw **both** from the 1-bottle tail, since that is
+where the unmeasured risk sits.
+
+⚠️ **Expect the failures to come from producers with no institutional publisher, not from small
+ones.** 🔴 **Do not carry Batch 20's 2-of-2 forward as a baseline — the sample is too small to
+mean anything.**
+
+⚠️ **Before launching: re-probe COLA `action=publicFormDisplay` again** (it was open this batch and
+challenged the last one — assume neither), and **read the AOC name inside any INAO PDF body**
+(`D-2026-08-08-03`), which matters for Cathiard's Nuits-Saint-Georges and Fèvre's Chablis.
+
+📈 **Bottle coverage 87.4%; binding producer criterion 63.7% — a 23.7-point gap, narrowing for the
+third consecutive batch.** 🔴 **The Restaurant Beta trigger question is UNCHANGED and still
+unanswered**: Akio has stated that Research >80% triggers parallel Restaurant Beta Planning, but
+**which figure that refers to remains unconfirmed and planning has NOT been started.**
+
+---
+
+## 0a. ✅ (Historical) Batch 19 is closed — 6 of 6 written, 4 of 6 cleared. The prediction was right, in advance.
 
 **The third batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged): the objective
 is **minimising unfinished producers**, and bottle coverage is informational only. Six producers —
@@ -124,7 +270,7 @@ sentence from Akio.**
 
 ---
 
-## 0a. ✅ (Historical) Batch 18 is closed — 6 of 6 written, 🔴 6 of 6 cleared the bar. A first at this tier.
+## 0b. ✅ (Historical) Batch 18 is closed — 6 of 6 written, 🔴 6 of 6 cleared the bar. A first at this tier.
 
 **The second batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged): the objective
 is **minimising unfinished producers**, and bottle coverage is informational only. Six producers —

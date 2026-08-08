@@ -13,6 +13,71 @@
 
 ---
 
+## D-2026-08-08-05 — Batch 20 scope and outcome: 2 of 6 written, both cleared; stopped by a spend limit, not by a finding
+
+**Authority:** Akio (Phase 20 instruction) + Execution (selection and close-out).
+**Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Phase 20 ran under Research Layer Closing Mode (`D-2026-08-07-01`) with the selection
+rule changed by `D-2026-08-08-04` (below). Six producers were selected — **Leclerc Briant, Marc
+Hébrart, Hudson, Sylvain Cathiard, Domaine Zind-Humbrecht, Domaine William Fèvre** — at **2
+concurrent agents**, Opus / Medium, official sources only. **No cache existed for any of them.**
+
+🔴 **The batch stopped at 2 of 6 when both wave-1 agents terminated on a monthly spend limit. The
+stop has no research cause and reflects nothing about the remaining four producers.**
+
+✅ **Both written dossiers cleared the 70% bar, and — unlike Batch 9 and Batch 13 — the writing
+survived the stop.** Both files were complete on disk (101,639 B and 74,176 B) with all fourteen
+headings present and in order before the agents died mid-verification. 🔴 **This refines the
+standing lesson.** Batches 9 and 13 established that *"a mid-batch stop loses the writing, not the
+research."* **Batch 20 shows the loss is not the dossier but the final report** — the research and
+the writing both survived; what was lost was the agents' own summary, which the orchestrator
+reconstructed by reading the dossiers. **Recovery cost: a few reads, no re-research.**
+
+✅ **Leclerc Briant ~88% / Medium-High.** ✅ **Marc Hébrart ~76% / Medium-High.**
+
+🔴 **The prediction was wrong in the honest direction, and that is worth recording.** Hébrart was
+selected explicitly as *"the grower counterweight … the profile that fails"*, and it **cleared**.
+🔴 **The reason falsifies part of the profile-mixing heuristic: Hébrart has no website at all, and
+cleared anyway because a trade association — the Club Trésors de Champagne — publishes on its
+behalf, and because one bottle photograph the association hosts settled the legal entity, the RM
+status, the `Premier Cru` label legality and the identity of both OBP rows.** ⚠️ **"Small grower"
+is therefore not the predictor; "no institution publishes on their behalf" is.** Barthod and Denis
+Bachelet failed in Batch 19 because **nobody** spoke for them, not because they were small.
+**Profile mixing survives as a lever but the feature it keys on must be restated.**
+
+**Numbers.** **116 dossiers · 615 / 704 bottles (87.4%) · binding producer criterion 116 / 182
+(63.7%) · remaining 66 producers / 89 bottles.**
+
+**Filed `CDX-72` … `CDX-77`** plus evidence on nine existing entries. **canonical, `REGISTER.md`,
+`intake/` and `migration/` untouched; zero canonical writes.** Committed, **not pushed.**
+
+---
+
+## D-2026-08-08-04 — The bottle-count tier ordering is retired; selection is source availability × profile mixing × producer completion
+
+**Authority:** Akio (Phase 20 instruction). **Date:** 2026-08-08. **Status:** in force.
+**Supersedes** the tier ordering under `D-2026-08-07-02`.
+
+**Decision.** Akio retired the bottle-count tier ordering that had governed producer selection since
+Batch 1. **Selection priority is now, in order: ① official producer-authored evidence availability
+② profile mixing ③ producer completion. Bottle count is no longer a selection criterion.**
+Unfinished producers are to be reduced **regardless of whether they hold one bottle or two.**
+
+**Why it was needed.** Under Closing Mode the binding criterion counts **producers**, so a 1-bottle
+producer is worth exactly as much as a 2-bottle one. 🔴 **At the time of the ruling, 43 of the 68
+remaining producers held one bottle — 63% of the unfinished work sat in the tier being deprioritised**,
+and continuing to drain the 2-bottle tier first was value-ordering under another name, in direct
+conflict with the metric being optimised. `NEXT_ACTIONS.md` had proposed this after Batch 19; Akio
+decided it.
+
+⚠️ **Not yet tested.** Phase 20 selected two 1-bottle producers (Zind-Humbrecht, William Fèvre)
+specifically to measure whether the tail's source depth differs from the 2-bottle tier. **Neither
+was reached before the spend-limit stop, so the tail remains unmeasured and the test carries
+forward to Phase 21 unchanged.**
+
+---
+
 ## D-2026-08-08-03 — A confirmed PDF is not a confirmed source: the AOC name must be read in the body
 
 **Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
@@ -1352,6 +1417,17 @@ prohibited outright**; when no official source exists, record "awaiting material
 
 ## Last Updated
 
+2026-08-08 (updated after **Batch 20** close-out; adds **D-2026-08-08-04** (Akio retires the
+bottle-count tier ordering; selection is now official-source availability × profile mixing ×
+producer completion) and **-05** (Batch 20 scope and outcome — **2 of 6 written, both cleared;
+stopped by a monthly spend limit, not by any finding**). 🔴 **The two unwritten waves carry forward
+intact, including the 1-bottle-tail test, which remains unmeasured.** ⚠️ **`D-2026-08-08-04`
+supersedes the tier ordering inside `D-2026-08-07-02`; the rest of that decision stands.**
+🔴 **`CDX-45` remains the one outstanding Akio ruling on the Research Layer**, now at **3 of 8**
+across three batches, with a second measured coverage cost (Leclerc Briant: **27 pages fetched of
+an unmeasurable total — `sitemap.xml` returns HTTP 500**). ⚠️ **The Restaurant Beta trigger question
+is still unanswered and the divergence narrowed again**: bottle coverage **87.4%**, binding producer
+criterion **63.7%**, a **23.7-point** gap. Earlier:
 2026-08-08 (updated after **Batch 19** close-out; adds **D-2026-08-08-01** (Batch 19 scope and
 outcome — Closing Mode, **4 of 6 cleared, and the two failures were named in advance**),
 **-02** (`CDX-46` refined: the COLA challenge is **action-scoped**, `publicFormDisplay` challenged

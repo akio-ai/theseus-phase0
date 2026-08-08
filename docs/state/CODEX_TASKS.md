@@ -1164,6 +1164,109 @@ counter-example.** Bérêche's **label** and EN `<title>` read `Bérêche` (circ
 | **`CDX-55`** | 🔴 **The inverse shape: a producer rewrote its owner's own words.** LVMH's 2017-11-21 release says *"selective **acquisition** of the best existing terroirs"* and states **60% sold / 40% retained**; Colgin's `/history/` prints the same sentence as *"**partnering** with the best terroirs"* and says only "strategic partner" (`majority`/`stake`/`acquire` = 0 hits). 🔴 **The 🏢 layer contradicts the ✅ layer on the ✅ side's own quotation.** ⚠️ **Counterpart at Bollinger: ownership was NOT established** — SJB is Président of five sister companies but **not of `CHAMPAGNE BOLLINGER`**, whose directors are all natural persons, and French registers do not publish shareholders. 🔴 **That is "unconfirmed", not Cheval-Blanc "silence" — do not blur them** |
 | **`CDX-27`** | 🔴 **Inverted at Bollinger: the register says MORE than the producer.** 🏛 Agence Bio records `Production` / `Raisin de cuve` since **2022-07-21**, yet `biologique` occurs **0 times** in the house's pages. Counterpart at Denis Bachelet: **no organic registration at all** (`nbTotal: 0` by SIRET, `est_bio: false`), a different state from Bachelet-Monnot's `ARRETEE` |
 
+### Batch 20 — new entries
+
+#### CDX-72 · An `unresolved` evidence string says "no match" when the truth is "too many matches"
+
+🔴🔴 **P0 — this misdirects triage in exactly the wrong direction, and the batch proved it on a row
+where the answer was already in the row.** Leclerc Briant row 2
+(`obp-beverage-2026-08:794949106d`) is `unresolved` / `0.0` on the evidence
+*"'Leclerc Briant' の canonical キュヴェ 8 件に一致無し: 'Brut'"*. 🔍 **Measured: token `brut` is
+fully contained in 6 of those 8 names** (`Réserve Brut Biodynamique`, **`Brut Rosé Biodynamique`**,
+`Blanc de Blancs Millésimé Extra Brut`, `1er Cru Blanc de Meuniers Millésimé Brut Zéro`,
+`Les Basses Prières Millésimé Brut Zéro`, `Rosé de Saignée Extra Brut`). 🔴 **The rule
+(containment AND unique) rejected correctly; the evidence stated the wrong reason.** The
+distinction is operational, not cosmetic: **"no match" tells a reviewer to suspect a canonical gap;
+"not unique" tells them to go find a disambiguator** — and here the disambiguator was in the same
+row, as the menu section `ROSÉ`. **Fix: emit the candidate set and the rejection reason
+(`zero_candidates` vs `ambiguous_candidates`), never a bare "一致無し".** Same family as `CDX-67`
+(which is the producer-level form of the identical conflation) and `CDX-69`.
+
+#### CDX-73 · Third variant of `label = null`: the cuvée name is carried by the menu's *section heading*, and it is 100% recoverable
+
+🔴🔴 **P0. This is the variant `CDX-62`'s enum is missing, and it is the only one that is losslessly
+solvable.** Marc Hébrart's two rows print wine `Premier Cru Brut` with `_parts.label = null` under
+the section `FRANCE | SPARKLING > CHAMPAGNE | SPÉCIAL CLUB`. **`Spécial Club` is the cuvée
+identity** — a collective designation of the Club Trésors de Champagne with its own per-vintage
+blind approval, not an AOC term (🏛 confirmed: `club` occurs **0 times** in the 28-page Champagne
+cahier des charges). 🔴 **Unlike `absent` (Dunn) and `unprinted` (Denis Bachelet), which are not
+recoverable from the row, `section_carried` is fully recoverable — the information was never lost,
+it was parsed into a field nothing reads.** **Fix: extend `CDX-62` to
+`label_state: absent | unprinted | section_carried | unknown`, and make `source_section` an input
+to the matcher.** ⚠️ **The same batch produced a second, independent instance**: Leclerc Briant
+row 2's colour is carried only by its `ROSÉ` section heading (`CDX-72`). **Two producers, two
+sections, one cause.** 🔴 **This also explains the pairing in `CDX-60`/`CDX-61`: the containment
+rule takes `_parts.label` as its input, so a `null` label cannot enter the branch at all — the
+false `exact` and the wrong-reasoned `unresolved` are the two sides of one rule.**
+
+#### CDX-74 · A canonical cuvée name contains a word that exists in no producer, label or regulatory source
+
+🔴 **P1 — and the dangerous part is that the match still verifies.** canonical stores
+`Réserve Brut Biodynamique` and `Brut Rosé Biodynamique`. ✅ **`Biodynamique` = 0 across the
+house's 26 FR pages (39,781 chars, fetched range)**; 🏛 **0 across all 91 `LECLERC BRIANT` TTB COLA
+`FANCIFUL NAME` values**; 🏛 **0 on four physically-read labels (2019 and 2026).** The matcher's
+evidence excuses the difference as *"canonical merely carries style words (Brut / Grand Cru etc.)
+in the name"* — **true for `Brut`, false for `Biodynamique`, which is not a style word.**
+🔴 **Consequence for method: a synthesised canonical name still produces a *supported* containment
+match. `match_state` being right does not validate the name it matched to.** **Fix: a detector for
+canonical name tokens with zero occurrences in any producer-authored or regulatory corpus.**
+
+#### CDX-75 · `vintage: "NV"` discards a surrogate key this producer prints in plain text — stronger than the Krug iD
+
+🔴 **P1 — extends `CDX-70` and answers `V-1` for a second producer, with no lookup required.**
+🏛 ✅ Leclerc Briant's back labels carry, in plain language, **harvest year + bottling (tirage)
+month + disgorgement month + dosage + lot code** — measured on a 2019 approval
+(*Harvest 2014 / Bottling: July 2015 / Disgorged in December 2018 / Dosage: 4g per litre /
+Lot BR 64*) and again on a 2026 approval seven years later
+(*Vendanges 2022 / Tirage : 07 / 2023 / Dégorgement: 04 / 2026 / Lot RE22*). ✅ **The house's own
+fiche PDFs carry the same four fields on all 19 cuvées.** 🔴 **Where the Krug iD is a code
+requiring a lookup, this is human-readable on the bottle.** ⚠️ **Not applicable to the two OBP rows
+as written** — the menu prints no year, so which lot the restaurant holds is undetermined. **The key
+exists; it was not captured.** **Fix: model disgorgement/tirage as first-class, and stop letting
+`"NV"` be the terminal value for a wine that discloses a base year.**
+
+#### CDX-76 · Farming certification is stored producer-level but is granted cuvée-level — and the gap is customer-facing
+
+🔴🔴 **P0 for customer-facing harm, and it is the second such entry after `CDX-26`.** Leclerc
+Briant is **organic** at producer level (🏛 three concordant routes with positive controls: Agence
+Bio `numeroBio 115094`, Ecocert's own certificate registry, and the physical label
+*"certified organic by ECOCERT France SAS FR-BIO-01"*). 🔴 **But Demeter is granted per cuvée and
+per year**: the Demeter France register lists **11 named cuvée+year items**; the house's own fiches
+mark **7 of 19** cuvées `Certifié Bio et Demeter`; and **both OBP wines are `Certifié bio` only** —
+no Demeter logo on the fiche (read at 5× magnification), none on the label. 🏛 **Biodyvin: not a
+member** (full 224-name roster enumerated, 11-house positive control). 🔴 **A producer-level
+"biodynamic" flag would make a sommelier say something false about these two specific bottles.**
+⚠️ **The house's own page invites the error** — *"l'ensemble du vignoble Maison est certifié bio et
+biodynamie"* — while the next paragraph explains why it does not reach these wines: **bought fruit
+from growers "certifiés bio ou en conversion."** Not a contradiction; **a different subject.**
+**Fix: certification needs a scope (`producer | cuvée | cuvée+vintage`) and a source register.**
+
+#### CDX-77 · Nothing checks a printed vintage against the vintages the producer actually released
+
+🔴 **P1. The menu may be selling a wine that does not exist.** Marc Hébrart row 2 prints
+**Spécial Club 2021**. 🔴 **Negative on all six routes the dossier reached**, including the
+club's own vinothèque, whose range tops out at **`1973 à 2020`.** ⚠️ **The dossier deliberately
+stops short of asserting non-existence** (it cannot prove the club's boutique is exhaustive) — but
+`vintage_state` has no way to express "the producer has no such release", only "matched" or
+"unresolved". **Fix: a `vintage_state: not_released` verdict backed by the producer's or the
+appellation body's own release list, and a flag when a printed vintage exceeds the newest release.**
+🔴 **Operationally this is a Must-Not-Say item today: confirm the year on the physical bottle
+before selling that row.**
+
+### Batch 20 — evidence added to existing entries
+
+| Entry | Evidence added |
+|---|---|
+| **`CDX-46`** | ✅🔴 **First clean negative in four batches, and it breaks the generalisation.** On Leclerc Briant, **`action=publicFormDisplay` was executed on 6 certificates and returned HTTP 200 with the complete TTB F 5100.31 form 6/6** — no CAPTCHA, no bot check — and **7 label images** were retrieved via `publicViewAttachment.do`. 🔴 **Batch 19's 3/3 challenge must NOT be read as "always challenged"; the behaviour varies by session, not only by action.** ⚠️ **Counterpart at Hébrart: COLA yielded no importer record**, so the same route that carried one dossier was empty for the other. 🔒 **No challenge was encountered and none was solved or bypassed** |
+| **`CDX-45`** | 🔴 **Recurred, same shape as Bollinger — the rate is now 3 of 8 across three batches.** Leclerc Briant's `robots.txt` exists (HTTP 200, 106 B) with **0 `Disallow` lines**, while `/fr/legal/` §4 invokes *Code de la propriété intellectuelle* L.342-1 to **"interdit l'extraction … de la totalité ou d'une partie substantielle du contenu"**. 🔒 **Quoted as data; no legal interpretation performed; not acted on in either direction.** ⚠️ **Conservative measures taken instead of a ruling: the ~26-page EN mirror was not fetched, no long quotations, all negative counts scoped to the 27 pages actually retrieved.** 🔴 **And the denominator is unmeasurable here — `sitemap.xml` returns HTTP 500 (831 B Symfony error page), so "27 of N" has no N** |
+| **`CDX-64`** | 🔴 **Two more instances, one of them on a farming claim.** canonical marks Marc Hébrart **`Practicing Organic`** — **negative on three routes**, including 🏛 Agence Bio opened with **two positive controls** before the negative was accepted. **A farming claim with no evidence path is the highest-harm variant** (see `CDX-76`). Second instance: Leclerc Briant's `description` carries **personal names with no traceable route at all** ("three châteaux", a named former owner) |
+| **`CDX-62`** | 🔴 **Extended by `CDX-73` to a four-value enum.** The `section_carried` variant is the only one that is **losslessly recoverable from the row**, which changes the fix from "record the distinction" to "record the distinction *and* read `source_section`" |
+| **`CDX-5` / `CDX-71`** | 🔴 **Dosage contamination found again, on a house whose FR/EN split is not the cause.** Leclerc Briant's stored `dosage` is wrong on **three** records, measured against 2–4 label generations plus the house fiches. ⚠️ **Different mechanism from Bollinger's English-page hypothesis — the contamination source here is canonical-internal**, so `CDX-71`'s "list producers whose FR and EN disagree" recipe will **not** surface it. **Two mechanisms, one symptom** |
+| **`CDX-65`** | 🔴 **A cuvée's *name* is the field drifting here, not a spec value, and it drifted four times in five years** — two independent routes agree (📄 Internet Archive captures of the house's own `Les Classiques` list, 🏛 TTB COLA `FANCIFUL NAME`): `Brut Réserve` → `Réserve Brut` → `Réserve Extra Brut`, and `Brut Rosé` → `Rosé Extra Brut`. 🔴🔴 **Therefore the OBP menu's `Brut` is NOT a menu defect — the house genuinely printed it; the menu is pinned to an older generation.** ⚠️ **Confirmed by two 2019 front-label images on one template: cuvée name on one line, `BRUT` on the next.** **Add: a cuvée-name-over-time axis, or every rename becomes a false gap** |
+| **`CDX-6` / `CDX-58`** | ⚠️ **ID-prefix inconsistency inside a single producer** — Hébrart's `hebrart-special-club-*` records do not share one prefix convention with the producer's other records. Cheap to detect, and it defeats prefix-based grouping |
+| **`CDX-9`** | ✅ **Two clean authenticity passes, one of them non-trivial.** Leclerc Briant: 🏛 INSEE/RNE RCS + SIREN + TVA match the house's own legal page exactly, and **SIREN `325397875` runs continuously from 1982 with no closure record — so the 2010s ownership change was NOT a change of legal person.** Hébrart: **SIREN `411662596`** confirmed against the label's own `Elaboré par EARL HEBRART` |
+| **`CDX-40`** | ⚠️ **The "label decides, not the language" rule (`CDX-71`) needs a tie-break of its own.** The menu prints `Hebrart`, canonical prints `Hébrart` — and **the label is not decisive here**, because the same label also drops the accent in `Elaboré`. 🔴 **An in-label control showed the label's typography, not the house's spelling, was doing the work. Do not apply the rule mechanically** |
+
 ## Standing cautions for whoever writes this code
 
 1. 🔴 **The menu is not reliably the defective side.** Four counter-examples: Billecart's `Le Réserve`
@@ -1183,6 +1286,21 @@ counter-example.** Bérêche's **label** and EN `<title>` read `Bérêche` (circ
 
 ## Last Updated
 
+2026-08-08 — **Batch 20 additions appended** (`CDX-72` … `CDX-77`, plus evidence added to
+`CDX-46`, `-45`, `-64`, `-62`, `-5`/`-71`, `-65`, `-6`/`-58`, `-9`, `-40`), under
+`D-2026-08-08-05`. 🔴🔴 **Batch 20 closes the escalation chain rather than extending it.** Batches
+15→19 pushed the problem steadily upstream (stored values → the producer's own material → producer
+identity → the importer's back label → the matcher's comparison). **Batch 20 finds the two sides of
+that comparison are one rule**: `CDX-60`'s false `exact` and `CDX-72`'s wrong-reasoned `unresolved`
+both come from a containment rule that **takes `_parts.label` as its input**, so a `null` label
+cannot enter the branch — and `CDX-73` shows the missing information was **never lost**, only
+parsed into `source_section`, a field nothing reads. 🔴 **`CDX-73` is therefore the first entry in
+this file that is fully solvable from data already in the row.** ⚠️ **`CDX-76` is the second
+customer-facing-harm entry after `CDX-26`**, and the first where the producer's own page invites
+the error. ✅ **`CDX-46` recorded its first clean negative in four batches — do not generalise
+"always challenged".** 🔴 **`CDX-45` is unchanged and still needs an Akio ruling, now at 3 of 8.**
+**No new investigation was performed to write this section; `CDX-1` was not investigated further,
+Matcher V2 was not begun and Shape C was not begun.** Earlier:
 2026-08-08 — **Batch 19 additions appended** (`CDX-60` … `CDX-71`, plus evidence added to `CDX-9`,
 `-12`, `-15`/`3f-10`, `-23`, `-27`, `-31`, `-40`, `-41`, `-45`, `-46`, `-51`, `-55`, `-57`, `-59`),
 under Phase 19 Closing Mode. 🔴🔴 **Batch 19 moves the problem to the matcher's own comparison.**
