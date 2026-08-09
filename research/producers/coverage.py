@@ -1205,6 +1205,19 @@ M={
     # description_en of a Remi Jobard record as a QUOTATION of the man. The
     # discriminator is the FIELD, not the token length. GAP, not a miss.
  "pierre-morey":["Pierre Morey"],
+    # Anne-Claude Leflaive: 🔴 the MENU NAMES A PERSON WHO DIED 2015-04-06 in the
+    # producer slot of a 2022 wine. INSEE deaths register (matchID), positive
+    # control alive. The 2022 vintage was made by SOCIETE CIVILE D'EXPLOITATION
+    # CLAU DE NELL, SIREN 504451154, created 2008-05-23, never closed. No primary
+    # or institutional source uses the person's name as the producer (0 of 9).
+    # The Leflaive trap is settled on registers ONLY: zero shared SIREN, siege,
+    # NAF or dirigeant with Domaine Leflaive (778245316) / Domaines Leflaive
+    # (490715836) / Olivier Leflaive Freres (332160092) / Leflaive SAS
+    # (884378621). `?q=LEFLAIVE` returns 116 legal entities - the substring
+    # hazard measured. Canonical GAP: 0 over 5 loci and 0 over 11 prose fields.
+    # 🔴 Floor-critical: the appellation of this cuvee is VINTAGE-DEPENDENT
+    # (IGP Chenin -> IGP Val de Loire -> AOC Anjou); the 2022 row is AOC Anjou.
+ "anne-claude-leflaive":["Anne-Claude Leflaive"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
