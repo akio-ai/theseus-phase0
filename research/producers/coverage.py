@@ -1082,6 +1082,26 @@ M={
  "antoine-bouvet":["Antoine Bouvet"],
  "marie-noelle-ledru":["Marie-Noëlle Ledru"],
  "composition":["Composition"],
+    # ------------------------------------------------------------------
+    # Batch 27 - the closure batch. The remaining 26 producers, all single-bottle.
+    #
+    # Charles Dufour counts BOTH menu keys against ONE dossier, and the reason is
+    # the opposite of the Famille Mousse precedent: there, two printed names were
+    # proved to be one house by a single SIRET. Here the same test was run and
+    # came back NEGATIVE. 'Charles Dufour' is SAS LES VINS DU 7 (SIREN 519991012,
+    # numeroBio 100334); 'Charles Dufour / Francoise Martinot' is SAS DOMAINE
+    # FRANCOISE MARTINOT (SIREN 520000977, numeroBio 104757) - separate SIRENs,
+    # separate Ecocert certificates, separate VAT, neighbouring addresses on the
+    # same street in Landreville. One FAMILY, two registered and separately
+    # certified entities; Charles Dufour is President of the first and Directeur
+    # General of the second. They are NOT merged in canonical and must not be:
+    # a name-collapse here destroys a $280 and a $560 wine, the CDX-211 shape.
+    # The single dossier documents both entities and both rows, which is what
+    # D-2026-08-04-02 measures ("a sommelier can speak to the row without
+    # lying"). The multi-name mapping follows the joseph-drouhin precedent.
+    # !! Criterion 1 caveat: this is 1 dossier covering 2 distinct legal
+    # producers, so dossier count and producer-key count diverge by one here.
+ "charles-dufour":["Charles Dufour","Charles Dufour / Françoise Martinot"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
