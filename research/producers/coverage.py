@@ -1363,6 +1363,22 @@ M={
     # TTB files it in the Fanciful Name column. 2017 was governed by decret
     # 2011-1806, whose XII text could not be reached; stated as a limit.
  "domaine-marc-sorrel":["Domaine Marc Sorrel"],
+    # Kongsgaard Wine: NOT a GAP, and the crux resolved cleanly. The printed
+    # `Napa Valley Chardonnay` is BYTE-IDENTICAL (md5 d6cb990a...) to the `name`
+    # of kongsgaard-napa-chard, and that name occurs in 1 of 928 records. The
+    # matcher failed because its own evidence line shows it searched with
+    # _parts.appellation = 'napa valley' - THE VARIETAL TOKEN STRIPPED - while
+    # the full string sat unused in _parts.printed_rest (CDX-410).
+    # ✅ NO physical-label task: the producer bottles exactly two Chardonnays and
+    # they ARE separable on menu data - 27 CFR 4.23(a) + 4.25(e)(3)(ii) make
+    # "Napa Valley Chardonnay" the mandatory appellation+varietal pair rather
+    # than a cuvee, and TTB COLA registers The Judge ALWAYS with Fanciful Name
+    # THE JUDGE while the standard wine's rows are blank-fanciful.
+    # 🔴 Canonical says the fruit is estate-grown on Atlas Peak and Coombsville;
+    # the producer's own archived note for the exact vintage says it is PURCHASED
+    # from Carneros growers Hudson and Hyde. 27 CFR 4.26(a)(2) independently
+    # forbids "Estate bottled". Canonical's "2000 founding" is also wrong (1996).
+ "kongsgaard-wine":["Kongsgaard Wine"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
