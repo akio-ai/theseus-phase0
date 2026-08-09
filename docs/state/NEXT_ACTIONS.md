@@ -12,7 +12,147 @@
 
 ---
 
-## 0. ✅ Batch 24 — 6 of 6 written, **5 of 6 cleared**. The two producers the probe had refused both cleared, and every control this workstream relies on failed at least once.
+## 0. ✅ Batch 25 — 6 of 6 written, 🔴 **6 of 6 cleared**. The first clean sweep of the Closing Mode; the cheapest fix in `CODEX_TASKS.md` stops being single-sourced, and a brief written here was itself a defect.
+
+**The ninth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run under
+**`D-2026-08-08-17`: Akio authorised Phase 25 with Research as the only execution priority, and
+deferred `CDX-45`, `CDX-135`/`CDX-136` and the Restaurant Beta trigger by name.** Selection order
+unchanged — ① producer-authored evidence ② former first-party archive availability ③ institutional
+publisher availability ④ profile mixing ⑤ producer completion — with **bottle count permanently
+ignored** (`D-2026-08-08-04`) and the **archive probe used for ordering only** (`D-2026-08-08-14`).
+**2 concurrent agents, Opus / Medium, three waves. No cache existed for any of the six.**
+
+Coverage **653 → 665 / 704 (92.8% → 94.5%)** across **146 dossiers**. Remaining: **36 producers /
+39 bottles**. 🔴 **Binding producer criterion: 146 / 182 = 80.2%** (was 76.9%). **Divergence between
+the two numbers is now 14.3 pt, down from 15.9.**
+
+✅ **Cleared: 6 — the first time in Closing Mode.** Domaine Mie Ikeno 88% / High ·
+Domaine Petitot 87% / High · H. Goutorbe 85% / High · Frédéric Leprince 79% / Medium-High ·
+Alex Moreau 72% / Medium-High · Crété Chamberlin 71% / Medium-Low.
+🔴 **Sub-bar: none.** ⚠️ **Batch 24 predicted ~4 of 6 and warned that the remaining pool is weighted
+toward producers who publish nothing. The pool assessment was right — two of the six had effectively
+no producer voice — and the prediction was still wrong, for the third batch running.**
+
+🔴 **Both numbers now exceed 80%.** The Restaurant Beta trigger asks for "Research over 80%"; bottle
+coverage passed it long ago and **the binding producer criterion has now passed it too**, so the
+question of *which* number was meant — open eight batches — **no longer has to be answered to know
+the trigger condition is met.** ⚠️ **Recorded only. Akio deferred the trigger by name in
+`D-2026-08-08-17`, and Beta planning has not been started.**
+
+### 🔴 The findings that should shape Phase 26
+
+🔴🔴 **① `CDX-135` / `CDX-136` are not an A. Margaine peculiarity, and the cheapest fix in
+`CODEX_TASKS.md` is now the best-evidenced one** (`CDX-147`, `CDX-148`, `CDX-149`). **H. Goutorbe
+reproduces the pair exactly** — two rows in `source_section` `SPÉCIAL CLUB`, printing
+`Grand Cru Brut` with `label: null`, against canonical's
+`classification: "Grand Cru Brut Special Club"`, which contains the printed string as its verbatim
+first three words. 🔴 **The 2012 row exists in canonical and was missed; the 2015 row is genuinely
+absent — identical `match_state`, opposite correct handling, exactly A. Margaine's shape, found by a
+different agent eight days later.** **Two of two producers whose rows land in a section-shaped menu
+exhibit the defect, so the 17 unexamined `special club` records are no longer hypothetical.**
+🔴 **And the mechanism is wider than one field**: Domaine Mie Ikeno's two rows both have matching
+canonical records — one matches on **`classification`** and the other on **`subregion`**, each
+carrying the printed menu string *verbatim*, while the matcher compared the appellation token
+`yamanashi` and rejected both. ✅ **`CDX-149` bounds the fix cheaply: `source_section` exists on
+0 of 928 canonical records**, so the join can only run menu-side → canonical
+`classification` / `subregion` / `name` — and that same measurement is what proved a third
+producer's rows *genuinely* absent without touching canonical.
+
+🔴🔴 **② The brief was the defect** (`CDX-152`). `D-2026-08-08-15` established that every control
+must be proven alive; **this batch adds that the instruction itself can be the thing that is wrong,
+and that it fails in the same direction.** The Phase 25 brief for a Champagne producer specified
+testing the menu's `Grand Cru` against **the commune of the registered siège**. 🔴 **The cahier des
+charges keys the mention to the *harvest*** — `pour les vins issus de raisins récoltés sur le
+territoire des communes suivantes` — **and a Moussy house bottling grand-cru-sourced Chardonnay as
+`Grand Cru` is entirely legal.** ✅ **The agent identified the flaw and refused the test before
+running it.** 🔴 **Executed as written it would have produced "the menu is wrong" — `CDX-132`'s
+inversion, reached by *reasoning* rather than extraction, and therefore invisible to every
+extraction control this workstream has built.** ⚠️ **A separate, real diacritic instance of the same
+family also landed** (`CDX-153`): the law spells the commune `Ay`, the producer, the Club and
+canonical all write `Aÿ`, and `Aÿ` returns **0 raw hits in both versions of the document**.
+
+🔴🔴 **③ Two `exact` / `confidence 1.0` rows, neither a mismatch, both wrong underneath — and one of
+them makes the *menu* the defective side for the first time** (`CDX-150`, `CDX-151`).
+`leprince-garenne-2022` is a **2022 white Puligny-Montrachet Premier Cru** record whose description
+is about **Volnay, Pinot Noir and 2020**, byte-identical to the Volnay record's prose: wrong on all
+four axes, in floor-facing text, under a perfect score. **Three of six producers carried
+prose belonging to a different wine** (Petitot's 2022 record holds the 2020's; Mie Ikeno's Merlot
+holds the Chardonnay's) — **`CDX-146` is not an outlier class.**
+🔴 **And `CDX-151` inverts the usual direction: the menu prints `Volnay Premier Cru` on a $340 row
+for a wine the homologated CDC places at village level.** Neither lieu-dit the producer names is
+among the appellation's 28 premier cru climats; canonical's `Volnay Village` is right; the matcher
+returned `exact` / `1.0` because it compares the cuvée name and never reads `classification`.
+**Fourth consecutive batch in which `confidence 1.0` carried no information about correctness.**
+
+🔴 **④ The probe's ordering-only status is confirmed by a second independent batch**
+(`D-2026-08-08-18`). **Crété Chamberlin's domain was registered 2020-12-03, after both menu
+vintages — the probe does not bracket them at all — and the dossier cleared at 71%.**
+**Alex Moreau's producer voice measured 0 recoverable URLs with all three permitted derivation
+routes closed, and cleared at 72%** on the register, the cahier des charges and the "do not say"
+list, with `Winemaking` 15% and `Style` **0%**, unpadded. 🔴 **None of the remaining 36 may be
+written off on probe volume.** ⚠️ **Two derived cautions:** a probe run against `/` alone is unsafe
+— one producer's root returned HTTP 500 for three years while `/fr` and `/en` served 40 KB, **and
+the institutional link pointed at the broken root**, while another producer inverts it with a live
+root and 404 language paths (`CDX-155`); and **name-permutation domain derivation is now 0 of 33
+and has twice returned real, unrelated businesses** — a graphic designer and an architecture
+practice — **that a careless probe would have written up as the producer** (`CDX-125`).
+
+⚠️ **⑤ A third type of thin voice, and it is the one the predictor does not cover.** Brochet never
+spoke; Léclapart's voice was declined; **Crété Chamberlin's site is live, has an age gate and a
+contact form, and has read `- SITE EN COURS DE CRÉATION -` unchanged from 2022-01-11 to today.**
+🔴 **The voice has a venue and has said nothing.** `Winemaking` and `Style` at 5% each, Brochet's
+shape, cleared at 71% on 🏛 Location 95% and Staff Notes 90%.
+
+🔴 **⑥ `CDX-45` fired once in six, and this time the ToS half was measured rather than argued.**
+Frédéric Leprince: **1 declined URL** (Instagram), and the cost is demonstrable rather than inferred
+— **the producer's site froze in April 2021 and `/actualites/` is empty, so Instagram is the only
+live producer voice**, and both of the dossier's unresolved questions most plausibly live only
+there. **Rate now 11 of 38.** 🔴🔴 **A separable second question is now quantified: that site's
+mentions légales forbids reproduction *"totale ou partielle… par quelque procédé que ce soit"* while
+its `robots.txt` permits every path fetched. The agent measured the counterfactual — honouring it
+strictly drops the dossier from 79% to ~45%.** ⚠️ **Recorded, not adopted. Akio's ruling.**
+
+⚠️ **⑦ The register keeps closing identities the trade has not, and it keeps needing more than one
+field to do it.** `CDX-129` fired **three times cleanly**: H. Goutorbe's eponymous entity closed
+**2009-02-01**, three years before its 2012 harvest; the entity bearing the `Bernard Moreau et Fils`
+enseigne closed **2023-05-02**, before the 2023 harvest; Leprince's EI closed **2023-01-01**.
+🔴 **But `CDX-159` narrows `CDX-141` again — both documented closure fields can be `None` on a
+closed entity**, an "active" entity can have **zero open establishments**, and two official
+endpoints disagreed on the legal form of the same SIREN. ✅ **The Alex Moreau identity question was
+settled entirely on register fields — two SIRENs, two NAF codes, one gérant, the same two addresses
+in the same order — without asserting kinship, renaming or a split**, which is the Burguet
+precedent holding.
+
+🔴 **⑧ First Japanese producer, and the control set is a reusable deliverable.** Domaine Mie Ikeno's
+dossier carries a `## Japanese Control Set` section mapping the French layers onto NTA licence
+lists, the GI「山梨」notification, the fruit-wine labelling standard, 法人番号, organic JAS and the
+prefectural union — **for Aruga and Château Mars, both still in the queue.** 🔴 **Its single largest
+finding is floor-facing: canonical's 「海外への輸出は行われない」 is false, and would print
+"never exported" on a New York wine list** — the producer publishes a restaurant list naming nine
+New York restaurants as of 2024-12-01.
+
+### Phase 26 recommendation
+
+🔴 **`CDX-45` and its derived Archive/ToS question remain the highest-value open ruling — now nine
+batches outstanding, and for the first time the ToS half carries a measured price on a single
+dossier (79% → ~45%).** Next: ① **`CDX-135`/`CDX-136` are now evidenced on three producers across
+two countries and bounded by `CDX-149`** — the deferral is Akio's and stands, but each further batch
+adds to the blast radius ② keep the probe to **ordering only**, and never run it against `/` alone
+③ **check a brief's own stated tests against the source text before running them** (`CDX-152`)
+④ for any `exact` / `1.0` row, **read the record's prose against its own appellation, colour, grape
+and vintage** before trusting it.
+**Candidates, all 1–2 bottles and bottle count irrelevant:** Guilbert Gillet · Antoine Bouvet ·
+Composition · Marie-Noëlle Ledru · Gatinois · Mouzon-Leroux · Jean Velut · Cédric Bouchard ·
+Aruga · Château Mars.
+⚠️ **Expect ~4 of 6.** This is the third consecutive batch to make that prediction and the third to
+be wrong — but the reason to keep making it has strengthened, not weakened: **two of Batch 25's six
+had effectively no producer voice and cleared only because 🏛 registry and law carried them, and the
+remaining 36 are weighted toward exactly that profile.** ⚠️ **Aruga and Château Mars should be run
+while the Japanese control set is fresh.**
+
+---
+
+## 0b. ✅ Batch 24 — 6 of 6 written, **5 of 6 cleared**. The two producers the probe had refused both cleared, and every control this workstream relies on failed at least once.
 
 **The eighth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run on
 Akio's Phase 24 selection order — ① official producer-authored evidence ② former first-party archive
@@ -130,7 +270,7 @@ anyway — but **both batches' clears came with a widening gap between the top a
 
 ---
 
-## 0b. ✅ Batch 23 — 6 of 6 written, **5 of 6 cleared**. The best rate of the Closing Mode; the archive probe becomes a selection instrument and the predictor gains a third term.
+## 0c. ✅ Batch 23 — 6 of 6 written, **5 of 6 cleared**. The best rate of the Closing Mode; the archive probe becomes a selection instrument and the predictor gains a third term.
 
 **The seventh batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run on
 Akio's Phase 23 selection order — ① official producer-authored evidence ② former first-party archive

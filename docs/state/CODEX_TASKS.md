@@ -1549,6 +1549,275 @@ nearly closes — whereas La Conseillante is the worst instance yet found, becau
 two wines, both AOC Pomerol, both with a 2017, so *nothing* can be excluded, and the two technical
 sheets share an identical footer.**
 
+## Batch 25 additions — `CDX-147` … `CDX-160` (`D-2026-08-08-19`)
+
+> 🔴🔴 **Read `CDX-147` and `CDX-148` first, and read them together: the `CDX-135`/`CDX-136` pair
+> is not an A. Margaine peculiarity — it reproduced exactly on a second producer, and a third
+> producer showed two *further* fields carrying the menu string verbatim.** The cheapest fix in
+> this file just became the best-evidenced one.
+> 🔴🔴 **Then read `CDX-152`. A brief written by the orchestrator specified an invalid legal test,
+> and the agent refused it before executing.** The control-discipline lesson of `D-2026-08-08-15`
+> now has a second half: **the instruction can be the thing that is wrong**, and it fails in the
+> same direction — a confident, publishable inversion of the truth.
+> ⚠️ **`CDX-150` and `CDX-151` are the two `exact` / `confidence 1.0` rows of this batch. Neither
+> is a mismatch. Both are correct matches sitting on wrong content**, which is the fourth
+> consecutive batch in which `confidence 1.0` carried no information about correctness.
+
+#### 🔴🔴 CDX-147 · `CDX-135` / `CDX-136` reproduce **exactly** on a second producer — same section, same subset, same opposite-reason pair
+
+🔴🔴 **P0. This is the highest-value entry of the batch, and it costs nothing new to fix.**
+H. Goutorbe's two OBP rows sit in `source_section` **`SPÉCIAL CLUB`**, print `Grand Cru Brut`,
+carry `_parts.label: null`, and return `unresolved` / `0.0` with `producer_state: exact`.
+Canonical holds exactly one record for the producer: `goutorbe-special-club-2012`, whose
+**`classification` is `"Grand Cru Brut Special Club"` — the printed menu string is its verbatim
+first three words.**
+🔴 **The 2012 row exists in canonical and was missed. The 2015 row is genuinely absent.**
+**Identical `match_state`, opposite correct handling — exactly A. Margaine's shape (`CDX-136`),
+on a producer researched eight days later by a different agent.**
+✅ **Consequence: the 17 unexamined `special club` records are no longer a hypothetical blast
+radius. Two of two producers whose rows land in that section exhibit the defect.**
+🔴 **Any bulk pass keyed on `match_state` alone still produces one duplicate and one wrongly-new
+record from each such pair.**
+
+#### 🔴🔴 CDX-148 · The same defect on **two more fields**, on a producer in a different country
+
+🔴🔴 **P0, and it widens `CDX-135` from one field to a family.** Domaine Mie Ikeno's two rows are
+`unresolved` / `0.0`; **both have a matching canonical record, and neither is absent.**
+- `mie-ikeno-chardonnay-2020` matches on **`classification: "Yamanashi Chardonnay"`** — *verbatim*
+  the printed menu string.
+- `mie-ikeno-merlot-2020` matches on **`subregion: "Yamanashi Merlot"`** — *verbatim* the printed
+  menu string, in a **place** field.
+
+🔴 **The matcher compared the appellation token `yamanashi` and lost both.** The evidence string
+reads 「'Domaine Mie Ikeno' の canonical キュヴェ 2 件に一致無し: 'yamanashi'」 — i.e. it had the two
+correct records in hand and rejected them.
+⚠️ **Neither of these `classification` values is a classification, and `subregion` is not a wine
+name: Japan has no AOC-equivalent, so the only defensible values are 日本ワイン or empty.**
+🔴 **So `CDX-135`'s fix must read `classification` *and* `subregion`, not `classification` alone.**
+
+#### 🔴 CDX-149 · `source_section` **does not exist in canonical** — 0 of 928 records
+
+🔴 **P1, and it constrains the `CDX-135` fix.** Measured across the whole export: **no canonical
+record carries a `source_section` field.** The field exists only on the intake side.
+✅ **Therefore the join can only be menu-`source_section` → canonical-`classification` /
+`subregion` / `name`; a symmetric field match is not available and must not be designed for.**
+✅ **Useful in the other direction too**: it is what proved Alex Moreau's two rows genuinely
+absent rather than `CDX-136`-shaped, without a canonical write.
+
+#### 🔴🔴 CDX-150 · A correct `exact` / `1.0` match carrying prose about a **different appellation, colour, grape and vintage**
+
+🔴🔴 **P0, floor-facing.** `leprince-garenne-2022` is a **2022 white Puligny-Montrachet Premier
+Cru** record whose `description` and `description_en` are about **Volnay, Pinot Noir, and 2020** —
+「ヴォルネーはコート・ド・ボーヌを代表するピノ・ノワールのアペラシオン…2020年の豊かな成熟度。」 /
+*"Volnay is Côte de Beaune's premier red appellation… Rich 2020 vintage."* — and are
+**byte-identical to the Volnay record's prose.** The matcher returned `exact` / `confidence 1.0`.
+🔴 **Wrong on all four axes, in customer-facing text, under a perfect score.** `CDX-146`'s shape,
+worse instance: `CDX-146` cited another producer's cuvée name inside otherwise-correct prose;
+this is the whole description belonging to a different wine.
+⚠️ **Same batch, same shape, third instance:** `petitot-nsg-2022` carries the **2020** vintage's
+prose byte-identical to the 2020 record's, and `mie-ikeno-merlot-2020` carries the **Chardonnay's**
+prose byte-identical. 🔴 **Three of six producers. This is not an outlier class.**
+
+#### 🔴🔴 CDX-151 · The menu is wrong and canonical is right — `Volnay Premier Cru` vs `Volnay Village`
+
+🔴🔴 **P0, floor-facing, and the first entry in this file where the *menu* is the defective side.**
+Row `069d96a016` prints `Volnay Premier Cru` ($340); canonical's `leprince-volnay-2020` says
+`classification: "Volnay Village"`; the matcher returned **`exact` / `1.0`** because it compares
+the cuvée name `Volnay` and **never reads `classification`** — the `CDX-135` mechanism producing a
+**wrong perfect score** rather than a miss.
+🏛 **Settled from the homologated cahier des charges (arrêté 20 fév 2026): its 28 premier cru
+climats include *neither* lieu-dit the producer names** (`Les Grands Champs` appears in the 2010
+PNO version only as a partial constituent of the 1er cru `Les Mitans`; `Les Vaux` is absent from
+the Volnay CDC entirely). ✅ **Live positive control: the same producer prints
+`BEAUNE 1ER CRU LES CENT VIGNES` on another fiche and plain `VOLNAY` on this one.**
+🔴 **A $340 row is presenting a village wine as premier cru** — the `CDX-26` harm shape, reached
+from the opposite direction.
+
+#### 🔴🔴 CDX-152 · **The brief specified an invalid legal test, and executing it as written would have inverted the truth**
+
+🔴🔴 **P1 for method, and it extends `D-2026-08-08-15` from controls to *instructions*.** The
+Phase 25 brief for a Champagne producer instructed the agent to test the menu's `Grand Cru` by
+checking whether the **commune of the producer's registered siège** appears in the 17 grand cru
+communes. 🔴 **The cahier des charges keys the mention to the *harvest*, not the domicile:**
+`pour les vins issus de raisins récoltés sur le territoire des communes suivantes`.
+**Crété Chamberlin's siège is Moussy, which is in neither the 17 nor the 42 — and a Moussy house
+bottling grand-cru-sourced Chardonnay as `Grand Cru` is entirely legal.**
+✅ **The agent identified the flaw and refused the test before executing it.**
+🔴 **The failure would have read "the menu is wrong" — `CDX-132`'s inversion, reached by
+*reasoning* rather than by extraction, and therefore invisible to every extraction control.**
+✅ **Corrective: a brief's stated test is evidence like any other and must be checked against the
+source text before it is run.**
+
+#### 🔴 CDX-153 · The **diacritic** sibling of `CDX-132` — the law spells it `Ay`, everyone else writes `Aÿ`
+
+🔴 **P1.** The AOC Champagne cahier des charges spells the commune **`Ay`**. The producer, the
+🏢 Club and canonical all write **`Aÿ`**, which returns **0 raw hits in both versions of the
+document**. 🔴 **Searching the law with the spelling everyone else uses yields "Aÿ is not a grand
+cru" — the exact inverse of the truth**, precisely as the hyphen-whitespace bug did for
+`Villers-aux-Nœuds`. ✅ **`CDX-132`'s corrective must normalise diacritics as well as hyphens.**
+⚠️ **Related, and a separate trap: `Aÿ-Champagne` ≠ `Ay`.** The modern commune (INSEE `51030`)
+absorbed two former communes; the law grants grand cru to `Ay` only, while `Bisseuil` and
+`Mareuil-sur-Ay` sit in the premier cru clause. **Matching on the modern commune name over-grants
+grand cru.**
+
+#### 🔴🔴 CDX-154 · TTB COLA has a **third** silence, and the absence of the challenge string proves nothing
+
+🔴🔴 **P1 for method, and it is the mirror of `CDX-133`.** `CDX-133` established that differing
+md5s do not prove the search ran. **This batch establishes the converse and then breaks it too:**
+- **Form A** (H. Goutorbe): three distinct queries returned HTTP 200, **no** `Your support ID is:`,
+  and **byte-identical bodies (39,233 B, same md5)** reading `Please enter at least one search
+  criterion.` 🔴 **Identical md5 = the query was never read.**
+- **Form B** (Crété Chamberlin): **neither** `Your support ID is:` (0) **nor** `Please enter at
+  least one search criterion.` (0) — and the search still never ran. The only discriminator that
+  worked was **the positive control returning a byte-identical md5**
+  (`7b4d20759d67d61beb26f457bbed087f`, the same value measured in the Batch 23 Brochet run).
+
+🔴 **Consequence: the discriminator must be a *positive* signal — a result table or a result
+count. No absence of any marker string may be read as "the search ran and returned nothing."**
+✅ **`CDX-46`'s standing rule holds: report "unretrieved", never "unregistered".**
+⚠️ **COLA was unusable for five of six producers this batch** — and for Alex Moreau it was the
+single route that would have settled both headline `❓`s at once.
+
+#### 🔴 CDX-155 · A producer's **root URL can be dead while the site is alive one path deeper** — and the institutional link points at the dead root
+
+🔴 **P1, and it is the mirror of `D-2026-08-08-13`'s error.** Domaine Petitot's `/` returns
+**HTTP 500, 1,458 B, Laravel `Whoops, looks like something went wrong.`**, while `/fr` returns
+200 / 41,592 B, `/en` returns 200 / 37,651 B and ten further sub-paths all return 200.
+**Negative control `/zzz-nonexistent` = 404 / 1,482 B, so 500 ≠ 404 body.** Archive brackets it:
+the root captures `20230726215949` and `20250315034102` carry the **same digest** — broken for
+≥ 3 years. 🔴 **The 🏢 BIVB fiche's outbound link points at exactly that broken root.**
+⚠️ **And the remedy inverts**: Crété Chamberlin's root is alive while `/fr` and `/en` are 404
+(2,206 B), and Frédéric Leprince's root is French while `/fr/` is a 404 — **there only
+`robots.txt`'s `Sitemap:` line was a reliable route.**
+✅ **Never conclude "site dead" from `/` alone, and never from the institutional link alone.
+Try both directions plus the sitemap.**
+
+#### 🔴 CDX-156 · `robots.txt` itself is not reliably `robots.txt` — three hosts returned HTML pages with HTTP 200
+
+🔴 **P1.** `palmares.concours-general-agricole.fr/robots.txt` returns **HTTP 200 with 2,544 B of
+Nuxt SPA HTML**; `wine.or.jp/robots.txt` returns **HTTP 200 with the site homepage (20,989 B)**.
+🔴 **A fetch that checks only the status parses a web page as a retrieval policy — and reading
+`200` as "permitted" is exactly backwards from a compliance standpoint.**
+✅ **Check the body for `User-agent:` before treating a response as a policy file.**
+⚠️ Related, same batch: `champagne.fr/sitemap_index.xml` **404 = 140,942 B** against the valid
+`sitemap.xml` at **685 B** — `CDX-139` reproduced at a **206×** ratio.
+
+#### 🔴🔴 CDX-157 · An INAO / BO-Agri document can be a **valid PDF of the wrong appellation**, and version-newer can be information-poorer
+
+🔴🔴 **P1, and it makes `CDX-145` sharper.** Three distinct forms measured this batch:
+- **`extranet.inao.gouv.fr/fichier/PNOCDC-<AOC>.pdf` is not a uniform pattern.**
+  `PNOCDC-Chassagne-Montrachet.pdf` = the full 18-page CDC (500,694 B). `PNOCDC-Bourgogne.pdf` =
+  a **valid PDF, 241,758 B, `file` says PDF — whose body is a 2-page *extrait* containing only
+  another appellation's commune list.** `PNOCDC-Puligny…` returned **6,905 B of HTML** at HTTP 200.
+- 🔴🔴 **A BO-Agri `document_administratif` UUID is a *multi-AOC bundle*** — one contained 7 AOCs,
+  opened with Bordeaux Supérieur, and its **first `LISTE DES CLIMATS` belonged to Mercurey.**
+  ⚠️ **`D-2026-08-08-03` said to confirm the AOC in the body; this narrows it: confirming from the
+  document's *head* is insufficient — you must locate the section offset.**
+- 🔴🔴 **Two official versions of the same AOC give opposite answers.** "Is `Les Grands Champs`
+  premier cru?" → 2010 PNO: 1 hit, as a partial lieu-dit; 2026 homologué: 0 hits.
+  **Newer is not better; the older version carried more information.**
+
+#### 🔴 CDX-158 · `annuaire-entreprises.data.gouv.fr` **slugs weld one entity's enseigne onto another's SIREN**
+
+🔴 **P1, on a `.gouv.fr` host, on a dossier's central identity question.** SIREN `420075160`
+(`ALEX MOREAU`, active, `01.21Z`) is published under the slug
+**`alex-moreau-domaine-bernard-moreau-et-fils-420075160`**, attaching the enseigne of the
+**closed** SIREN `443328042` to the **active** one. 🔴 **The authoritative INSEE avis de situation
+for `42007516000028` has no `Enseigne` field at all**, the API returns `liste_enseignes: null` /
+`nom_commercial: null` for both établissements, and `q=domaine bernard moreau et fils` does **not**
+return `420075160`. ⚠️ **The page body is unreadable — HTTP 200 / 212 B / 1 character of text, and
+two different slugs return byte-identical content.** ✅ **Never cite a data.gouv slug as evidence
+of a trade name.** `CDX-140` (slug staleness) reaching a public register.
+
+#### 🔴 CDX-159 · `CDX-141` narrows again: **both** documented closure fields can be `None` on a closed entity
+
+🔴 **P1.** `CDX-141` established that `recherche-entreprises` list results return
+`date_cessation: None` for closed entities and that the closure date lives in the individual
+record's `date_fermeture`. 🔴 **`CHAMBERLIN DAMBRON` is `etat: C` with its siège `etat: F`, and
+`date_cessation` *and* `date_fermeture` are both `None` — the documented fallback also fails.**
+⚠️ **Two further register traps measured the same batch:** an entity can be
+`etat_administratif: A` with **`nombre_etablissements_ouverts: 0`** and its only SIRET closed in
+1994 (so "still trading" read off the list is wrong); and `recherche-entreprises` can report
+`qualite: "Président de SAS"` while INSEE's avis de situation reports **`5499 — SARL`** for the
+same SIREN.
+✅ **Positive, and cheap:** `CDX-129` fired cleanly three times this batch — H. Goutorbe's
+eponymous entity closed **2009-02-01**, three years *before* its 2012 harvest; the entity bearing
+the `Bernard Moreau et Fils` enseigne closed **2023-05-02**, before the 2023 harvest; and
+Leprince's EI closed **2023-01-01**.
+
+#### ⚠️ CDX-160 · Institutional and producer directory endpoints that **ignore the query and return 200**
+
+⚠️ **P2, but it silently manufactures absence.** The BIVB directory POST search returned HTTP 200
+with bodies of **112,507 B (target)** and **112,508 B (known-good control `petitot`)** in which
+**neither name appears** — the shape of COLA's "enter at least one search criterion", on a
+different institution. **Per `CDX-111` this must be reported as *unretrieved*, not absent.**
+⚠️ **Related: BIVB fiche slugs are decorative** — four different slugs, including a positive
+control, returned **identical 111,772 B**; identity lives only in the base64 `args`.
+⚠️ **And the `Site internet` column of the 🏛 HVE annuaire — introduced this batch as the strongest
+domain-derivation route, since it is a public register naming the producer's site — is dirty:**
+the live control `SAS T.P.A.` prints **`www.lOUIsjadot.com`**, mixed case mid-word. **A lead, not
+a literal string.**
+
+### Evidence added to existing entries
+
+- **`CDX-45`** — fired **once in six** (Frédéric Leprince, 1 declined URL: Instagram). 🔴 **Léclapart's
+  shape confirmed by measurement rather than by inference: the producer's site froze in April 2021 and
+  `/actualites/` is empty, so Instagram is the only live producer voice, and both unresolved questions
+  most plausibly live only there.** **Rate now 11 of 38.** 🔴🔴 **A second, separable ToS question is
+  now measured rather than argued:** that site's mentions légales forbids reproduction *"totale ou
+  partielle… par quelque procédé que ce soit"* while its `robots.txt` permits every path fetched.
+  **Counterfactual measured by the agent: honouring it strictly drops the dossier from 79% to ~45%.**
+  **For Akio.**
+- **`CDX-69`** — **383 re-confirmed by six more independent agents; intake still prints `384`. Seven
+  batches unfixed.** All six dossiers print the disavowal.
+- **`CDX-125`** — **name permutation 0/10 on one producer, 0/7 on another; cumulative 0/33.**
+  🔴 **Two new failure modes: it returned *real, unrelated businesses*** (a graphic designer at
+  `alexmoreau.fr`, an architecture practice at `bernardmoreau.fr`) **that a careless probe would have
+  written up as the producer**; and **it cannot generate a domain that expands an initial into a first
+  name** (`H. Goutorbe` → `champagne-henri-goutorbe.com`).
+  ✅ **`CDX-134`'s email-domain route also failed twice** (a `wanadoo.fr` address; and a producer whose
+  mentions légales carries **another producer's domain**, `www.domainephilippeviet.fr`, via
+  agency-template bleed on a WordPress multisite). ✅ **What worked: institutional outbound links, the
+  HVE annuaire's site column, `schema.org` address ↔ RNE siège convergence, and the producer's own PDF
+  fiche.**
+- **`CDX-138`** — **two more certifications dated *after* their menu vintages**: H. Goutorbe HVE
+  **2024-07-01** (9–12 years after), Crété Chamberlin HVE **2023-06-02** (10 years after the 2013,
+  4 after the 2019). **Neither may be attached to those bottles.** ⚠️ Also: `est_bio: False` in RNE is
+  a **weak** negative — usable only with a live positive control on the same endpoint, and Agence Bio
+  was **DNS-dead** for one producer, so scope and dates were unretrieved, not absent.
+- **`CDX-140`** — reproduced on the **producer's own fiche boilerplate across *cuvées*, not only
+  across vintages**; on a `.gouv.fr` slug (`CDX-158`); and inverted, as **staleness masquerading as
+  contradiction** — a producer's `lutte raisonnée depuis plus de 15 ans` against BIVB's "more than 20
+  years", where the producer's page is **byte-identical to its 2021-12-02 capture**. ⚠️ **Also: a Wix
+  site's `schema.org` metadata disagreed with its own rendered page** (two different phone numbers).
+- **`CDX-146`** — **three further instances in one batch** (see `CDX-150`).
+- **`CDX-87`** — live, unresolved, and now measured: canonical holds **only** `Bernard Moreau et Fils`
+  while the menu carries a `Bourgogne` blanc from **each** Moreau. 🔴 **`Moreau` alone must never
+  become an alias or normalisation key** — 5 registered `Moreau` entities in 21190, 6 more in the BIVB
+  directory, and `Moreau-Courtin` inside canonical's Marie-Courtin prose.
+- **`CDX-98`** — reproduced: the HVE CSV fails `utf-8` at **byte 43**; explicit `latin-1` +
+  `csv.DictReader` yields 25,329 rows. **Never grep it.**
+- **`CDX-111`** — three new registers where **absence carries no signal**: Biodyvin-style member lists,
+  the BIVB POST search (`CDX-160`), and the NTA manufacturing-licence list, **which begins in 平成26年
+  while the winery in question was licensed ~2011** — a live control (74 山梨 cells) over a register
+  with a **coverage floor**.
+- **`CDX-142` / `CDX-143` / `CDX-126`** — a producer domain returned **HTTP 200 with 11,179 B and 59
+  characters of body text**; another read `- SITE EN COURS DE CRÉATION -` **unchanged from 2022-01-11
+  to today**, with an age gate and a contact form. ⚠️ **A third type of thin voice: not "never spoke"
+  (Brochet) and not "declined" (Léclapart) — the voice has a venue and has said nothing.**
+- **New, Japan-specific, and reusable** (recorded in the dossier's `## Japanese Control Set`):
+  🔴 **`nta.go.jp` splits charset *within* the same host** — the GI 生産基準 is UTF-8 and 告示第18号 is
+  **Shift_JIS**, so host-level decode guessing produces full mojibake and the `CDX-132` failure shape.
+  🔴 **法人番号指定年月日 `平成27年10月5日` is the system's launch date**, stamped on every pre-existing
+  entity — **the Japanese `CDX-137`**. 🔴 **NTA serves the 令和7年 licence workbook as `r01.xlsx`,
+  colliding with 令和元年's `r01.xlsx`** — filename-keyed caching silently drops a year.
+  🔴 **A producer's own `sitemap.xml` (44 URLs, every `lastmod` frozen at 2018-06-11) omitted the two
+  pages carrying this batch's single largest correction** — sitemap-driven enumeration would have
+  missed them; homepage `href` enumeration caught them.
+  🔴 **A Japanese login shell is the COLA support-ID mirror**: HTTP 200, 555 B, a per-request
+  `ssl_tempid` making md5 differ on every fetch for identical content; the discriminator is the body
+  string 「ログインをした後に利用可能です。」
+
 ## Batch 24 — pre-research documentation of `CDX-130` (documentation only)
 
 > **Written 2026-08-08, before the Batch 24 Burguet dossier was researched, on Akio's explicit
@@ -2142,6 +2411,24 @@ faithfully copying the label**, which is the standing caution in action.
 
 ## Last Updated
 
+2026-08-08 — **Batch 25 additions appended** (`CDX-147` … `CDX-160`, with evidence added to
+`CDX-45`, `-69`, `-87`, `-98`, `-111`, `-125`, `-126`, `-134`, `-138`, `-140`, `-142`, `-143`
+and `-146`), under `D-2026-08-08-19`. 🔴🔴 **Batch 25's headline is that the cheapest fix in this
+file is now the best-evidenced one.** `CDX-135`/`CDX-136` were recorded from a single producer;
+this batch reproduced them **exactly** on a second (`CDX-147`) and found the same mechanism on
+**two further fields** on a third, in another country (`CDX-148`) — while `CDX-149` establishes
+that `source_section` **does not exist in canonical at all**, which constrains the fix and, in the
+other direction, is what proved a third producer's rows genuinely absent. 🔴🔴 **The method finding
+is `CDX-152`: the orchestrator's own brief specified an invalid legal test — commune-of-domicile
+for a `Grand Cru` mention, where the cahier des charges keys it to the harvest — and the agent
+refused it before executing. `D-2026-08-08-15` said prove the control is alive; this adds that the
+*instruction* can be the defective thing, and it fails in the same direction: a confident,
+publishable inversion of the truth.** 🔴 **`CDX-151` is the first entry in this file where the
+*menu* is the defective side** — a $340 row printing `Volnay Premier Cru` for a village wine,
+settled from the homologated CDC, while canonical was right and the matcher still returned
+`exact` / `1.0`. **Fourth consecutive batch in which `confidence 1.0` carried no information about
+correctness.** **No new investigation was performed to write this section; `CDX-1` was not
+investigated further, Matcher V2 was not begun and Shape C was not begun.** Earlier:
 2026-08-08 — **Batch 23 additions appended** (`CDX-97` … `CDX-131`, with evidence added to
 `CDX-45`, `-46`, `-86`, `-76`/`-90`, `-43`, `-30`, `-9`, `-41`/`-69`), under `D-2026-08-08-11`.
 🔴🔴 **Batch 23's headline is that four new entries are one defect: the matcher loses a real

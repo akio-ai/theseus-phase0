@@ -48,26 +48,59 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 24 complete — 6 of 6 written, 5 of 6 cleared the bar.** The Research Layer remains
+**Status: Batch 25 complete — 6 of 6 written, 🔴 6 of 6 cleared the bar.** The Research Layer remains
 in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
-established quality standard**, and bottle coverage is informational only. Phase 24 ran Akio's
-selection order unchanged — **① official producer-authored evidence ② former first-party archive
-availability ③ institutional publisher availability ④ profile mixing ⑤ producer completion**, with
-**bottle count permanently ignored** (`D-2026-08-08-04`). Run at **2 concurrent agents**,
-Opus / Medium, in three waves. **No cache existed for any of the six.**
+established quality standard**, and bottle coverage is informational only. Phase 25 ran under
+**`D-2026-08-08-17` — Akio authorised it with Research as the *only* execution priority and deferred
+`CDX-45`, `CDX-135`/`CDX-136` and the Restaurant Beta trigger by name.** Selection order unchanged —
+**① official producer-authored evidence ② former first-party archive availability ③ institutional
+publisher availability ④ profile mixing ⑤ producer completion**, with **bottle count permanently
+ignored** (`D-2026-08-08-04`) and the **archive probe used for ordering only**
+(`D-2026-08-08-14`, confirmed by `D-2026-08-08-18`). Run at **2 concurrent agents**, Opus / Medium,
+in three waves. **No cache existed for any of the six.**
 
 | Producer | Region / profile | Completeness | Confidence | Bar |
 |---|---|---|---|---|
-| **Suenen** | Champagne · Cramant, grower | **86%** | High | ✅ batch best |
-| **A. Margaine** | Champagne · Villers-Marmery, Spécial Club | **84%** | High | ✅ |
-| **David Léclapart** | Champagne · Trépail, biodynamic, **no website at all** | **78%** | Medium-High | ✅ |
-| **Jean-Luc & Éric Burguet** | Gevrey-Chambertin · deselected by Batch 23's probe | **76%** | Medium | ✅ |
-| **Emmanuel Brochet** | Champagne · deselected by Batch 23's probe | **72%** | Medium-Low | ✅ |
-| 🔴 **Marcel Juge** | Cornas · producer's first-party layer never existed | 🔴 **66%** | Medium | 🔴 sub-bar |
+| **Domaine Mie Ikeno** | Japan · Yamanashi/Yatsugatake · **first Japanese producer** | **88%** | High | ✅ batch best |
+| **Domaine Petitot** | Nuits-Saint-Georges · both rows `exact` 1.0 | **87%** | High | ✅ |
+| **H. Goutorbe** | Champagne · Aÿ, Spécial Club | **85%** | High | ✅ |
+| **Frédéric Leprince** | Côte de Beaune · négociant-éleveur | **79%** | Medium-High | ✅ |
+| **Alex Moreau** | Chassagne-Montrachet · **producer voice = 0 URLs** | **72%** | Medium-High | ✅ |
+| **Crété Chamberlin** | Champagne · Moussy · **site live, says nothing** | **71%** | Medium-Low | ✅ |
 
-**Coverage: 653 / 704 bottles (92.8%) across 140 dossiers. Remaining: 42 producers / 51 bottles.**
-🔴 **The binding producer criterion is 140 / 182 = 76.9%** (was 73.6%). ⚠️ **The divergence between
-the two numbers narrowed again to 15.9 points, from 17.5.**
+**Coverage: 665 / 704 bottles (94.5%) across 146 dossiers. Remaining: 36 producers / 39 bottles.**
+🔴 **The binding producer criterion is 146 / 182 = 80.2%** (was 76.9%). ⚠️ **The divergence between
+the two numbers narrowed again to 14.3 points, from 15.9.**
+
+🔴 **Both coverage numbers now exceed 80%.** The Restaurant Beta trigger asks for "Research over
+80%"; the question of *which* number it meant has been open eight batches and **no longer has to be
+answered for the condition to be met.** ⚠️ **Recorded only — Akio deferred the trigger by name in
+`D-2026-08-08-17`, and Beta planning has not been started.**
+
+🔴🔴 **The headline is that the cheapest fix in `CODEX_TASKS.md` stopped being single-sourced.**
+`CDX-135`/`CDX-136` were recorded from A. Margaine alone; **H. Goutorbe reproduces them exactly**
+(`CDX-147`) — two rows in `source_section` `SPÉCIAL CLUB`, printing `Grand Cru Brut` with
+`label: null`, against canonical's `classification: "Grand Cru Brut Special Club"`; **2012 exists
+and was missed, 2015 is genuinely absent, same `match_state`, opposite correct handling.** And
+**Domaine Mie Ikeno shows the same mechanism on two further fields** (`CDX-148`): both its rows have
+matching canonical records, one reachable via `classification` and the other via `subregion`, each
+carrying the printed menu string verbatim. ✅ **`CDX-149` bounds the fix: `source_section` exists on
+0 of 928 canonical records** — and that same measurement is what proved Alex Moreau's rows
+*genuinely* absent rather than missed.
+
+🔴🔴 **The batch's second theme is that a brief written by the orchestrator was itself a defect**
+(`CDX-152`). It instructed an agent to test a `Grand Cru` mention against **the commune of the
+registered siège**; the cahier des charges keys the mention to the **harvest**, and a Moussy house
+bottling grand-cru-sourced fruit as `Grand Cru` is entirely legal. ✅ **The agent refused the test
+before executing it.** 🔴 **Run as written it would have produced "the menu is wrong" — `CDX-132`'s
+inversion reached by reasoning rather than extraction, and therefore invisible to every extraction
+control this workstream has built.** ✅ **`D-2026-08-08-15` now extends from controls to
+instructions: a brief's stated test is evidence like any other.**
+
+🔴 **And for the first time the *menu* is the defective side** (`CDX-151`): a $340 row prints
+`Volnay Premier Cru` for a wine the homologated cahier des charges places at village level, with
+canonical correct and the matcher returning `exact` / `1.0` regardless. **Fourth consecutive batch
+in which `confidence 1.0` carried no information about correctness.**
 
 🔒 **Before Burguet was researched, `CDX-130` was documented only, on Akio's explicit instruction —
 no implementation, no canonical write, no matcher change** (commit `341d825`). **The dossier does
@@ -2730,7 +2763,28 @@ Everything below is **waiting on Akio**, not on execution capacity. See
 
 ## Last Updated
 
-2026-08-08 (updated after **Batch 24** — **6 of 6 written, 5 cleared, 1 sub-bar**. Bottle coverage
+2026-08-08 (updated after **Batch 25** — 🔴 **6 of 6 written, 6 of 6 cleared, the first clean sweep
+of the Closing Mode**. Bottle coverage **94.5%**; 🔴 **binding producer criterion 146 / 182 = 80.2%**;
+remaining **36 producers / 39 bottles**. 🔴 **Both numbers now exceed the Restaurant Beta trigger's
+80%, so the eight-batch question of which number it meant no longer has to be answered for the
+condition to be met — recorded only; Akio deferred the trigger by name.** Adds **`D-2026-08-08-17`**
+(Akio: **Phase 25 authorised with Research as the *only* execution priority; `CDX-45`,
+`CDX-135`/`CDX-136` and the Restaurant Beta trigger deferred by name**), **`-18`** (🔴 **the archive
+probe is confirmed ordering-only on a second independent batch — a producer whose domain postdates
+both menu vintages cleared at 71%, and a producer with 0 recoverable first-party URLs cleared at
+72%**) and **`-19`** (scope and outcome). Filed **`CDX-147` … `CDX-160`**. 🔴🔴 **`CDX-147` and
+`CDX-148` end the single-sourcing of `CDX-135`/`CDX-136`: the pair reproduces exactly on
+H. Goutorbe, and the same mechanism appears on two further fields — `classification` and
+`subregion` — on a producer in another country; `CDX-149` bounds the fix by measuring that
+`source_section` exists on 0 of 928 canonical records.** 🔴🔴 **`CDX-152` is the method finding: a
+brief written here specified an invalid legal test — commune-of-domicile for a `Grand Cru` mention,
+where the law keys it to the harvest — and the agent refused it before executing; run as written it
+would have inverted the truth by reasoning rather than extraction.** 🔴 **`CDX-151` is the first
+entry where the *menu* is the defective side, and `CDX-150` puts a wrong appellation, colour, grape
+and vintage in floor-facing prose under `exact` / `1.0`.** 🔴 **`CDX-45` now stands at 11 of 38, and
+its ToS half is quantified for the first time: honouring one site's reproduction ban strictly drops
+that dossier from 79% to ~45%.** Earlier the same day, after **Batch 24** —
+**6 of 6 written, 5 cleared, 1 sub-bar**. Bottle coverage
 **92.8%**; 🔴 **binding producer criterion 140 / 182 = 76.9%**; remaining **42 producers /
 51 bottles**. 🔒 **`CDX-130` was documented only before Burguet was researched, on Akio's
 instruction — no implementation, no canonical write, no matcher change** (`341d825`). Adds

@@ -13,6 +13,88 @@
 
 ---
 
+## D-2026-08-08-17 — Phase 25 authorised with Research as the **only** execution priority; three open items deferred by name
+
+**Authority:** Akio. **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Phase 25 proceeds immediately. **The remaining Producer Research Layer is the highest
+priority and the only execution priority.** Research is not to be interrupted for policy or
+architecture work. Closing Mode (`D-2026-08-07-01`) continues.
+
+🔴 **Three open items are deferred by name, on the stated ground that none of them blocks Producer
+Research:**
+1. **`CDX-45` and the derived Archive/ToS question** — outstanding nine batches.
+2. **`CDX-135` / `CDX-136`** — the cheapest fix in `CODEX_TASKS.md`.
+3. **The Restaurant Beta trigger** (`project_restaurant_beta_planning_trigger`).
+
+**Standing parameters reaffirmed for the batch:** Opus, Medium, **2 concurrent**, official
+producer-authored evidence, **archive probe for ordering only**, institutional evidence, **no
+canonical changes, no matcher changes, no implementation, commit only, no push.**
+
+⚠️ **Recorded because it is a live consequence, not a proposal:** deferring `CDX-135`/`CDX-136` while
+Research continues means each further batch may add producers to its blast radius. **Batch 25 added
+two** (`CDX-147`, `CDX-148`). **This is the cost of the deferral, and the deferral stands.**
+
+---
+
+## D-2026-08-08-18 — The archive probe is confirmed as ordering-only; a second batch of counter-evidence
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** `D-2026-08-08-14` is confirmed rather than amended. **The probe orders work; it does
+not refuse it**, and Batch 25 supplies the second independent confirmation:
+
+🔴 **Crété Chamberlin's probe does not bracket its vintages at all** — the domain was RDAP-registered
+**2020-12-03**, after both the 2013 and the 2019 on the menu. Under `D-2026-08-08-13` it would have
+been deselected. **The dossier was written and cleared the bar at 71%.**
+🔴 **Alex Moreau's producer voice measured 0 recoverable URLs, with all three permitted
+domain-derivation routes closed.** **It cleared at 72%**, carried by the register, the cahier des
+charges and the "do not say" list — with `Winemaking` at 15% and `Style` at **0%**, unpadded.
+
+✅ **The operative principle is unchanged and now three-times measured: a low probe answers *how
+expensive*, not *whether*.** 🔴 **None of the remaining 36 producers may be written off on probe
+volume.**
+
+⚠️ **Two derived cautions are recorded with it.** ① **A probe must not be run against `/` alone**:
+one producer's root returned HTTP 500 for three years while `/fr` and `/en` served 40 KB, and the
+institutional link pointed at the broken root — while another producer inverts it, with a live root
+and 404 language paths (`CDX-155`). ② **Domain derivation by name permutation is now 0 of 33 and has
+twice returned real, unrelated businesses** that a careless probe would have written up as the
+producer (`CDX-125`).
+
+---
+
+## D-2026-08-08-19 — Batch 25 close-out: `CDX-147` … `CDX-160` appended to `CODEX_TASKS.md`
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Batch 25's fourteen new implementation findings are recorded in
+[`CODEX_TASKS.md`](CODEX_TASKS.md), with evidence added to `CDX-45`, `-69`, `-87`, `-98`, `-111`,
+`-125`, `-126`, `-134`, `-138`, `-140`, `-142`, `-143` and `-146`. 🔴 **No new investigation was
+performed to write that section; `CDX-1` was not investigated further, Matcher V2 was not begun and
+Shape C was not begun. No canonical write, no matcher change, no `REGISTER.md` edit.**
+
+🔴🔴 **The `CDX-135` / `CDX-136` pair is no longer single-sourced.** `CDX-147` reproduces it
+**exactly** on H. Goutorbe — same section shape, same subset containment, same pair of rows
+`unresolved` for opposite reasons — and `CDX-148` finds the same mechanism on **two further fields**
+(`classification` and `subregion`) on a producer in another country. `CDX-149` bounds the fix:
+**`source_section` exists on 0 of 928 canonical records**, so the join can only run menu-side
+`source_section` → canonical `classification` / `subregion` / `name`.
+
+🔴🔴 **`CDX-152` extends `D-2026-08-08-15` from controls to instructions.** The Phase 25 brief for a
+Champagne producer told the agent to test a `Grand Cru` mention against the **commune of the
+registered siège**; the cahier des charges keys the mention to the **harvest**. **Executing the
+instruction as written would have produced "the menu is wrong" — `CDX-132`'s inversion, reached by
+reasoning rather than extraction, and therefore invisible to every extraction control.** The agent
+identified and refused the test before running it. ✅ **A brief's stated test is evidence like any
+other and must be checked against the source text before it is run.**
+
+🔴 **`CDX-151` is the first entry in `CODEX_TASKS.md` where the *menu* is the defective side** — a
+$340 row printing `Volnay Premier Cru` for a wine the homologated cahier des charges places at
+village level, with canonical correct and the matcher returning `exact` / `1.0` regardless.
+
+---
+
 ## D-2026-08-08-16 — Batch 24 close-out: `CDX-132` … `CDX-146` appended to `CODEX_TASKS.md`
 
 **Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
