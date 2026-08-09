@@ -1332,6 +1332,22 @@ M={
     # control and etat, NEVER on NAF. Authenticity closed on the printed SIRET,
     # not RDAP, whose registrant is redacted.
  "clinet":["Clinet"],
+    # Evangile (Chateau L'Evangile): GAP - 0 at all five loci over 928, with
+    # locus PRESENCE measured first (928/928/856/928/928). Written to 88% before
+    # its agent was killed mid-report by the monthly spend limit; the FILE was
+    # complete and self-consistent on disk and was verified by the orchestrator
+    # rather than by the agent. Batch 20/26 precedent holds a third time: a stop
+    # costs the agent's report, not the writing.
+    # 🔴 Same shape as Clinet on the adjacent Pomerol row: the second wine
+    # `Blason de L'Evangile` is ALSO AOC Pomerol, `blason` is absent from all 704
+    # OBP rows and all 928 canonical records (control `lafite` hits 13 / 19), and
+    # the current site has DELETED its dedicated page - the second wine's primary
+    # description survives only in the archive layer. Grand vin vs second NOT
+    # decided; physical-label task raised.
+    # ⚠️ Floor: the associe is DOMAINES BARONS DE ROTHSCHILD (LAFITE) SIREN
+    # 308382928, a DIFFERENT legal person from BARON PHILIPPE DE ROTHSCHILD SA
+    # (459202644). Staff must not say this shares an owner with Mouton.
+ "evangile":["Evangile"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
