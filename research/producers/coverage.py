@@ -1122,6 +1122,20 @@ M={
     # the coverage loss is nonetheless total, because the cause is domain expiry
     # rather than a robots restriction. Different mechanism, different lesson.
  "benoit-dehu":["Benoît Déhu"],
+    # Vincent Bernard: a true GAP, settled mechanically - 0 of 928 at every one
+    # of the five loci (producer / classification / subregion / name / id), with
+    # the near-hits (Bernard Moreau et Fils, Vincent Paindavoine, Domaine Le
+    # Petit Saint Vincent) explicitly ruled out. This key is therefore the RAW
+    # MENU STRING: proposed_canonical_producer is null on this row.
+    # 🔴 SUB-BAR at ~60%, and counted anyway per D-2026-08-04-02. The reason it
+    # is sub-bar is not a search failure: the authenticated house
+    # (SIREN 343868931, Tours-sur-Marne) calls itself vigneron-cooperateur and
+    # publishes exactly three NV premier cru cuvees, while `Grand Cru`,
+    # `Extra Brut`, `Blanc de Noirs`, `millesime` and `2020` appear NOWHERE in
+    # its 39-URL live sitemap or 79-URL Archive history. The house->bottle link
+    # is NOT closed and the dossier declines to assert it in either direction.
+    # The only primary trace of the bottle is TTB COLA 25199001000385.
+ "vincent-bernard":["Vincent Bernard"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
