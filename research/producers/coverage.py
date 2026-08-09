@@ -1379,6 +1379,20 @@ M={
     # from Carneros growers Hudson and Hyde. 27 CFR 4.26(a)(2) independently
     # forbids "Estate bottled". Canonical's "2000 founding" is also wrong (1996).
  "kongsgaard-wine":["Kongsgaard Wine"],
+    # Yannick Alleno & Michel Chapoutier: the two-person producer slot resolves
+    # to a real SEPARATE JOINT VEHICLE - SARL ALLENO & CHAPOUTIER, SIREN
+    # 522668649, created 2010-04-15, NAF 01.21Z, Tain-l'Hermitage - not
+    # Chapoutier's own entity (M CHAPOUTIER, SIREN 435580477, NAF 11.02B) and not
+    # a negoce. Predates the 2022 vintage by 12 years. ⚠️ Sole registered
+    # dirigeant is Michel Chapoutier; Yannick Alleno does NOT appear in
+    # `dirigeants`. The collaboration itself was NOT narrated from press.
+    # 🔴 `Croix de Chabot` is NOT a cadastred lieu-dit: all 26 Saint-Joseph
+    # communes swept (codes resolved via geo.api.gouv.fr, 26/26 fetched, 1,617
+    # distinct lieu-dit names), exact `croix de chabot` = 0; the only `chabot` is
+    # the lieu-dit CHABOT in Tournon-sur-Rhone. Cadastre, TTB (Fanciful Name
+    # column) and the producer's own text converge. The label was NOT called
+    # illegal - CDC XII-2-a governs geographic mentions, not trademark names.
+ "yannick-alleno-michel-chapoutier":["Yannick Alléno & Michel Chapoutier"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
