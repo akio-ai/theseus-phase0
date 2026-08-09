@@ -1260,6 +1260,18 @@ M={
     # (SIREN 449156512, gerante Laetitia Dugat) is registered at the SAME address
     # and could not be ruled out as the commercial channel.
  "claude-dugat":["Claude Dugat"],
+    # Domaine Fourrier: 🔴 SUB-BAR at ~65%, counted per D-2026-08-04-02, and the
+    # absence is proved rather than assumed - the dossier contains ZERO ✅ lines
+    # because no producer-authored layer exists at all. Both plausible domains
+    # are parked squats registered AFTER the vintage (domaine-fourrier.com
+    # 2024-05-19, domainefourrier.com 2021-03-29). Domain guessing now 0-for-42.
+    # 🔴 The crux row is a true canonical GAP and the obvious fix is the
+    # measured-dangerous one: `champeaux` is 0 across all five loci, yet the
+    # full-field scan finds it 3x - ALL THREE in English prose fields of a
+    # DIFFERENT producer (mortet-gevrey-mes-cinq-terroirs-2023). Extending
+    # matching over prose would bind this Fourrier 2018 $1,200 row to a Denis
+    # Mortet 2023 VILLAGE record. Independent new pair confirming CDX-135/-211.
+ "domaine-fourrier":["Domaine Fourrier"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
