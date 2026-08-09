@@ -1189,6 +1189,22 @@ M={
     # Lignier-Michelot on 3 rows; a substring rule collapses 2 producers /
     # 2 communes / 4 rows.
  "michelot":["Michelot"],
+    # Pierre Morey: the domaine/negociant ambiguity RESOLVES on the producer's
+    # own signed layer, but only for this climat. Meursault Perrieres 1er cru is
+    # the ONLY Meursault 1er cru on the Domaine Pierre Morey side (17 domaine vs
+    # 36 Maison Morey-Blanc items); every other Meursault 1er - Charmes,
+    # Genevrieres, Boucheres, Gouttes d'Or, Poruzots - is Morey-Blanc. That
+    # matters because they are different legal persons with different organic
+    # histories: Domaine SIREN 398077834 engaged 1998-07-16, Morey-Blanc SIREN
+    # 384800736 engaged 2010-02-03. BOTH predate the 2022 harvest, so the organic
+    # claim survives the vintage test here - the first producer this batch where
+    # it does. Physical-label task still raised (31 vs 13 rue: `9 rue Comte
+    # Lafon` vs `13 rue Pierre Mouchoux`).
+    # 🔴 The surname trap reproduces at FULL-NAME length: full-string
+    # `pierre morey` over 928 records = 1 hit, 100% false, living in
+    # description_en of a Remi Jobard record as a QUOTATION of the man. The
+    # discriminator is the FIELD, not the token length. GAP, not a miss.
+ "pierre-morey":["Pierre Morey"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
