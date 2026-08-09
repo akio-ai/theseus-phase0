@@ -1173,6 +1173,22 @@ M={
     # Second counter-example after Jean Velut, and a sharper one: correctness of
     # the JOIN and presence of CONTENT are fully independent axes.
  "domaine-francois-raveneau":["Domaine François Raveneau"],
+    # Michelot: identity resolves at BRAND level and NOT at legal-entity level
+    # for the 2016 vintage, and the dossier says so instead of choosing. Seven
+    # Michelot entities exist in commune 21412 (facet proven) plus eight more in
+    # the Cote-d'Or under vine-growing NAF. Dated against 2016: MESTRE MICHELOT
+    # was created 2017-07-26 (AFTER the vintage) and ODILE MESTRE (MICHELOT)'s
+    # vine-growing etablissement closed 2015-12-31 (BEFORE the harvest), leaving
+    # a 19-month registered gap across the 2016 harvest on the grower side that
+    # the registers do not close. DOMAINE CHANTAL MICHELOT could not be
+    # positively excluded. Brand/vinification attributed to SARL MICHELOT
+    # (SIREN 489034413, 31 rue de la Velle); the 2016 GROWER is left unnamed and
+    # a physical-label task raised whose decisive test is the postal number on
+    # the back label: 31 vs 33 rue de la Velle.
+    # 🔴 `Michelot` must never be an alias key - the same menu carries
+    # Lignier-Michelot on 3 rows; a substring rule collapses 2 producers /
+    # 2 communes / 4 rows.
+ "michelot":["Michelot"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
