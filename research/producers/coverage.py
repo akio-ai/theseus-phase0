@@ -1112,6 +1112,16 @@ M={
     # layer IS authenticated (printed siege + phone match SIRENE and the
     # institutional fiche), so the dossier's primary layer is archive-only.
  "dhondt-grellet":["Dhondt-Grellet"],
+    # Benoit Dehu: the producer's only authenticated domain went to registrar
+    # `client hold` on 2026-08-06, three days before the dossier was written, and
+    # does not resolve. Authenticity still closed via two permitted routes (the
+    # Comite Champagne directory link and the contact@ address inside the
+    # Association des Champagnes Biologiques fiche), but route (3) cannot close
+    # because .com redacts the registrant. 🔴 The CDX-45 tally must NOT absorb
+    # this as a "$0, unrestricted siblings" data point: 0 URLs were declined and
+    # the coverage loss is nonetheless total, because the cause is domain expiry
+    # rather than a robots restriction. Different mechanism, different lesson.
+ "benoit-dehu":["Benoît Déhu"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
