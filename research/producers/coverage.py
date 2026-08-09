@@ -1393,6 +1393,24 @@ M={
     # column) and the producer's own text converge. The label was NOT called
     # illegal - CDC XII-2-a governs geographic mentions, not trademark names.
  "yannick-alleno-michel-chapoutier":["Yannick Alléno & Michel Chapoutier"],
+    # Odette: GAP (0 canonical hits across all 29 fields incl. prose; presence
+    # measured first). Both assigned questions settled with NO physical-label
+    # task - the second producer this batch where COLA's Fanciful Name column
+    # did the separating.
+    # ✅ `Reserve` is NOT a category word here: COLA 13337001000345 carries
+    # Fanciful Name = RESERVE, and the SAME BRAND also has a blank-fanciful
+    # Chardonnay (13079001000356), so RESERVE is a DISCRIMINATOR inside this
+    # producer rather than decoration.
+    # 🔴 The Reserve Chardonnay is NOT estate fruit - Odette's 45 acres are Stags
+    # Leap District Bordeaux varieties, while this wine is Hudson Ranch, Los
+    # Carneros. So the producer's own "certified organic" claim, scoped to "our
+    # 45 acres" / "every Odette ESTATE wine", DOES NOT REACH THIS BOTTLE. Largest
+    # must-not-say on the row.
+    # 🔴🔴 CDX-420: `Napa Valley Chardonnay` is byte-identical to the `name` on
+    # kongsgaard-napa-chard - A DIFFERENT PRODUCER. The varietal-token-stripping
+    # heuristic that correctly resolved the Kongsgaard row would MIS-RESOLVE this
+    # one. Byte-identity on `name` must be gated on `producer` agreement.
+ "odette":["Odette"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
