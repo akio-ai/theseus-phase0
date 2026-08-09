@@ -1245,6 +1245,21 @@ M={
     # Arlaud` are two SIRENs (418411518 / 803273424), different NAF, only one in
     # Agence Bio. Recorded to PREVENT a future merge.
  "domaine-arlaud":["Domaine Arlaud"],
+    # Claude Dugat: a THIRD exact/1.0 failure shape - not an empty skeleton and
+    # not another wine's text, but mixed content: 9 supported / 7 unsupported /
+    # 4 CONTRADICTED, with canonical's headline claim contradicted by INAO's own
+    # documents. Canonical says Griotte-Chambertin is "Gevrey's smallest grand
+    # cru (2.7ha)"; across all nine Gevrey grand cru CDCs of the same generation
+    # Griotte is "un peu plus de 2,50 hectares" while MAZOYERES-CHAMBERTIN is
+    # "pres de 2 hectares". Griotte is NOT the smallest and `2.7 ha` appears in
+    # no primary source reached. 🔴 INAO also derives the toponym from Burgundian
+    # « cras » / « criot » = VERY STONY GROUND, not from the sour cherry - which
+    # kills the standard floor patter canonical encodes. Both are must-not-say.
+    # Physical-label task: the CDC permits no lieu-dit or cuvee sub-denomination,
+    # _parts.label is null, the producer publishes nothing, and LA GIBRYOTTE
+    # (SIREN 449156512, gerante Laetitia Dugat) is registered at the SAME address
+    # and could not be ruled out as the commercial channel.
+ "claude-dugat":["Claude Dugat"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
