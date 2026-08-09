@@ -1231,6 +1231,20 @@ M={
     # DIFFERENT registered company in the same commune with a byte-identical
     # classification. Only producer AND vintage AND classification separate them.
  "domaine-hudelot-noellat":["Domaine Hudelot-Noëllat"],
+    # Domaine Arlaud: the two axes came apart in the OPPOSITE direction from the
+    # Raveneau case. The exact/1.0 JOIN is correct (9 identity/classification
+    # fields supported, 0 contradicted, `Les Sentiers` verified against the
+    # HOMOLOGATED CDC decret 2011-1545). But the CONTENT is worse than a
+    # skeleton: 17 fields present / 13 missing including `grapes` and `farming`,
+    # and the only prose fields present - description / description_en - are
+    # MD5 BYTE-IDENTICAL to arlaud-gevrey-chambertin-2023 and describe a Gevrey
+    # village blend of La Justice + Les Seuvrees. The record contradicts its own
+    # classification. Raveneau was "right and empty"; this is "right and carrying
+    # ANOTHER WINE'S TEXT".
+    # C-2 is escalated as a NON-DUPLICATE guard: `Domaine Arlaud` vs `Cyprien
+    # Arlaud` are two SIRENs (418411518 / 803273424), different NAF, only one in
+    # Agence Bio. Recorded to PREVENT a future merge.
+ "domaine-arlaud":["Domaine Arlaud"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
