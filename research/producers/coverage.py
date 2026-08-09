@@ -1163,6 +1163,16 @@ M={
     # SIREN 428188767 (EI, 1999-11-11) closed 2025-07-31, replaced by SIREN
     # 989552989 created 2025-07-22, same gerant. Both SIRETs queried.
  "eric-forest":["Eric Forest"],
+    # Domaine Francois Raveneau: the batch's cleanest exact/1.0 audit - 0 fields
+    # contradicted, 8 supported, 3 semantic drift, 1 unverifiable. The join IS
+    # correct. And the record is still a SKELETON: 15 fields, no description /
+    # tasting / obp_note / terroir / drinking_window and NOT EVEN `grapes`, a
+    # value the Chablis CDC fixes absolutely (Chardonnay B only) and the producer
+    # prints on all 11 cuvees. 🔴 The one field the matcher scored vintage:exact
+    # on (2021) is the ONLY field no primary source could confirm this session.
+    # Second counter-example after Jean Velut, and a sharper one: correctness of
+    # the JOIN and presence of CONTENT are fully independent axes.
+ "domaine-francois-raveneau":["Domaine François Raveneau"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
