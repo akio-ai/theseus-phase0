@@ -963,6 +963,28 @@ M={
     # URLs were declined. Farming/Location/Identity are strong; Winemaking and
     # Style are what the ToS took. See D-2026-08-08-XX (Batch 23 close-out).
  "antica-terra":["Antica Terra"],
+    # Batch 24 -- Closing Mode, eighth batch. Selection order unchanged and set
+    # by Akio: (1) official producer-authored evidence, (2) former first-party
+    # archive availability, (3) institutional publisher availability,
+    # (4) profile mixing, (5) producer completion; bottle count permanently
+    # ignored (D-2026-08-08-04). The two producers Batch 23's probe deselected
+    # -- Emmanuel Brochet and Jean-Luc & Eric Burguet -- were written here on
+    # Akio's explicit approval, and BOTH cleared the bar, which falsifies the
+    # probe's use as a *rejection* instrument (it ranks recoverability, it does
+    # not predict the ceiling). Before Burguet was researched, CDX-130 was
+    # documented only, on instruction: no implementation, no canonical write,
+    # no matcher change. 5 of 6 cleared; Marcel Juge is sub-bar at 66% because
+    # the producer's first-party layer does not exist at all.
+ "emmanuel-brochet":["Emmanuel Brochet"],
+ "jean-luc-et-eric-burguet":["Jean-Luc & Eric Burguet"],
+ "suenen":["Suenen"],
+ "david-leclapart":["David Léclapart"],
+ "a-margaine":["A. Margaine"],
+    # Sub-bar at 66%: the registry closed the identity (SIREN 324296920,
+    # 1982-04-08 -> 2017-12-31, so both menu vintages fall INSIDE the entity's
+    # life) but no producer-authored layer has ever existed, so Farming and
+    # Important Cuvees cap the dossier. Counted, and recorded as sub-bar.
+ "marcel-juge":["Marcel Juge"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
