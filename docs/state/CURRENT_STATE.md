@@ -874,6 +874,26 @@ maximum of 2. See §"Batch 12 notes" below.
 
 ### Completion criteria scorecard — `D-2026-08-06-05`
 
+> 🏁 **RE-MEASURED 2026-08-09 after Batch 27 (the closure batch).** Measured against
+> `obp_intake_normalized_20260804.json` (704 rows) and `research/producers/*.md` (181 files).
+> **Nothing below is carried over from memory.** Decision of record: `D-2026-08-09-05`.
+
+| # | Criterion | State | Measured 2026-08-09 |
+|---|---|---|---|
+| **1** | Every OBP producer has a dossier | ✅ **MET — 100%** | **184 distinct producer keys, 184 covered, 0 uncovered.** 181 dossier FILES: two legitimately cover several keys — `joseph-drouhin` (3) and `charles-dufour` (2) — so 181 + 3 = 184, reconciled mechanically. ⚠️ `charles-dufour` covers **two distinct legal producers** proved NOT to be one house (separate SIRENs, numeroBio, Ecocert certificates and VAT); it is one dossier by editorial choice, so dossier count and producer count legitimately diverge |
+| **2** | Every OBP bottle is linked to a producer | ✅ **MET — 100%** | **704 / 704** rows carry a well-formed producer key; **0** null, **0** malformed. Bottle coverage 678 → **704 / 704 (100.0%)** |
+| **3** | Every producer has a documented confidence level | 🔴 **NOT MET** | Only **50 / 181** carry the strict anchor `^reached_70: (YES\|NO)$`; **5** have no `## Confidence` section at all (`chateau-cos-d-estournel`, `chateau-giscours`, `chateau-haut-brion`, `chateau-latour`, `chateau-margaux`); **131 files fail one of the two checks.** 🔴 **A FORMATTING task, not research** — every dossier states its confidence somewhere, in ≥4 shapes. Measured as failing in Batch 12 and carried since |
+
+🔴 **The honest statement is narrow: the RESEARCH is done and the RECORD-KEEPING is not.**
+The queue is empty and criteria ① and ② are met. **The layer is not complete until ③ is fixed**,
+and ③ should never be described as remaining research.
+
+
+> 🪦 **SUPERSEDED by the 2026-08-09 scorecard above (`D-2026-08-09-05`).** Retained as the
+> historical reading only. Its criterion-1 figure (122/182) and its "182 producers" denominator
+> are both stale: the measured denominator is **184 distinct producer keys**, and all 184 are
+> now covered. Do not quote any number from the table below as current.
+>
 > Measured 2026-08-06 against `obp_intake_normalized_20260804.json` (704 rows) and
 > `research/producers/*.md` (76 files). **Nothing below is carried over from memory.**
 
