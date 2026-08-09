@@ -1411,6 +1411,21 @@ M={
     # heuristic that correctly resolved the Kongsgaard row would MIS-RESOLVE this
     # one. Byte-identity on `name` must be gated on `producer` agreement.
  "odette":["Odette"],
+    # Morgen Long: 🔴 THE ORCHESTRATOR'S OREGON PREMISE WAS FALSE FOR THIS
+    # PRODUCER. It DOES hold its own TTB permit (OR-W-21265, MORGEN LONG WINE
+    # LLC, Newberg), an OLCC winery licence (379187), an Oregon SoS LLC
+    # (108335290, registered 2015-02-03) and 36 TTB COLAs. The Composition
+    # finding - that a US brand without its own permit is invisible to every
+    # register that identifies a producer - remains structurally true but did
+    # NOT apply here; the US stack was near-fully productive.
+    # ✅ Fanciful Name resolved the row, NO physical-label task: `X OMNI
+    # VINEYARD` appears on exactly 2 of 36 COLAs, in different years, never two
+    # in one year. Caveat kept: COLA has no vintage field, so which COLA covers
+    # the 2023 bottle is not claimed.
+    # ⚠️ The 2017 COLAs (5) were filed under LINGUA FRANCA, LLC's premises in
+    # Salem - a custom-crush / alternating-proprietorship start; own plant
+    # registry from 2018.
+ "morgen-long":["Morgen Long"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
