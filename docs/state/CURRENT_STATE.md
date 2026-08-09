@@ -48,7 +48,164 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 25 complete — 6 of 6 written, 🔴 6 of 6 cleared the bar.** The Research Layer remains
+**Status: Batch 26 complete — 10 of 10 written, 9 of 10 cleared the bar.** The Research Layer remains
+in **Closing Mode** (`D-2026-08-07-01`). Phase 26 ran under **`D-2026-08-09-01`: Akio authorised the
+batch with Research completion *overriding every other objective*, explicitly not to be paused for
+CODEX findings, canonical questions, matcher questions, Restaurant Beta, architecture or policy work,
+with engineering findings recorded once and not investigated.** Parameters changed: **4 concurrent
+agents** (was 2), Opus / Medium, and a **continuous execution queue** rather than waves — dispatch
+the next producer the moment one completes. Selection order unchanged; **bottle count permanently
+ignored** (`D-2026-08-08-04`); **a producer is never rejected on probe results**
+(`D-2026-08-08-14`/`-18`). **No cache existed for any of the ten.**
+
+| Producer | Region / profile | Completeness | Confidence | Bar |
+|---|---|---|---|---|
+| **Gatinois** | Champagne · Aÿ · all four layers populated | **88%** | High | ✅ batch best |
+| **Mouzon-Leroux** | Champagne · Verzy · biodynamic, solera | **88%** | High | ✅ batch best |
+| **Jean Velut** | Champagne · Montgueux (Aube) | **88%** | High | ✅ |
+| **Aruga** | Japan · Yamanashi · **勝沼醸造株式会社** | **84%** | High | ✅ |
+| **Château Mars** | Japan · Yamanashi · **本坊酒造株式会社** | **82%** | High | ✅ |
+| **Cédric Bouchard** | Champagne · Côte des Bar · `✅` layer empty | **80%** | High (🏛) | ✅ |
+| **Guilbert Gillet** | Burgundy · Savigny-lès-Beaune · `✅`+`📄` empty | **77%** | Medium-High | ✅ |
+| **Antoine Bouvet** | Champagne · Bisseuil · `✅` layer empty | **76%** | Medium-High | ✅ |
+| **Marie-Noëlle Ledru** | Champagne · Ambonnay · `✅` layer empty | **71%** | Medium-High | ✅ |
+| 🔴 **Composition** | Oregon · Willamette · **invisible to every US register** | 🔴 **41%** | Low-Medium | 🔴 sub-bar |
+
+**Coverage: 678 / 704 bottles (96.3%) across 156 dossiers. Remaining: 26 producers / 26 bottles.**
+🔴 **The binding producer criterion is 156 / 182 = 85.7%** (was 80.2%). ⚠️ **The divergence between
+the two numbers narrowed again to 10.6 points, from 14.3.** ✅ **Dossier count verified against the
+pre-batch tree (`8f81307`): 146 → 156, exactly the ten written.**
+
+⚠️ **The batch was interrupted once by a monthly spend limit, which killed four agents
+simultaneously.** ✅ **The four dossiers already on disk survived intact and were committed; the four
+killed agents were mid-research and had written nothing, so nothing partial was left behind.** The
+limit later cleared and the queue resumed. 🔴 **This is the second spend-limit stop in the
+workstream (after Batch 20) and the Batch 20 lesson held exactly: a stop loses the agents' final
+report, not the writing.**
+
+🔴🔴 **The headline is a reversal: `CDX-135` is no longer the cheapest fix in `CODEX_TASKS.md`**
+(`D-2026-08-09-03`). It is still the best-evidenced — the family now spans **six producers across
+two countries**, and `ledru-grand-cru-2015.classification` is **byte-identical** to the printed menu
+string (verified by `.encode('utf-8')` equality) while the matcher returns `unresolved` / `0.0`.
+🔴 **But two measurements break the cheap framing.** `CDX-203` finds a **fourth locus — the record's
+`id`** — and `CDX-149`'s bound does not transfer, because `source_section` exists on 0 of 928
+records while **`id` exists on all 928**. `CDX-211` is worse: **Guilbert Gillet carries the defect
+and its exact mirror at once** — a false *miss* on one row, and on its sibling a false *join*, where
+canonical's only `Planchots` occurrence sits inside **`winemaking_en`** describing a blended plot of
+a *different* wine. 🔴 **A naive full-text widening would collapse a $420 and a $460 wine into one
+record.** ✅ **Prose fields must be excluded from any matching change.** 🔒 **Recorded only; the
+`D-2026-08-08-17` deferral stands.**
+
+🔴🔴 **The batch's second theme is that a brief written by the orchestrator was defective for the
+second batch running — and rule 12 caught it twice** (`D-2026-08-09-02`). The Phase 26 brief asserted
+as `CDX-165` that the Champagne CDC never enumerates communes. **It was propagated to four agents.
+One invoked the brief's own rule and refused the test, reporting the contradiction** (`CDX-186`);
+two others confirmed `II b)` independently. ⚠️ **And the orchestrator's correction was itself
+over-stated** (`CDX-196`): `II b)` **does** enumerate the 17 grand crus *and* section `IV` **does**
+delegate to the loi du 6 mai 1919 — **the claim is decidable only per-section, and both the original
+and its correction were half-right.** ✅ **In both instances the cost was zero, and in both the
+reason was that an agent declined to execute the instruction it was given.**
+
+🔴🔴 **Third theme: TTB COLA was never as blocked as three batches assumed — but it is not open**
+(`D-2026-08-09-04`). Five findings from four agents completed the query recipe: POST to
+**`publicSearchColasBasicProcess.do?action=search`** with `productOrFancifulName` +
+`productNameSearchType` in `{B,F,E}`, within a **15-year** window (the form body settles the
+years-vs-months dispute). 🔴 **Five distinct silent-failure shapes are now recorded and no negative
+marker discriminates among them** — the worst returns 200, a correct `<title>`, ~39 kB and **none**
+of the four known markers, silently redisplaying the blank form with the product name echoed back
+(two brands' responses differed by 4 bytes). ⚠️ **`Total Matching Records:` alone is also
+insufficient: a wrong field name returns the unfiltered corpus count, `140344`.** 🔴 **And the
+lifting is session/IP-dependent** — `CDX-214` hit a support-ID challenge and `CDX-215` an **F5 Shape
+image CAPTCHA** under the completed recipe, both with the positive control equally blocked, and
+**neither dossier reported absence.**
+
+⚠️ **`CDX-199` / `CDX-197` generalise that failure past COLA, and this is the most portable result of
+the batch.** **Agence Bio opendata returns its entire 137,025-record corpus on an unrecognised
+facet** (`?zzznotafacet=xyz` and `?lieu=…` return the identical count, because `lieu` does not
+exist), while **`recherche-entreprises` with a wrong `code_commune` returns `total_results: 0` with
+no error** — one agent caught itself passing `51009` for Ambonnay, which is `51007`, and discarded
+its own zero. ✅ **A returned count is not proof a filter ran; a zero is not absence until the facet
+is proven real.**
+
+🔴 **Two reusable reference sections written by this workstream were right in their remedy and wrong
+in their stated reason.** `CDX-169`: the Japanese Control Set in `domaine-mie-ikeno.md` records the
+GI「山梨」page as UTF-8 and builds a "mixed encoding" caution on it — **both NTA pages are
+Shift_JIS**, same md5. `CDX-216`: `antica-terra.md` derives Oregon's 90%/95% labelling thresholds
+from 27 CFR § 4.25(b)(1)(iii), but **§ 4.25(b)(1) excludes viticultural areas in its own opening
+words** — the outcome holds, the route is state law via OLCC, not federal incorporation.
+⚠️ **Both were carried forward as infrastructure to later dossiers before being corrected.**
+
+🔴 **The menu is the defective side for the second time** (`CDX-206`, after `CDX-151`): Antoine
+Bouvet's `Bisseuil` row sits under section **`BLANC DE NOIRS`** while the wine is **50% Chardonnay**
+per TTB COLA *and* per canonical — two independent sources agreeing against the printed menu.
+✅ **The inverse was also adjudicated correctly**: Guilbert Gillet's `Les Planchots du Nord` prints
+**no rank**, and three 🏛 sources agree it is a village-level lieu-dit — the CDC's `IV.-2° b)` lists
+exactly **22** premier cru climats without it, INAO's produit page independently says "22
+lieux-dits", and the cadastre confirms the lieu-dit exists. **The decisive clause is `XII.-2°`,
+which sets a labelling rule for climat names on wines from *other* parcels.** `CDX-131`-shaped, not
+`CDX-151`-shaped.
+
+⚠️ **`confidence` carried no information about correctness for the fifth batch running, and for the
+first time the failure was measured as a class.** `CDX-167`: of 704 OBP rows, **89 score
+`exact`/`1.0`, 88 join to canonical, and 40 of those 88 (45.5%) carry no `description` at all** —
+including `chave-hermitage-*`, `drc-rsv-*`, `yquem-*`. **`exact`/`1.0` reports a join, not content.**
+🔴 **And the defect reached below 1.0**: `CDX-179` is an `alias`/0.9 row where the matcher picked the
+**right** record and the record's grapes, dosage and lees ageing all belonged to **three other
+cuvées of the same producer**. ✅ **Jean Velut is the counter-example that keeps this honest** — the
+first `alias`/0.9 row this batch to survive field-by-field verification intact.
+
+🔴 **Composition is the sub-bar dossier, and its cause is structural rather than a search failure.**
+A US wine brand can be **invisible to every register that identifies a producer**: zero from the TTB
+permittee list (18,054 permits), OLCC (22,417 licences), Oregon SoS (1,570,523 rows), both AVA
+winegrower associations and INSEE-RNE — **each with a live positive control.** US registers key on
+**legal entity and premises, never on brand**, and brand→entity resolves only through COLA (CAPTCHA)
+and USPTO (401). 🔴 **It holds no TTB permit, so the wine was made on someone else's bonded
+premises.** ✅ **This adds a fourth term to `D-2026-08-08-12`'s predictor: did a voice speak × is it
+recoverable × is recovery permitted × *can the voice be tied to the producer at all*.**
+⚠️ **What keeps `Identity`, `History` and `Style` empty is the official-sources-only rule** — every
+identity claim, including the founders' names, existed **only** in magazines, importers and
+retailers, and was refused as fact rather than admitted with a hedge. **Nothing was padded.**
+
+🔴 **`CDX-45` fired twice in ten, and the two firings priced out oppositely.** **Château Mars**
+(`CDX-173`): the institutional outbound link — the only permitted derivation route — pointed at a
+path the site's own `robots.txt` disallows; declined, **cost measured at zero**, because the same
+winery's prose sits outside the `Disallow`. **Antoine Bouvet**: Instagram is the producer's sole
+declared channel and its `robots.txt` disallows ClaudeBot outright; declined, **cost total** — it
+was the only route to both open questions. 🔴 **Three priced data points now exist** (Leprince
+79%→~45%, Château Mars zero, Bouvet total) **and they differ on one variable: whether an
+unrestricted sibling path exists. Rate now 13 of 48. Akio's ruling remains the highest-value open
+item.**
+
+⚠️ **Two canonical assertions were refuted against the register, both floor-facing.** `CDX-205`:
+canonical says Antoine Bouvet farms *"without seeking organic certification"* while Agence Bio and
+`est_bio` both record **Ecocert `FR-BIO-01` since 2020-11-11**. Guilbert Gillet: canonical tags
+**`Biodynamic`** with zero register support, and the real organic registration carries
+`datePremierEngagement` **2024-07-13, state `C2`** — **two years after the 2022 vintage on the
+list**, so neither word can be said of these bottles. 🔴 **`CDX-189` is the sharper form: a canonical
+record describes a cuvée that has never existed** (`mouzon-leroux-l-assemblage-2015`, zero hits
+across the live site, 371 archived URLs, Demeter, the Club fiche and COLA; the real wine is
+`Les Fervins`).
+
+**Filed `CDX-161` … `CDX-220`.** ⚠️ **`CDX-165` must be retracted *as half-right*, per
+`D-2026-08-09-02`.** Other findings worth carrying: `CDX-187` — **Club Trésors de Champagne
+membership is time-varying** (Mouzon-Leroux was member #24 from 2014 to **2018-05-23**, absent
+today), so checking only the live roster *or* only the archive each yields a confident wrong answer,
+which bears directly on the **17 unexamined `special club` records**; `CDX-183` — the Champagne
+CDC's cru communes are **pre-2016 names INSEE no longer recognises**, but `geo.api.gouv.fr` carries
+the mapping (`51030` → `anciensCodes ["51064","51347"]`), so the zero was a query defect, not a data
+absence; `CDX-185` — **authenticating a Champagne site by the SIREN in its mentions légales fails**,
+because the printed number is the **CIVC's** (narrowed by `CDX-196`: read *whose* number it is);
+`CDX-193` — a COLA **homonym trap**, where `%TEMOIGNAGE%` returns exactly one approval that is **not
+this wine** and only `Grape Varietal(s)` separates them; `CDX-210` — the **BIVB endpoint used by
+earlier dossiers is dead**, returning the homepage 200 for every query including its own previously
+live control; `CDX-220` — **a URL recorded as working in a prior dossier is not a durable route**
+(Batch 23's INTEGRITY export now 404s on four dates).
+
+---
+
+### Batch 25 (superseded by the above)
+
+**Status: 6 of 6 written, 🔴 6 of 6 cleared the bar.** The Research Layer remains
 in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
 established quality standard**, and bottle coverage is informational only. Phase 25 ran under
 **`D-2026-08-08-17` — Akio authorised it with Research as the *only* execution priority and deferred

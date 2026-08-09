@@ -12,7 +12,94 @@
 
 ---
 
-## 0. ✅ Batch 25 — 6 of 6 written, 🔴 **6 of 6 cleared**. The first clean sweep of the Closing Mode; the cheapest fix in `CODEX_TASKS.md` stops being single-sourced, and a brief written here was itself a defect.
+## 0. ✅ Batch 26 — 10 of 10 written, **9 of 10 cleared**. The largest batch of the workstream; `CDX-135` stops being cheap, and a brief written here was defective for the second batch running.
+
+**The tenth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run under
+**`D-2026-08-09-01`: Research completion overrides every other objective**, not to be paused for
+CODEX findings, canonical or matcher questions, Restaurant Beta, architecture or policy work.
+**Parameters changed: 4 concurrent agents (was 2), Opus / Medium, continuous execution queue rather
+than waves.** Selection order unchanged; **bottle count permanently ignored** (`D-2026-08-08-04`);
+**never reject a producer on probe results** (`D-2026-08-08-14`/`-18`). **No cache existed for any
+of the ten.**
+
+Coverage **665 → 678 / 704 (94.5% → 96.3%)** across **156 dossiers**. Remaining: **26 producers /
+26 bottles**. 🔴 **Binding producer criterion: 156 / 182 = 85.7%** (was 80.2%). **Divergence now
+10.6 pt, down from 14.3.** ✅ Dossier count verified against the pre-batch tree: 146 → 156.
+
+✅ **Cleared: 9.** Gatinois 88% · Mouzon-Leroux 88% · Jean Velut 88% · Aruga 84% · Château Mars 82% ·
+Cédric Bouchard 80% · Guilbert Gillet 77% · Antoine Bouvet 76% · Marie-Noëlle Ledru 71%.
+🔴 **Sub-bar: 1.** Composition 41% — **absence proved positively at every US register with a live
+control on each; nothing padded.**
+⚠️ **Batch 25 predicted ~4 of 6 and warned the remaining pool was weighted toward producers who
+publish nothing. The pool assessment was right again — four of the ten had an empty `✅` layer, and
+all four cleared — and the prediction was wrong for the fourth batch running.**
+
+⚠️ **Interrupted once by a monthly spend limit, which killed four agents at once.** The four
+dossiers already on disk survived and were committed; the four killed agents had written nothing.
+**The Batch 20 lesson held exactly: a stop loses the agents' final report, not the writing.**
+
+### 🔴 The findings that should shape Phase 27
+
+🔴🔴 **① `CDX-135` is no longer the cheapest fix in `CODEX_TASKS.md`, and Phase 27 must stop
+describing it that way** (`D-2026-08-09-03`). It is still the best-evidenced — **six producers,
+two countries**, and `ledru-grand-cru-2015.classification` is **byte-identical** to the printed menu
+string while the matcher returns `unresolved` / `0.0`. **But `CDX-203` finds a fourth locus, the
+record's `id`, and `CDX-149`'s cheap bound does not transfer** — `source_section` is on 0 of 928
+records, `id` is on **all 928**. **And `CDX-211` shows one producer carrying the defect and its exact
+mirror at once**: a false *miss* on one row, a false *join* on its sibling, where canonical's only
+`Planchots` occurrence sits inside `winemaking_en` describing a different wine. 🔴 **The naive
+full-text widening would merge a $420 and a $460 wine. Prose fields must be excluded.** 🔒 Deferral
+stands.
+
+🔴🔴 **② Check a brief's own stated tests against the source text before running them — this is now
+twice-measured, and both instances were the orchestrator's own** (`D-2026-08-09-02`). `CDX-186`:
+the Phase 26 brief asserted the Champagne CDC never enumerates communes; it does, in `II b)`. One
+agent refused the test and reported the contradiction, which is the correct outcome. ⚠️ **`CDX-196`:
+the correction was itself over-stated — `II b)` enumerates *and* section `IV` delegates to the loi du
+6 mai 1919, so the claim is decidable only per-section.** **`CDX-165` must be retracted as
+half-right, not as false.**
+
+🔴🔴 **③ Run the COLA positive control every single session, and never generalise a lifting**
+(`D-2026-08-09-04`). The recipe is complete and correct — `?action=search`,
+`productOrFancifulName` + `productNameSearchType` in `{B,F,E}`, ≤15-year window — **and it is not
+sufficient**: `CDX-214` hit a support-ID challenge and `CDX-215` an **F5 Shape image CAPTCHA** under
+it, controls equally blocked, neither reporting absence. **Five silent-failure shapes, no negative
+marker discriminating among them.**
+
+⚠️ **④ Prove every facet you filter on is real, on every host** (`CDX-199`, `CDX-197`). Agence Bio
+returns its **entire 137,025-record corpus** on an unrecognised facet; `recherche-entreprises`
+returns a clean `total_results: 0` on a wrong `code_commune`; COLA returns the unfiltered `140344`
+on a wrong field name. **A count is not proof a filter ran; a zero is not absence until the facet is
+proven to exist.** This is the most portable result of the batch.
+
+🔴 **⑤ Re-verify reusable reference sections this workstream wrote.** Two were right in their remedy
+and wrong in their stated reason, and both had already been carried forward into later dossiers:
+`CDX-169` (the Japanese Control Set's encoding claim — both NTA pages are Shift_JIS) and `CDX-216`
+(`antica-terra.md`'s federal route to Oregon's 90/95 thresholds — the route is state law via OLCC).
+
+⚠️ **⑥ `CDX-45` fired twice in ten and priced out oppositely** — Château Mars **zero** (an
+unrestricted sibling path existed), Antoine Bouvet **total** (Instagram was the only channel).
+**Three priced data points now exist and they differ on exactly one variable. Rate 13 of 48.**
+
+### Phase 27 recommendation
+
+🔴 **`CDX-45` and its derived Archive/ToS question remain the highest-value open ruling — now ten
+batches outstanding, and the three priced instances suggest the ruling could be narrowed rather than
+answered in full: the cost is zero whenever an unrestricted sibling path exists.**
+Next: ① **stop calling `CDX-135` cheap**; if it is ever implemented, exclude prose fields and treat
+`id` as a locus ② **run the COLA control every session** ③ **prove facets before trusting counts or
+zeros** ④ re-verify the two corrected reference sections before reusing them ⑤ **the 17 unexamined
+`special club` records now also need a membership *window*, not a roster check** (`CDX-187`).
+
+**Remaining: 26 producers / 26 bottles.** ⚠️ **Expect ~7 of 10 at this batch's rate.** The remaining
+pool is weighted toward producers with no first-party layer, which four of this batch's ten had —
+**and all four cleared, carried by register and statute.** ⚠️ **The one sub-bar dossier was the one
+producer that no register could tie to a legal entity at all; that is the profile to watch, not
+producer size or fame.**
+
+---
+
+## 0a. ✅ Batch 25 — 6 of 6 written, 🔴 **6 of 6 cleared**. The first clean sweep of the Closing Mode; the cheapest fix in `CODEX_TASKS.md` stops being single-sourced, and a brief written here was itself a defect.
 
 **The ninth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run under
 **`D-2026-08-08-17`: Akio authorised Phase 25 with Research as the only execution priority, and

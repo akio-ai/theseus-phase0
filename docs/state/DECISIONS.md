@@ -13,6 +13,124 @@
 
 ---
 
+## D-2026-08-09-01 — Phase 26 authorised: Research overrides every other objective; continuous queue at 4 concurrent
+
+**Authority:** Akio. **Date:** 2026-08-09. **Status:** in force.
+
+**Decision.** Phase 26 proceeds on ten named candidates. **Research completion now overrides every
+other objective.** Research is explicitly not to be paused for **CODEX findings, canonical
+questions, matcher questions, Restaurant Beta, architecture work or policy work** — engineering
+findings are **recorded once and not investigated**.
+
+**Parameters changed from Phase 25:** Opus / Medium, **maximum concurrency 4** (was 2), and a
+**continuous execution queue** — as each producer completes, verify, commit if a checkpoint is
+reached, and dispatch the next immediately. **Do not wait for wave completion.** Checkpoints every
+6 completed producers (verify + commit dossiers) and every 12 (refresh coverage and all three state
+documents).
+
+**Reaffirmed:** ordering only — ① official producer-authored evidence ② former first-party archive
+③ institutional evidence ④ profile mixing. **A producer is never rejected because of probe results.**
+**Bottle count remains permanently ignored** (`D-2026-08-08-04`). **Sub-bar dossiers are valid
+completed work.** Canonical read-only, `REGISTER.md` untouched, matcher untouched, implementation
+forbidden, Akio's Insight empty, **commit only, no push.**
+
+**Verification narrowed by instruction:** dossier structure, headings, `reached_70`, confidence,
+Akio's Insight, canonical untouched, REGISTER untouched. **No repository-wide verification.**
+
+---
+
+## D-2026-08-09-02 — A brief written by the orchestrator was defective for the second batch running, and rule 12 caught it twice
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-09. **Status:** in force.
+
+**Decision.** `D-2026-08-08-15` — extended from controls to instructions by `CDX-152` — is
+**confirmed and strengthened**, on the strength of a second, independent instance produced by the
+orchestrator itself.
+
+🔴 **The Phase 26 shared brief asserted, as `CDX-165`, that "the Champagne CDC never enumerates
+communes; it delegates to art. 17 of the loi du 6 mai 1919."** It was propagated to four agents.
+🔴 **One agent invoked the brief's own rule 12, refused to run the test, and reported the
+contradiction** (`CDX-186`); a second later confirmed the finding independently by reading `II b)`
+in two INAO PDFs; a third confirmed it a third time.
+
+⚠️ **And the orchestrator's *correction* was itself over-stated** (`CDX-196`). The CDC **does**
+enumerate the 17 grand cru communes in `II b)` — so `CDX-165` is wrong there — **and** section `IV`
+**does** delegate the production area to the 1919 law — so `CDX-165` is right there.
+🔴 **The claim is decidable only per-section. The original and its correction were each half-right,
+and `CODEX_TASKS.md` must record it that way rather than as a clean retraction.**
+
+✅ **The operative rule, now twice-measured: a brief's stated test is evidence like any other, and an
+agent that refuses a test and reports the contradiction has produced the correct outcome, not a
+failure.** ⚠️ **The measured cost of both instances was zero, and in both cases the reason it was
+zero is that an agent declined to execute the instruction it was given.**
+
+---
+
+## D-2026-08-09-03 — `CDX-135` is no longer cheap to fix: the naive implementation would merge two wines
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-09. **Status:** in force.
+
+**Decision.** The standing description of `CDX-135` as *"the cheapest fix in `CODEX_TASKS.md`"* is
+**withdrawn.** It remains the best-evidenced defect in the register; it is no longer the cheapest.
+🔒 **Nothing was implemented, and the deferral in `D-2026-08-08-17` stands** — this records what a
+future implementer must know, not a change of plan.
+
+🔴 **Two Batch 26 measurements break the cheap framing.**
+
+**①** `CDX-203` — **a fourth locus, and the bound does not transfer.** `CDX-149` made the fix cheap by
+measuring `source_section` on **0 of 928** canonical records, which confined the join to
+menu-side → canonical. **`bouvet-monts-de-la-vallee-2022` carries the menu's cuvée string only in
+its `id` slug, and `id` exists on all 928 records.** Loci are now `classification`, `subregion`,
+`name`, `id`.
+
+**②** `CDX-211` — **one producer carries the defect and its exact mirror simultaneously.** Guilbert
+Gillet's `label: null` row is the familiar false **miss** (canonical `subregion` byte-identical to
+the menu string), while its sibling row is a false **join**: canonical's only `Planchots`
+occurrence sits inside **`winemaking_en`**, naming one of three blended plots of a *different* wine.
+🔴 **A naive full-text widening to fix the first row would collapse the $420 and the $460 wine into
+one record.** ✅ **Prose fields must be excluded from any matching change.**
+
+⚠️ **Blast-radius note, continuing `D-2026-08-08-17`'s accounting: the family now spans six
+producers across two countries** (A. Margaine, H. Goutorbe, Mie Ikeno, Château Mars, Ledru, Guilbert
+Gillet), and `ledru-grand-cru-2015.classification` is **byte-identical** to the printed menu string —
+verified by `.encode('utf-8')` equality — while the matcher returns `unresolved` / `0.0`.
+
+---
+
+## D-2026-08-09-04 — TTB COLA is not permanently blocked, but the lifting is session-scoped; the recipe is necessary and not sufficient
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-09. **Status:** in force.
+
+**Decision.** **Three batches of "COLA is blocked" were partly an artefact of how it was queried**,
+and the corrected query is recorded below. 🔴 **But it does not follow that COLA is open.**
+
+✅ **The completed recipe** (`CDX-164` → `-182` → `-188` → `-200` → `-208`, five findings from four
+agents): POST to **`publicSearchColasBasicProcess.do?action=search`** with
+**`searchCriteria.productOrFancifulName`** + **`searchCriteria.productNameSearchType`** in
+**`{B, F, E}`**, and a date window **within 15 years** — the form body states the limit as **years**,
+settling an intra-batch dispute against the "15 months" reading.
+
+🔴 **Five distinct silent-failure shapes are now recorded, and no negative marker discriminates
+among them.** The worst is `CDX-200`/`-208`: **without `?action=search` the server returns HTTP 200,
+a correct `<title>`, ~39 kB, no support ID, no "Please enter at least one search criterion", no
+errorbox and no `Total Matching Records:` — silently redisplaying the blank form with the submitted
+product name echoed back**, so two different brands' responses differed by 4 bytes.
+⚠️ **`Total Matching Records:` alone is also insufficient**: a wrong field name returns the
+**unfiltered** corpus count (`140344`), exactly as Agence Bio returns its entire 137,025-record
+corpus on an unrecognised facet (`CDX-199`).
+
+🔴 **The lifting is session/IP-dependent, not permanent.** `CDX-214` — the `BOLLINGER` positive
+control returned `Your support ID is:` under the completed recipe. `CDX-215` — COLA served an
+**F5 Shape image CAPTCHA** on both GET and the full POST across two fresh cookie jars, with the
+control equally blocked. **Neither was bypassed, and neither dossier reported absence.**
+
+✅ **Operative rule: run the positive control on every single COLA session, prefer a live control
+(`BOLLINGER`; `CHAMPAGNE` is dead, 0 hits), sanity-check the magnitude of any count, and report no
+absence when the control fails** (`CDX-111`). ⚠️ **New precondition for `CDX-86`: an approved COLA
+can carry zero label images.**
+
+---
+
 ## D-2026-08-08-17 — Phase 25 authorised with Research as the **only** execution priority; three open items deferred by name
 
 **Authority:** Akio. **Date:** 2026-08-08. **Status:** in force.
