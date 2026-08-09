@@ -1102,6 +1102,16 @@ M={
     # !! Criterion 1 caveat: this is 1 dossier covering 2 distinct legal
     # producers, so dossier count and producer-key count diverge by one here.
  "charles-dufour":["Charles Dufour","Charles Dufour / Françoise Martinot"],
+    # Dhondt-Grellet: the institutional outbound link — permitted authenticity
+    # route (1) — pointed at a HIJACKED domain. vignerons-independants-champagne
+    # still publishes dhondt-grellet.com; RDAP shows it re-registered 2018-02-04
+    # at GMO/Onamae (Japan), now serving a Japanese real-estate leaseback site.
+    # Archive CDX shows three tenants on one domain with zero captures across
+    # the 2017-2018 drop window. Route (1) is necessary and NOT sufficient: it
+    # must be conjoined with a registration-date check. The 2012-2016 archive
+    # layer IS authenticated (printed siege + phone match SIRENE and the
+    # institutional fiche), so the dossier's primary layer is archive-only.
+ "dhondt-grellet":["Dhondt-Grellet"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
