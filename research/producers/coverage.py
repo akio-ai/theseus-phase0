@@ -1150,6 +1150,19 @@ M={
     # entities in 21190 and 7 BIVB Moreau fiches ruled out on NAF + commune.
     # 🔴 `Moreau` must never be used as an alias or normalisation key.
  "bernard-moreau-et-fils":["Bernard Moreau et Fils"],
+    # Eric Forest: a GAP, proved 7 ways (0 at every locus over 928), and the row
+    # cannot be tied to any wine the producer makes. He publishes 8 cuvees and
+    # NONE is a Bourgogne Blanc; `Bourgogne Blanc` is 0 across 7 channels
+    # including a 2023-01 Archive capture inside the vintage period. That zero is
+    # validated the way a facet must be: the SAME ODG page prints `Bourgogne
+    # Blanc` for two OTHER producers, so the vocabulary exists and the absence is
+    # real. Physical-label task raised; no cuvee inferred. Counted per
+    # D-2026-08-04-02 - the dossier lets staff speak to the row without lying,
+    # and its top must-not-say is precisely that the wine cannot be identified.
+    # !! The 2023 vintage was made by a legal entity that no longer exists:
+    # SIREN 428188767 (EI, 1999-11-11) closed 2025-07-31, replaced by SIREN
+    # 989552989 created 2025-07-22, same gerant. Both SIRETs queried.
+ "eric-forest":["Eric Forest"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
