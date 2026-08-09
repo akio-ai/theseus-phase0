@@ -1,0 +1,104 @@
+{
+  "_comment": [
+    "Transcription of research/canonical_conflicts/REGISTER.md (2026-08-04, 2nd ed.) into",
+    "a form the V1 adapter can consume. TRANSCRIPTION, NOT ADJUDICATION — no entry here",
+    "merges, renames or resolves anything. The register's own instruction stands: do not",
+    "pick a side automatically. Every entry below either flags a record or withholds its",
+    "prose; none rewrites it.",
+    "",
+    "Why a hand-written file: there is no machine-readable link anywhere from a dossier's",
+    "prose contradiction to a canonical record id. The dossiers cite canonical ids inside",
+    "'## Canonical Conflict' both when disputing a record AND when confirming one, so a",
+    "backtick scan of that section marks 335 of 928 records — it is measuring citation,",
+    "not contradiction. Rather than infer contradiction from prose, only what a human has",
+    "already adjudicated in REGISTER.md is encoded, and the gap is reported as a blocker.",
+    "",
+    "withhold_prose: the register asserts this record is shown against the wrong entity.",
+    "  The front end hides its free text (description / tasting / terroir / winemaking /",
+    "  obp_note) and says why. It does not substitute research prose in its place.",
+    "flag_only: identity is under review but no customer-facing claim is asserted wrong.",
+    "  The front end shows a notice and keeps the text."
+  ],
+  "source": "research/canonical_conflicts/REGISTER.md",
+  "source_revision": "2026-08-04 (2nd edition), 20 registered conflicts",
+  "entries": [
+    {
+      "id": "P-1",
+      "action": "withhold_prose",
+      "confidence": "High",
+      "producers": ["Domaine Leroy", "Maison Leroy"],
+      "obp_row_hint": "Leroy 2009 Fixin",
+      "claim": "intake assigned the OBP Fixin row to producer:domaine-leroy as `exact`, but the Fixin cuvée exists only under producer:maison-leroy. One bottle is attached to the wrong legal entity.",
+      "notice_ja": "この生産者は同名の別法人が canonical 上に 2 件あり、どちらの記述かが未確定です（登録簿 P-1）。確定するまで説明文を表示しません。",
+      "notice_en": "Two distinct legal entities share this name in the canonical database, and which one this record describes is unsettled (register P-1). The description is withheld until it is."
+    },
+    {
+      "id": "P-2",
+      "action": "flag_only",
+      "confidence": "High",
+      "producers": ["Famille Mousse", "Mousse Fils", "Famille Moussé", "Moussé Famille"],
+      "claim": "one producer split across two canonical entities; three OBP bottles read as unresolved although the cuvée exists on the other side.",
+      "notice_ja": "canonical 上でこの生産者が 2 実体に分かれています（登録簿 P-2）。表示中の記述は片方の実体のものです。",
+      "notice_en": "This producer is split across two canonical entities (register P-2). The text shown belongs to one of them."
+    },
+    {
+      "id": "P-3",
+      "action": "flag_only",
+      "confidence": "High",
+      "producers": ["Agrapart & Fils", "Pascal Agrapart"],
+      "claim": "same cuvées distributed across two entities by vintage.",
+      "notice_ja": "canonical 上でこの生産者が 2 実体に分かれています（登録簿 P-3）。",
+      "notice_en": "This producer is split across two canonical entities (register P-3)."
+    },
+    {
+      "id": "P-4",
+      "action": "flag_only",
+      "confidence": "Medium-High",
+      "producers": ["Geoffroy", "René Geoffroy"],
+      "claim": "complementary line-ups suggest the same producer was ingested twice.",
+      "notice_ja": "canonical 上でこの生産者が 2 実体に分かれている疑いがあります（登録簿 P-4）。",
+      "notice_en": "This producer may be split across two canonical entities (register P-4)."
+    },
+    {
+      "id": "C-1",
+      "action": "flag_only",
+      "confidence": "High",
+      "producers": ["Egly-Ouriet"],
+      "claim": "word-order and accent variance across six records; one OBP bottle stuck at candidate.",
+      "notice_ja": "この生産者のキュヴェ表記に揺れがあり、照合が確定していません（登録簿 C-1）。",
+      "notice_en": "Cuvée spellings for this producer vary across records and the match is not settled (register C-1)."
+    },
+    {
+      "id": "V-1",
+      "action": "flag_only",
+      "confidence": "High",
+      "producers": ["Krug"],
+      "claim": "Grande Cuvée édition 162-173ème are modelled as vintages; three OBP bottles unresolved.",
+      "notice_ja": "Grande Cuvée の édition 番号がヴィンテージとして格納されており、層がずれています（登録簿 V-1）。",
+      "notice_en": "Grande Cuvée édition numbers are stored as vintages, so the tier is misaligned (register V-1)."
+    },
+    {
+      "id": "V-3",
+      "action": "flag_only",
+      "confidence": "High",
+      "producers": ["Dom Pérignon"],
+      "claim": "P2 / P3 / Œnothèque modelled as vintages, two records missing a year; three OBP bottles unresolved.",
+      "notice_ja": "Plénitude（P2/P3）が層としてではなくヴィンテージとして格納されています（登録簿 V-3）。",
+      "notice_en": "Plénitude releases (P2/P3) are stored as vintages rather than as a release tier (register V-3)."
+    },
+    {
+      "id": "V-4",
+      "action": "flag_only",
+      "confidence": "High",
+      "producers": ["Jérôme Prévost", "Prévost"],
+      "claim": "LC21 / LC23 lot codes modelled as vintages; four of five OBP bottles unresolved.",
+      "notice_ja": "ロット記号（LC21/LC23）がヴィンテージとして格納されています（登録簿 V-4）。",
+      "notice_en": "Lot codes (LC21/LC23) are stored as vintages (register V-4)."
+    }
+  ],
+  "not_encoded": [
+    "P-5 P-6 (Medium, register states no customer-facing harm)",
+    "P-7 Chave / Chave Selections — register states the separation is CORRECT and merging is forbidden; nothing to flag",
+    "C-2 C-3 C-4 C-5 S-1..S-4 V-2 — schema/encoding issues with no asserted misassignment of a shown record"
+  ]
+}
