@@ -985,6 +985,84 @@ M={
     # life) but no producer-authored layer has ever existed, so Farming and
     # Important Cuvees cap the dossier. Counted, and recorded as sub-bar.
  "marcel-juge":["Marcel Juge"],
+    # ---- Batch 25 (2026-08-08). Ninth batch of Research Layer Closing Mode.
+    # Akio approved Phase 25 with Research as the ONLY execution priority and
+    # CDX-45 / CDX-135-136 / Restaurant Beta all explicitly deferred. Selection
+    # order unchanged: (1) producer-authored evidence, (2) former first-party
+    # archive availability, (3) institutional publisher availability,
+    # (4) profile mixing, (5) producer completion; bottle count ignored
+    # (D-2026-08-08-04). Archive probe used for ORDERING ONLY (D-2026-08-08-14).
+    # 6 of 6 cleared the bar -- the first clean sweep of the Closing Mode.
+    #
+    # H. Goutorbe: CDX-135/CDX-136 reproduced on a SECOND producer. Menu prints
+    # 'Grand Cru Brut' in section SPECIAL CLUB with label=null; canonical's
+    # classification 'Grand Cru Brut Special Club' contains it as a subset. 2012
+    # EXISTS and was missed; 2015 is genuinely absent -- same match_state,
+    # opposite correct handling. Club Tresors names 'Champagne Henri Goutorbe a
+    # Ay' among the 20 Clubmen of the 2012 Special Club. CDX-129 at its sharpest:
+    # the eponymous entity HENRI GOUTORBE (SIREN 780358420) closed 2009-02-01,
+    # three years BEFORE the 2012 harvest; the maker is CHAMPAGNE GOUTORBE PERE
+    # ET FILS. Canonical's grapes 80/20 contradicted by three independent layers
+    # (all 70/30). Diacritic trap: the CDC spells the commune 'Ay'; searching
+    # 'Ay-with-trema' returns 0 and inverts the truth (sibling of CDX-132).
+ "h-goutorbe":["H. Goutorbe"],
+    # Domaine Mie Ikeno: first JAPANESE producer in this workstream; the dossier
+    # carries a reusable France->Japan control set (NTA licence list, GI Yamanashi
+    # notification, the fruit-wine labelling standard, houjin-bangou, organic JAS,
+    # prefectural union) for Aruga / Chateau Mars. BOTH rows exist in canonical and
+    # both were dropped -- Chardonnay matches on classification, Merlot on
+    # subregion, both verbatim menu strings; neither row is genuinely absent.
+    # Canonical's "never exported" is FALSE and would print on a New York wine
+    # list: the producer publishes /restaurantinfo listing 9 NY restaurants
+    # (2024-12-01), Paris 2026-04, MoMA 2026-07. Merlot record's prose is
+    # byte-identical to the Chardonnay's (CDX-146). Winemaker's name misspelled in
+    # obp_note. Archive bracketed the vintage exactly: the 2020 product pages
+    # survive at ~47 KB with TECHNICAL NOTES; the live equivalents are 525-555 B
+    # login shells.
+ "domaine-mie-ikeno":["Domaine Mie Ikeno"],
+    # Alex Moreau: CDX-87 live -- canonical holds ONLY 'Bernard Moreau et Fils',
+    # and the menu carries a Bourgogne blanc from EACH Moreau. Register kept them
+    # separate without asserting kinship: SIREN 420075160 (01.21Z, active, NO
+    # enseigne) vs 443328042 (46.34Z, enseigne BERNARD MOREAU ET FILS, closed
+    # 2023-05-02 = BEFORE the 2023 harvest, CDX-129), same gerant, same two
+    # addresses in the same order. Producer voice = 0 URLs; all three permitted
+    # domain-derivation routes closed; name permutation 0/10 and twice returned
+    # real unrelated businesses. CDX-135 ruled out by measurement: canonical has
+    # NO source_section field at all (0/928). Cleared at 72% on the "do not say"
+    # list, with Winemaking 15% / Style 0% unpadded.
+ "alex-moreau":["Alex Moreau"],
+    # Domaine Petitot: selected BECAUSE both rows matched exact 1.0. Verdict --
+    # the match is correct and the content underneath is wrong (clean CDX-146):
+    # the 2022 record carries the 2020 vintage's prose byte-identical, the two
+    # records disagree on classification for one wine, aging contradicts the
+    # producer on both numbers, and the siege is CORGOLOIN not Nuits-Saint-Georges.
+    # Wine proved to be Nuits-Saint-Georges "Les Poisets", 0.97 ha, VILLAGE, not
+    # premier cru. New trap: the root URL 500s (Laravel) while /fr and /en serve
+    # 40 KB -- and the BIVB fiche links the broken root. Never call a site dead
+    # from / alone.
+ "domaine-petitot":["Domaine Petitot"],
+    # Crete Chamberlin: the only producer of the batch absent from canonical
+    # entirely; verified across ALL fields (chamberlin/quintile/eclipsis = 0), so
+    # both unresolved/0.0 are CORRECT matcher output and no fix is owed. A THIRD
+    # type of thin voice -- not Brochet (never spoke), not Leclapart (declined):
+    # the site is live with an age gate and a contact form and has read
+    # '- SITE EN COURS DE CREATION -' unchanged from 2022-01-11 to today.
+    # Probe does NOT bracket the vintages (domain registered 2020-12-03, after
+    # both) and the dossier cleared anyway -- D-2026-08-08-14 holding for a
+    # second time. HVE 2023-06-02 attaches to NEITHER bottle.
+ "crete-chamberlin":["Crété Chamberlin"],
+    # Frederic Leprince: the second exact-1.0 pair, and the more serious one.
+    # leprince-garenne-2022's prose is about Volnay, Pinot Noir and 2020 on a 2022
+    # WHITE Puligny record -- wrong on all four axes. And the menu's 'Volnay
+    # Premier Cru' is WRONG while canonical's 'Volnay Village' is right: the
+    # homologated CDC's 28 premier cru climats include neither lieu-dit the
+    # producer names. He is a negociant-eleveur (46.34Z; no 01.21Z Leprince exists
+    # in Burgundy), and the EI that held both harvests closed 2023-01-01.
+    # 1 declined URL (Instagram) and the cost is measurable: the site froze in
+    # April 2021, so it is the only live producer voice -- Leclapart's shape,
+    # proven by measurement. ToS-vs-quotation counterfactual measured: honouring
+    # the reproduction ban strictly drops the dossier 79% -> ~45%. FOR AKIO.
+ "frederic-leprince":["Frédéric Leprince"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
