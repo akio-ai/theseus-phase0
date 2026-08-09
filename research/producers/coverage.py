@@ -1302,6 +1302,21 @@ M={
     # describing their village blend. All 5 cross-producer hits are PROSE, zero
     # in name/id/classification/producer - the field decomposition is decisive.
  "domaine-marc-roy":["Domaine Marc Roy"],
+    # Domaine Robert Groffier: JOIN clean (all 5 loci converge on one record,
+    # zero competing candidates, real vintage "2017", 31 fields incl. grapes),
+    # CONTENT mixed 9 supported / 9 unsupported / 3 contradicted - and the
+    # pattern is STRUCTURED: everything deducible from the AOC decree is right,
+    # almost everything producer-specific is unsourced. `subregion:
+    # Chambolle-Musigny` is contradicted - registered siege and producer both
+    # say MOREY-SAINT-DENIS.
+    # 🔴 The row is UNSEPARABLE and the failure is on the MENU side: the producer
+    # lists TWO wines both called `Bonnes-Mares Grand Cru` (regular 300 bottles;
+    # Prestige « Les Terres Blanches » 1-2 pieces, separate keys in the site's
+    # own data), while the homologated CDC (decret 2011-1685) MANDATES `grand
+    # cru` on the label at XII.2 and provides NO sub-denominations at II. The
+    # printed string is the legal minimum and carries zero cuvee information.
+    # Price does not discriminate. Physical-label task raised.
+ "domaine-robert-groffier":["Domaine Robert Groffier"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
