@@ -12,7 +12,125 @@
 
 ---
 
-## 0. ✅ Batch 23 — 6 of 6 written, **5 of 6 cleared**. The best rate of the Closing Mode; the archive probe becomes a selection instrument and the predictor gains a third term.
+## 0. ✅ Batch 24 — 6 of 6 written, **5 of 6 cleared**. The two producers the probe had refused both cleared, and every control this workstream relies on failed at least once.
+
+**The eighth batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run on
+Akio's Phase 24 selection order — ① official producer-authored evidence ② former first-party archive
+availability ③ institutional publisher availability ④ profile mixing ⑤ producer completion — with
+**bottle count permanently ignored** (`D-2026-08-08-04`). **2 concurrent agents, Opus / Medium,
+three waves. No cache existed for any of the six.**
+
+Coverage **641 → 653 / 704 (91.1% → 92.8%)** across **140 dossiers**. Remaining: **42 producers /
+51 bottles**. 🔴 **Binding producer criterion: 140 / 182 = 76.9%** (was 73.6%). **Divergence between
+the two numbers is now 15.9 pt, down from 17.5.**
+
+✅ **Cleared: 5.** Suenen 86% / High · A. Margaine 84% / High · David Léclapart 78% / Medium-High ·
+Jean-Luc & Éric Burguet 76% / Medium · Emmanuel Brochet 72% / Medium-Low.
+🔴 **Sub-bar: 1.** Marcel Juge 66% / Medium — **and, unlike Antica Terra, nothing was declined:
+the producer's first-party layer has never existed at all.**
+
+🔒 **Before Burguet was researched, `CDX-130` was documented only, on Akio's explicit instruction —
+no implementation, no canonical write, no matcher change** (commit `341d825`; see the Batch 24
+pre-research section of [`CODEX_TASKS.md`](CODEX_TASKS.md)). **The dossier was written on
+independently gathered evidence and does not assert that `Alain Burguet` and
+`Jean-Luc & Éric Burguet` are the same bottler.**
+
+### 🔴 The findings that should shape Phase 25
+
+🔴🔴 **① The archive probe ranks work; it does not refuse work** (`D-2026-08-08-14`, narrowing
+`D-2026-08-08-13`). Batch 23 deselected exactly two producers, both at **3 recoverable first-party
+URLs**, and predicted they could not be reached. **Both cleared: Brochet 72%, Burguet 76%.** Brochet
+did it on 🏛 CDC + registry with `Winemaking` and `Style` at **5% each**; Burguet on the registry
+seam plus 🏢 BIVB. 🔴 **The probe measures the recoverability of the producer's *voice*; it does not
+measure the *ceiling*, because the registry, INAO and institutional layers are largely uncorrelated
+with it.** ⚠️ **And one of the two losing measurements was simply wrong** — Burguet's site exists at
+`domainealainburguet.**fr**` (38 URLs, six live cuvée pages); Batch 23 measured the `.com`, a 2025
+Gandi parking page (`CDX-134`). ✅ **The route that found it generalises: the 🏢 BIVB fiche's
+archived body prints `contact@domainealainburguet.fr` — read directories for *email domains*, not
+only for outbound links.** 🔴 **Consequence for the remaining 42: none may be written off on probe
+volume. A low probe answers *how expensive*, not *whether*.**
+
+🔴🔴 **② Every control this workstream relies on failed at least once, and three failed in the
+direction that yields a confident wrong answer** (`D-2026-08-08-15`). **PDF extraction injects
+whitespace into hyphens** — searching a cahier des charges for `Villers-aux-Nœuds` returns **0**
+because the text reads `Villers -aux-Nœuds`, and stopping there produces 🔴 **"the menu's
+`Premier Cru` is wrong", the exact inverse of the truth. Two agents hit it on the same document, and
+a self-rolled extractor separately returned 0 hits for the word `Champagne` itself on a CID-font
+PDF** (`CDX-132`). **COLA md5 comparison is not a discriminator** — the interstitial embeds a
+per-request support ID, so identical challenges necessarily differ; the test is the body string
+`Your support ID is:` (`CDX-133`, which corrects a finding made earlier in the same batch).
+**Agence Bio returns 0 on the siège SIRET and 1 on the établissement SIRET** (`CDX-137`), **and a
+control taken with `departement=` cannot support an absence found with `siret=`**. **`LEFLAIVE` is
+dead as an HVE control.** **An institutional 404 came back at 229,988 B against a valid page's
+228,633 B** — neither status nor size discriminates (`CDX-139`). ✅ **`CDX-111` said do not report
+absence when the control fails; this batch adds: first prove the control is alive, using the query's
+own parameters.**
+
+🔴🔴 **③ `label = null` has a third meaning, and it is the cheapest fix in `CODEX_TASKS.md`**
+(`CDX-135` / `CDX-136`). A. Margaine's two rows print `Premier Cru Brut` with `label: null` in the
+section `SPÉCIAL CLUB` — 🔴 **the cuvée name is not missing, it was promoted into `source_section`**,
+and canonical's `classification` for the matching record reads **`"Premier Cru Brut Special Club"`**,
+containing the menu string as a subset. **The matcher reads neither field.** 🔴 **Worse, the two
+rows in that one section are `unresolved` for *opposite* reasons: `margaine-special-club-2014`
+exists in canonical and was missed (`CDX-130`'s shape, recurring), while 2018 is genuinely absent.
+Any bulk pass keyed on `match_state` would create a duplicate and a wrongly-new record from the same
+two rows.** **Blast radius: 17 unexamined `special club` records.** ✅ 🏢 **Club Trésors de
+Champagne names A. Margaine directly** — *"22 Clubmen ont tiré le millésime « Spécial Club » 2014"* —
+so the 2014 row's existence is settled from an institutional primary source.
+
+🔴 **④ `CDX-45` fired once in six, and in its most total form yet.** **David Léclapart has no
+website** (12 candidate domains, 0 URLs; the contact is an ISP address), and 🏢 Biodyvin lists
+**Instagram and Facebook as the official contact** — declined, taking with them `L'Artiste`'s cépage,
+both cuvées' printed dosage wording and the 2012/2015 harvest accounts. 🔴 **This is the Ulysse
+Collin shape by a new route: not a restrictive ToS on a rich site, but a producer whose entire voice
+lives on platforms the rules decline.** Marcel Juge lost 2–3 URLs to a `ClaudeBot / Disallow: /`,
+and **their absence is the direct cause of an unresolved `label=null` reading.** 🔴 **Rate now
+10 of 32; Akio's ruling remains the single highest-value one open.**
+
+⚠️ **⑤ Certification needs a fourth axis: the institution itself changes** (`CDX-138`). Léclapart is
+📄 Demeter-listed 2016-04-14 → 2020-12-04, then **joins Biodyvin in 2021** — a producer-level
+boolean is wrong in every year. 🔴 **And the institutions rewrite their own history**: an ACB fiche's
+`First certified organic harvest` moved `2001` → `2000`, and 🏢 BIVB's Burguet entry went `en bio`
+→ `lutte raisonnée` → neither. ✅ **The inversion is the useful part — the archived institutional
+fiche *diff* is itself primary evidence for `Farming`.** ⚠️ **Two attached traps: Biodyvin's
+archived member lists carry no names after 2018 (positive controls return 0), and Demeter France has
+no `CDX-114`-style product list, so Batch 23's colour-settling route does not generalise.**
+
+🔴 **⑥ Two canonical-write hazards that no matching fix would catch.** **A menu "vintage" may be a
+base year** — Suenen's own fiche reads `Vin de base 2015 associé à des vins de réserve de 2013 et
+2014`, so `C+C 2015` is legally **non-vintage**, and writing `2015` would fix a false fact
+(`CDX-144`; A. Margaine carries three meanings of `2018` at once). **And canonical prose can cite
+another producer's cuvée** — `juge-cornas-2015` gives its vineyard as 「シュマン・ドゥ・シャン」in
+Japanese and `"Chaillot"` in English, and `Chaillot` is **Thierry Allemand's** cuvée inside the same
+file (`CDX-146`).
+
+⚠️ **⑦ Marcel Juge is the batch's only sub-bar dossier, and the register closed the identity that
+the wine trade has not.** 🏛 `MARCEL JUGE` (EI, SIREN `324296920`, Cornas) ran **1982-04-08 →
+2017-12-31**, so **both menu vintages fall inside the entity's life** — the "wine made after the
+domaine dissolved" reading is false on the register. ⚠️ **But registered existence is not
+cultivation**; no successor or négoce entity exists; and **who bottled the 2014/2015 is unretrieved,
+not unregistered** (COLA challenged). 🔴 **`Farming` 55% and `Important Cuvées` 60% are the ceiling,
+both from the same cause, and nothing was padded to hide it.**
+
+### Phase 25 recommendation
+
+🔴 **The one Akio ruling that has now been outstanding for eight batches — `CDX-45` and its derived
+Archive question — is still the highest-value open item, and Batch 24 made it sharper rather than
+easier**: the declined layer was a producer's *only* voice for the first time on a producer who has
+no website at all. Next: ① **stop using probe volume as a refusal** (`D-2026-08-08-14`) ② put
+`D-2026-08-08-15`'s control discipline in every brief ③ read directories for **email domains** and
+settle the **TLD** before any probe verdict ④ for any section-shaped menu (`SPÉCIAL CLUB` and
+anything like it), check canonical's `classification` before calling a row unresolved.
+**Candidates, all 1–2 bottles and bottle count irrelevant:** H. Goutorbe · Guilbert Gillet ·
+Frédéric Leprince · Alex Moreau · Domaine Petitot · Crété Chamberlin · Antoine Bouvet ·
+Domaine Mie Ikeno.
+⚠️ **Expect ~4 of 6.** Batch 23 warned against carrying 5-of-6 forward and Batch 24 delivered 5 of 6
+anyway — but **both batches' clears came with a widening gap between the top and bottom dossier
+(86% vs 66% here), and the remaining pool is weighted toward producers who publish nothing.**
+
+---
+
+## 0b. ✅ Batch 23 — 6 of 6 written, **5 of 6 cleared**. The best rate of the Closing Mode; the archive probe becomes a selection instrument and the predictor gains a third term.
 
 **The seventh batch under Research Layer Closing Mode** (`D-2026-08-07-01`, unchanged), run on
 Akio's Phase 23 selection order — ① official producer-authored evidence ② former first-party archive

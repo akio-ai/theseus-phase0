@@ -13,6 +13,78 @@
 
 ---
 
+## D-2026-08-08-16 — Batch 24 close-out: `CDX-132` … `CDX-146` appended to `CODEX_TASKS.md`
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+
+**Decision.** Batch 24's fifteen new implementation findings are recorded in
+[`CODEX_TASKS.md`](CODEX_TASKS.md) with evidence added to `CDX-45`, `-46`, `-62`, `-69`, `-103`,
+`-105`, `-123`, `-125`, `-129`, `-130` and `-141`. 🔴 **No new investigation was performed to write
+that section; `CDX-1` was not investigated further, Matcher V2 was not begun and Shape C was not
+begun.**
+
+🔴 **Two of the fifteen are P0/P1 with the answer already in hand.** `CDX-136` is `CDX-130`
+recurring on A. Margaine — `margaine-special-club-2014` exists in canonical and is reported absent.
+`CDX-135` names the fix for both: **the matcher reads neither `source_section` nor canonical's
+`classification`**, and the missing cuvée name is sitting in the section header.
+
+---
+
+## D-2026-08-08-15 — A control is not a control until it is taken **with the query's own parameters** and proven to return
+
+**Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.
+**Supersedes nothing; extends** `CDX-111` and `D-2026-08-08-10`.
+
+**Decision.** Every negative result must be accompanied by a positive control that ① uses **the same
+endpoint and the same parameter names** as the failing query, and ② is **verified to return rows in
+this session**. A control that differs in either respect may not be used to support an absence
+claim, and the absence must be written as *not retrieved*.
+
+**Why — six independent failures, all measured in one batch, and three of them produce a confident
+wrong answer rather than a gap.**
+
+| Control that failed | How it failed | What it would have produced |
+|---|---|---|
+| PDF full-text search for a commune name | extraction injects whitespace into hyphens (`Villers -aux-Nœuds`); a CID-font PDF returned 0 hits for `Champagne` itself | 🔴 **"the menu's `Premier Cru` is wrong"** — the exact inverse of the truth, twice |
+| COLA md5 comparison | per-request `support ID` guarantees differing md5s on identical challenges | 🔴 **"the search ran and found nothing"** |
+| Agence Bio absence on one SIRET | siège returns 0, établissement returns 1 | 🔴 **"not certified"** |
+| Agence Bio control taken with `departement=` while querying `siret=` | the 0 read as absence | 🔴 **"not certified"** |
+| HVE positive control `LEFLAIVE` | returns 0 rows; it is simply dead | any HVE absence in the batch |
+| institutional 404 | body **229,988 B** against a valid page's **228,633 B** | 🔴 **"the member list is empty"** |
+
+✅ **Live replacements recorded: `pdftotext -layout` + an in-document control word; the COLA body
+string `Your support ID is:`; every SIRET the register lists; `SAS T.P.A.` for HVE; and
+`sitemap_index.xml` rather than a guessed institutional path.**
+
+---
+
+## D-2026-08-08-14 — The Internet Archive probe **ranks work; it does not refuse work**. `D-2026-08-08-13` is narrowed
+
+**Authority:** Execution (within the standing Research scope), pending Akio's confirmation.
+**Date:** 2026-08-08. **Status:** in force. **Narrows** `D-2026-08-08-13`.
+
+**Decision.** The CDX probe stays as step 0 of selection and its numbers stay in the dossier header.
+🔴 **But a low probe score may no longer be used to conclude that a producer cannot be written.**
+The probe measures **the recoverability of the producer's own voice**; it does not measure the
+**dossier ceiling**, because the 🏛 registry, 🏛 INAO and 🏢 institutional layers are largely
+uncorrelated with it.
+
+**Why.** `D-2026-08-08-13` deselected exactly two producers, both at **3 recoverable first-party
+URLs**. Akio approved both for Batch 24. 🔴 **Both cleared the bar: Emmanuel Brochet 72%,
+Jean-Luc & Éric Burguet 76%** — Brochet on 🏛 CDC + registry with `Winemaking` and `Style` at **5%
+each**, Burguet on the registry seam plus 🏢 BIVB. **The probe was a correct ordering and an
+incorrect prediction.**
+
+⚠️ **A second, independent reason to narrow it: one of the two losing measurements was simply
+wrong.** Burguet's site does exist, at `domainealainburguet.**fr**` (38 URLs, six live cuvée pages);
+Batch 23 measured the `.com`, which is a 2025 Gandi parking page. **A probe verdict is provisional
+until the TLD question is settled from an institutional body, not from the name** (`CDX-134`).
+
+🔴 **Consequence for the remaining 42 producers: none may be written off on probe volume.** The
+question a low probe answers is *how expensive*, not *whether*.
+
+---
+
 ## D-2026-08-08-13 — The Internet Archive probe is promoted from a research step to a **selection instrument**, and it decided both of Batch 23's paired slots
 
 **Authority:** Execution (within the standing Research scope). **Date:** 2026-08-08. **Status:** in force.

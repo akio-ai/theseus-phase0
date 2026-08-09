@@ -48,13 +48,87 @@ with modified icon assets in the working tree.
 
 ## Active workstream — Producer Research Layer
 
-**Status: Batch 23 complete — 6 of 6 written, 5 of 6 cleared the bar. The best rate of the Closing
-Mode.** The Research Layer remains in **Closing Mode** (`D-2026-08-07-01`): the objective is
-**minimising unfinished producers at the established quality standard**, and bottle coverage is
-informational only. Phase 23 ran Akio's selection order — **① official producer-authored evidence
-② former first-party archive availability ③ institutional publisher availability ④ profile mixing
-⑤ producer completion**, with **bottle count permanently ignored** (`D-2026-08-08-04`). Run at
-**2 concurrent agents**, Opus / Medium, in three waves. **No cache existed for any of the six.**
+**Status: Batch 24 complete — 6 of 6 written, 5 of 6 cleared the bar.** The Research Layer remains
+in **Closing Mode** (`D-2026-08-07-01`): the objective is **minimising unfinished producers at the
+established quality standard**, and bottle coverage is informational only. Phase 24 ran Akio's
+selection order unchanged — **① official producer-authored evidence ② former first-party archive
+availability ③ institutional publisher availability ④ profile mixing ⑤ producer completion**, with
+**bottle count permanently ignored** (`D-2026-08-08-04`). Run at **2 concurrent agents**,
+Opus / Medium, in three waves. **No cache existed for any of the six.**
+
+| Producer | Region / profile | Completeness | Confidence | Bar |
+|---|---|---|---|---|
+| **Suenen** | Champagne · Cramant, grower | **86%** | High | ✅ batch best |
+| **A. Margaine** | Champagne · Villers-Marmery, Spécial Club | **84%** | High | ✅ |
+| **David Léclapart** | Champagne · Trépail, biodynamic, **no website at all** | **78%** | Medium-High | ✅ |
+| **Jean-Luc & Éric Burguet** | Gevrey-Chambertin · deselected by Batch 23's probe | **76%** | Medium | ✅ |
+| **Emmanuel Brochet** | Champagne · deselected by Batch 23's probe | **72%** | Medium-Low | ✅ |
+| 🔴 **Marcel Juge** | Cornas · producer's first-party layer never existed | 🔴 **66%** | Medium | 🔴 sub-bar |
+
+**Coverage: 653 / 704 bottles (92.8%) across 140 dossiers. Remaining: 42 producers / 51 bottles.**
+🔴 **The binding producer criterion is 140 / 182 = 76.9%** (was 73.6%). ⚠️ **The divergence between
+the two numbers narrowed again to 15.9 points, from 17.5.**
+
+🔒 **Before Burguet was researched, `CDX-130` was documented only, on Akio's explicit instruction —
+no implementation, no canonical write, no matcher change** (commit `341d825`). **The dossier does
+not assert that `Alain Burguet` and `Jean-Luc & Éric Burguet` are the same bottler; the central
+question of whether the 2005/2006 Clos-de-Bèze is a domaine or a négoce bottling remains `❓`.**
+
+🔴🔴 **The headline is that Batch 23's probe verdict was overturned by the cleanest possible test**
+(`D-2026-08-08-14`, narrowing `D-2026-08-08-13`). The probe had deselected exactly two producers,
+both at **3 recoverable first-party URLs**, and predicted they could not be reached. Akio approved
+both for Batch 24 and **both cleared** — Brochet at 72% on 🏛 CDC + registry with `Winemaking` and
+`Style` at **5% each**, Burguet at 76% on the registry seam plus 🏢 BIVB. 🔴 **The probe measures
+the recoverability of the producer's *voice*, not the dossier *ceiling*; the registry, INAO and
+institutional layers are largely uncorrelated with it. It may order work; it may not refuse work.**
+⚠️ **One of the two losing measurements was also simply wrong**: Burguet's site exists at
+`domainealainburguet.**fr**` (38 URLs, six live cuvée pages) — Batch 23 measured the `.com`, a 2025
+Gandi parking page — and it was found because 🏢 BIVB's archived fiche prints
+`contact@domainealainburguet.fr` (`CDX-134`). ✅ **Read directories for email domains, not only for
+outbound links, and settle the TLD before treating a probe as a verdict.**
+
+🔴🔴 **The batch's second theme is that every control this workstream relies on failed at least
+once, three of them in the direction that yields a confident wrong answer** (`D-2026-08-08-15`).
+**PDF extraction injects whitespace into hyphens** — a cahier des charges search for
+`Villers-aux-Nœuds` returns 0 because the text reads `Villers -aux-Nœuds`, and stopping there
+produces 🔴 **"the menu's `Premier Cru` is wrong", the exact inverse of the truth** (`CDX-132`; two
+agents hit it independently, and a self-rolled extractor separately returned 0 hits for the word
+`Champagne` on a CID-font PDF). **COLA md5 comparison is not a discriminator** — the interstitial
+embeds a per-request support ID, so identical challenges necessarily differ (`CDX-133`, correcting a
+finding made earlier in the same batch). **Agence Bio returns 0 on the siège SIRET and 1 on the
+établissement SIRET** (`CDX-137`). **An institutional 404 came back at 229,988 B against a valid
+page's 228,633 B** (`CDX-139`). ✅ **`CDX-111` said do not report absence when the control fails;
+this batch adds: first prove the control is alive, using the query's own parameters.**
+
+🔴🔴 **`label = null` gained a third meaning, and it is the cheapest fix in `CODEX_TASKS.md`.**
+A. Margaine's two rows print `Premier Cru Brut` with `label: null` inside the section
+`SPÉCIAL CLUB` — 🔴 **the cuvée name was promoted into `source_section`**, and canonical's
+`classification` reads `"Premier Cru Brut Special Club"`, containing the menu string as a subset.
+**The matcher reads neither field** (`CDX-135`). 🔴 **And the two rows in that section are
+`unresolved` for opposite reasons — 2014 exists in canonical and was missed (`CDX-130`'s shape
+recurring, filed `CDX-136`), 2018 is genuinely absent — so a bulk pass keyed on `match_state` would
+create a duplicate and a wrongly-new record from the same two rows. 17 `special club` records are
+unexamined.** ✅ 🏢 **Club Trésors de Champagne names A. Margaine directly** —
+*"22 Clubmen ont tiré le millésime « Spécial Club » 2014"*.
+
+🔴 **`CDX-45` fired once in six, in its most total form yet: David Léclapart has no website** (12
+candidate domains, 0 URLs; the contact is an ISP address) **and 🏢 Biodyvin lists Instagram and
+Facebook as the official contact** — declined, taking `L'Artiste`'s cépage, both cuvées' printed
+dosage wording and the 2012/2015 harvest accounts with them. 🔴 **The Ulysse Collin shape by a new
+route: not a restrictive ToS on a rich site, but a producer whose entire voice lives on platforms
+the rules decline. Rate now 10 of 32; Akio's ruling remains the highest-value open item.**
+
+⚠️ **Marcel Juge is the sub-bar dossier, and the register closed an identity the trade has not.**
+🏛 `MARCEL JUGE` (EI, SIREN `324296920`, Cornas) ran **1982-04-08 → 2017-12-31**, so **both menu
+vintages fall inside the entity's life** — the "wine made after the domaine dissolved" reading is
+false on the register. ⚠️ **But registered existence is not cultivation**, no successor or négoce
+entity exists, and who bottled the 2014/2015 is **unretrieved, not unregistered** (COLA challenged).
+🔴 **`Farming` 55% and `Important Cuvées` 60% are the ceiling, both from one cause, and nothing was
+padded to conceal it.**
+
+---
+
+### Batch 23 (superseded by the above; retained for the probe record)
 
 | Producer | Region / profile | Completeness | Confidence | Bar |
 |---|---|---|---|---|
@@ -71,6 +145,8 @@ the two numbers narrowed again to 17.5 points, from 19.0.**
 
 🔴 **Unwritten and carried forward: Emmanuel Brochet and Jean-Luc & Éric Burguet** — both by probe
 (`D-2026-08-08-13`), **not** by any failure or budget stop.
+> ✅ **Resolved in Batch 24: both were written and both cleared the bar (72% and 76%), which is what
+> narrowed `D-2026-08-08-13` into `D-2026-08-08-14`. Read the Batch 24 section above first.**
 
 🔴🔴 **The Internet Archive probe was promoted from a research step to a selection instrument, and
 it decided both of Akio's paired slots by margins that were not close** (`D-2026-08-08-13`).
@@ -2654,9 +2730,24 @@ Everything below is **waiting on Akio**, not on execution capacity. See
 
 ## Last Updated
 
-2026-08-08 (updated after **Batch 23** — **6 of 6 written, 5 cleared, 1 sub-bar**, the best rate of
-the Closing Mode. Bottle coverage **91.1%**; 🔴 **binding producer criterion 134 / 182 = 73.6%**;
-remaining **48 producers / 63 bottles**. Adds `D-2026-08-08-11` (scope and outcome), **`-12`**
+2026-08-08 (updated after **Batch 24** — **6 of 6 written, 5 cleared, 1 sub-bar**. Bottle coverage
+**92.8%**; 🔴 **binding producer criterion 140 / 182 = 76.9%**; remaining **42 producers /
+51 bottles**. 🔒 **`CDX-130` was documented only before Burguet was researched, on Akio's
+instruction — no implementation, no canonical write, no matcher change** (`341d825`). Adds
+**`D-2026-08-08-14`** (🔴🔴 **the archive probe ranks work but may not refuse it — the two producers
+it deselected at 3 URLs each both cleared, at 72% and 76%; and one of the two losing measurements
+was wrong, the site existing on the `.fr`**), **`-15`** (🔴🔴 **a control is not a control until it
+is taken with the query's own parameters and proven to return — six independent control failures in
+one batch, three of them producing confident wrong answers**) and **`-16`** (scope and outcome).
+Filed **`CDX-132` … `CDX-146`**. 🔴🔴 **`CDX-132` is the most dangerous: PDF extraction injects
+whitespace into hyphens, so a cahier des charges search for a commune returns 0 and yields the exact
+inverse of the truth about a `Premier Cru` claim.** 🔴 **`CDX-133` corrects a finding made earlier
+in the same batch — the COLA discriminator is the body string, not the md5.** 🔴🔴 **`CDX-135` gives
+`label = null` a third meaning (the cuvée name was promoted into `source_section`) and `CDX-136` is
+`CDX-130` recurring on A. Margaine, where two rows in one section are `unresolved` for opposite
+reasons.** 🔴 **`CDX-45` now stands at 10 of 32.** Earlier the same day, after **Batch 23** —
+**6 of 6 written, 5 cleared, 1 sub-bar**, the best rate of the Closing Mode; bottle coverage
+**91.1%**, producer criterion **134 / 182 = 73.6%**, remaining **48 / 63**. Added `D-2026-08-08-11` (scope and outcome), **`-12`**
 (🔴🔴 **the quality predictor needs a third term — *is recovery permitted?* — measured on a producer
 with 1,364 recoverable archived URLs that still landed at 66% because its ToS forbids automated
 retrieval; `CDX-45` is a *ceiling*, not an edge case**) and **`-13`** (🔴 **the Internet Archive
