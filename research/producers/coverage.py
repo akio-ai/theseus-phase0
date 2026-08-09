@@ -1063,6 +1063,25 @@ M={
     # proven by measurement. ToS-vs-quotation counterfactual measured: honouring
     # the reproduction ban strictly drops the dossier 79% -> ~45%. FOR AKIO.
  "frederic-leprince":["Frédéric Leprince"],
+    # ------------------------------------------------------------------
+    # Batch 26. Ten producers written, nine over the bar - the largest batch in
+    # the workstream. Composition is the one sub-bar dossier (41%), and the
+    # cause is structural rather than a search failure: the US registers key on
+    # LEGAL ENTITY and BONDED PREMISES, not on brand, so a producer with no TTB
+    # licence of its own (i.e. made at someone else's premises) is invisible to
+    # every register that identifies a producer. TTB 18,054 / OLCC 22,417 /
+    # Oregon SoS 1,570,523 / two AVA grower bodies / INSEE-RNE all returned 0
+    # with the positive control alive in each. Counted per D-2026-08-04-02.
+ "gatinois":["Gatinois"],
+ "mouzon-leroux":["Mouzon-Leroux"],
+ "jean-velut":["Jean Velut"],
+ "aruga":["Aruga"],
+ "chateau-mars":["Château Mars"],
+ "cedric-bouchard":["Cédric Bouchard"],
+ "guilbert-gillet":["Guilbert Gillet"],
+ "antoine-bouvet":["Antoine Bouvet"],
+ "marie-noelle-ledru":["Marie-Noëlle Ledru"],
+ "composition":["Composition"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
@@ -1083,4 +1102,4 @@ k=0
 for n,p in rem:
     if p in BDX: continue
     print(f"  {n:>3}  {p}"); k+=1
-    if k>=26: break
+    if k>=40: break
