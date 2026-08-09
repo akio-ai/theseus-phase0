@@ -1426,6 +1426,27 @@ M={
     # Salem - a custom-crush / alternating-proprietorship start; own plant
     # registry from 2018.
  "morgen-long":["Morgen Long"],
+    # Stags' Leap - THE FINAL PRODUCER. The three-way apostrophe split settled
+    # from primary sources, which is the single most valuable thing this dossier
+    # gives the floor:
+    #   `Stags' Leap`          (after s)  = THE OBP ROW'S WINERY. TTB permit
+    #                                       BW-CA-4614, DBA STAGS' LEAP WINERY.
+    #   `Stag's Leap`          (before s) = A DIFFERENT WINERY. TTB BW-CA-4609.
+    #   `Stags Leap District`  (none)     = THE AVA. 27 CFR 9.117(a) verbatim,
+    #                                       `Stags Leap` x4, apostrophe x0.
+    # 🔴 Canonical is a GAP for the apostrophe-after-s winery (0 of 928, all
+    # fields) - but it HOLDS `Stag's Leap Wine Cellars` x2 whose ids both begin
+    # `stags-leap-`, and intake's normalized_producer is ALREADY "stags leap"
+    # with the apostrophe stripped. Any apostrophe-insensitive normalisation
+    # collapses this $270 `The Leap` onto CASK 23 / S.L.V.
+    # ✅ `The Leap` settled with NO physical-label task: a registered Fanciful
+    # Name on brand STAGS' LEAP, x4 under BW-CA-4614, authorised by 27 CFR
+    # 4.34(a). Also registered by two unrelated wineries, so it identifies only
+    # in conjunction with the brand.
+    # ⚠️ THE PRODUCER ITSELF MISSPELLS THE AVA: across its own 71 pages
+    # `Stags Leap District` appears 18x correctly and 2x as `Stags' Leap
+    # District` - one of them on the 2022 The Leap product page.
+ "stags-leap":["Stags' Leap"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
