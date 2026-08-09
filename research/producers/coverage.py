@@ -1348,6 +1348,21 @@ M={
     # 308382928, a DIFFERENT legal person from BARON PHILIPPE DE ROTHSCHILD SA
     # (459202644). Staff must not say this shares an owner with Mouton.
  "evangile":["Evangile"],
+    # Domaine Marc Sorrel: JOIN correct, CONTENT broken in a SEVENTH shape -
+    # (a) and (b) COMPOUNDED. sorrel-le-greal-2017 is the right producer/cuvee/
+    # vintage, and its description + description_en are md5 BYTE-IDENTICAL to the
+    # sibling sorrel-hermitage-blanc - a WHITE wine - while the record is also an
+    # empty skeleton missing 14 fields INCLUDING `grapes`. So the only prose on an
+    # $800 red is the white's text, and the record cannot even state the grape.
+    # The borrowed text's headline claim (Crozes-Hermitage domaine) is
+    # CONTRADICTED by SIRENE siege and the producer's own printed address, both
+    # Tain-l'Hermitage.
+    # 🔴 `Le Greal` is NOT a cadastred lieu-dit: the homologated CDC (BO-AGRI
+    # uuid 44a11782..., arrete 10 dec 2024, verified single-appellation) contains
+    # `cuvee` 0x and `Greal` 0x, and XII-2-b permits only a cadastred lieu-dit -
+    # TTB files it in the Fanciful Name column. 2017 was governed by decret
+    # 2011-1806, whose XII text could not be reached; stated as a limit.
+ "domaine-marc-sorrel":["Domaine Marc Sorrel"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
