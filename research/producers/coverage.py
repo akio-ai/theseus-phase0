@@ -1218,6 +1218,19 @@ M={
     # 🔴 Floor-critical: the appellation of this cuvee is VINTAGE-DEPENDENT
     # (IGP Chenin -> IGP Val de Loire -> AOC Anjou); the 2022 row is AOC Anjou.
  "anne-claude-leflaive":["Anne-Claude Leflaive"],
+    # Domaine Hudelot-Noellat: 🔴 THE MENU IS RIGHT AND CANONICAL IS WRONG, and
+    # the matcher reached "no identification basis" by using the ONLY field that
+    # is wrong. Candidate hudelot-noellat-le-charme-2014 matches the row on 5 of
+    # 6 loci - producer (alias), vintage `2014` BYTE-IDENTICAL, classification
+    # `Chambolle-Musigny Premier Cru` BYTE-IDENTICAL to _parts.printed_rest,
+    # subregion, colour. The sixth, `name` = "Le Charme", appears 0 times in the
+    # producer's entire published corpus (site HTML 0 / app.js 149,676 chars 0 /
+    # official fiche PDF 0), while producer, INAO register and menu all say
+    # `Les Charmes`.
+    # ⚠️ The fix is NOT "match on classification": hudelot-baillet-charmes is a
+    # DIFFERENT registered company in the same commune with a byte-identical
+    # classification. Only producer AND vintage AND classification separate them.
+ "domaine-hudelot-noellat":["Domaine Hudelot-Noëllat"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
