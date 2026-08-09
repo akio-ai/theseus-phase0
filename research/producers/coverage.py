@@ -1317,6 +1317,21 @@ M={
     # printed string is the legal minimum and carries zero cuvee information.
     # Price does not discriminate. Physical-label task raised.
  "domaine-robert-groffier":["Domaine Robert Groffier"],
+    # Clinet: GAP (0 at every locus over 928, presence measured first). The
+    # second wine is `Fleur de Clinet` and the producer's own shop states it has
+    # been "Second Vin de la propriete, depuis le millesime 2016" - so it ALREADY
+    # EXISTED for the 2017 vintage on this row. The name appears NOWHERE in
+    # THESEUS: 0 of 704 OBP rows, 0 of 928 canonical records. The group sells
+    # four different Pomerol wines and TTB COLA holds >=20 FLEUR DE CLINET
+    # approvals from 2011, six of them 2018-dated (control alive). Row counted
+    # per D-2026-08-04-02 / D-2026-08-06-04; physical-label task raised, and the
+    # grand vin vs second wine question was NOT guessed.
+    # ⚠️ The two official domains are published by the NEGOCE (GROUPE CLINET
+    # SIREN 450300884, 46.34Z), not by the viticultural CHATEAU CLINET
+    # (333633311, 01.21Z) - same two gerants. Entities were excluded on human
+    # control and etat, NEVER on NAF. Authenticity closed on the printed SIRET,
+    # not RDAP, whose registrant is redacted.
+ "clinet":["Clinet"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
