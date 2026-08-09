@@ -1136,6 +1136,20 @@ M={
     # is NOT closed and the dossier declines to assert it in either direction.
     # The only primary trace of the bottle is TTB COLA 25199001000385.
  "vincent-bernard":["Vincent Bernard"],
+    # Bernard Moreau et Fils: NOT a GAP - canonical holds the matching record
+    # (moreau-bourgogne-blanc-2020) and the row is still cuvee_state unresolved.
+    # CDX-257: every intake row whose source_wine_raw is exactly `Bourgogne` is
+    # unresolved (0/4) and 2 of the 4 had an available canonical record. The
+    # parser is CORRECT - the menu product_name is literally empty - and the
+    # fallback from appellation to cuvee simply never fires. Localised to
+    # `_parts.label == null`; the Simon Bize control with a non-null label
+    # resolves exact. Matcher code not read.
+    # !! No vine-growing entity of this name exists in CP 21190: the only
+    # registered match is SIREN 443328042 BERNARD MOREAU ET SES FILS, NAF 46.34Z
+    # (beverage WHOLESALE, not viticulture), dissolved 2023-05-02. 16 Moreau
+    # entities in 21190 and 7 BIVB Moreau fiches ruled out on NAF + commune.
+    # 🔴 `Moreau` must never be used as an alias or normalisation key.
+ "bernard-moreau-et-fils":["Bernard Moreau et Fils"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
