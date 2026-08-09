@@ -1272,6 +1272,36 @@ M={
     # matching over prose would bind this Fourrier 2018 $1,200 row to a Denis
     # Mortet 2023 VILLAGE record. Independent new pair confirming CDX-135/-211.
  "domaine-fourrier":["Domaine Fourrier"],
+    # Domaine Dugat-Py: canonical DOES hold a serviceable record
+    # (dugat-py-vv-2021, classification and subregion byte-identical to the
+    # printed `Gevrey-Chambertin`, vintage 2021) - and firing the
+    # appellation->cuvee fallback would still be WRONG. The producer bottles
+    # THREE village-level Gevrey cuvees (Cuvee Coeur de Roy TVV / Les Evocelles
+    # TVV / Vieilles Vignes), confirmed by a 2021-09-24 Archive capture inside
+    # the vintage year and by three separate TTB COLA approvals. The fallback
+    # would be a 1-in-3 guess. 🔴 CDX-340: the fix must be GATED on the producer
+    # bottling exactly one wine at that appellation level.
+    # 🔴 CDX-339 corrects CDX-257 as the orchestrator relayed it: over all 704
+    # rows there are 161 bare-appellation rows, cuvee_state exact on 84 and
+    # unresolved on only 76. The hard population - bare appellation AND
+    # unresolved AND canonical holds a producer+appellation+vintage match - is
+    # exactly 9 rows. The defect is real; its universality was not.
+ "domaine-dugat-py":["Domaine Dugat-Py"],
+    # Domaine Marc Roy: JOIN right / CONTENT wrong, and the one substantive
+    # field is the false one. All 5 loci converge on marc-roy-la-justice-2022
+    # with no dispersion. The record has 15 fields, no grapes/description/
+    # tasting, and its single substantive geographic claim - subregion
+    # "Gevrey-Chambertin Premier Cru" - is CONTRADICTED by the CDC: the premier
+    # cru climat table has 26 entries and La Justice is not among them
+    # (`justice` = 0 across the whole document with all three false-zero causes
+    # varied; control `Gevrey-Chambertin` = 22). A $430 village row is presented
+    # internally as premier cru, and that one false field is effectively the
+    # record's entire content.
+    # ✅ The named `La Justice` cross-producer hazard was checked and is NOT a
+    # false-positive case: the 2 other-producer hits are genuine Arlaud prose
+    # describing their village blend. All 5 cross-producer hits are PROSE, zero
+    # in name/id/classification/producer - the field decomposition is decisive.
+ "domaine-marc-roy":["Domaine Marc Roy"],
 }
 def key(r): return r.get('proposed_canonical_producer') or r.get('source_producer_raw')
 c=collections.Counter(key(r) for r in rows)
