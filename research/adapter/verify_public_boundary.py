@@ -7,6 +7,18 @@ This scans FILES, not screens. The threat model is a URL: anything under
 Theseus_Project/data/ is fetchable by anyone who can reach the host, whether or not
 the UI links to it. "The sidebar is hidden" is not a control and is not tested here.
 
+index.html is fetchable by exactly the same argument, and for a while this script did
+not look at it — which is how developer comments naming the register, the build scripts
+and an intake field stayed publicly readable through View Source while the data files
+were provably clean. Section 7 closes that gap.
+
+The two surfaces cannot be scanned the same way. Every byte under data/ is machine
+output, so anything matching an internal pattern there is a leak. index.html also
+carries guest-facing copy, where several of these patterns are legitimate English and
+Japanese: "the canonical example" in a lesson, 昇格 meaning a promotion in the 1855
+classification, ⚠️ in a service note. Failing those would train the reader to ignore
+this script. So index.html gets two narrower passes instead — see HTML_IDENTIFIER_KEYS.
+
 It re-derives its own patterns rather than importing the builder's, so a mistake in
 the sanitizer cannot also silence the test that checks the sanitizer.
 
@@ -26,6 +38,7 @@ HERE = Path(__file__).resolve().parent
 PHASE0 = HERE.parent.parent
 PROJECT = PHASE0.parent / "Theseus_Project"
 PUBLIC_DATA = PROJECT / "data"
+PUBLIC_HTML = PROJECT / "index.html"
 INTERNAL_OUT = HERE / "out"
 
 # Deliberately written out again, not imported. Named groups so a hit reports what
@@ -57,6 +70,40 @@ ALLOWED_CHUNK_KEYS = {
 }
 ALLOWED_SECTIONS = {"overview", "history", "location", "farming",
                     "winemaking", "style", "cuvees", "staff_notes"}
+
+# ── index.html ───────────────────────────────────────────────────────────────
+# Which BANNED entries are meaningful against a file that also contains guest copy.
+#
+# These name a specific internal artifact. There is no sentence a sommelier reads
+# that legitimately contains them, so they are checked against the WHOLE file:
+HTML_IDENTIFIER_KEYS = {
+    "CDX identifier", "decision id", "conflict id", "REGISTER.md", "repo path",
+    "canonical export", "OBP row id", "intake field name", "md5 digest",
+}
+# The rest — "the word canonical", "internal register", "layer marker" — match ordinary
+# wine writing and are NOT checked against the whole file. They would fire on
+# "the canonical example of a Rioja", on 昇格 (Mouton's 1973 promotion), and on the ⚠️
+# in a service note. They ARE checked against comment lines, where no guest copy lives
+# and where the same words mean the architecture rather than the wine.
+HTML_COMMENT_EXTRA_KEYS = {"the word canonical", "internal register"}
+
+
+def html_comment_lines(text: str) -> str:
+    """The `//` comment lines of index.html, which are never guest-facing.
+
+    Deliberately naive — whole lines whose first non-space characters are `//`. It will
+    miss a trailing comment after code and it will miss /* */ blocks. That is the safe
+    direction to be wrong in: this pass exists to catch prose written by a developer,
+    and developer prose is written on its own line. A cleverer parser that mistook a
+    string literal for a comment would fail the build on guest copy, which is the one
+    outcome that would make this check worth ignoring.
+    """
+    out = []
+    for line in text.splitlines():
+        s = line.lstrip()
+        if s.startswith("//") and not s.startswith("//<"):
+            out.append(s)
+    return "\n".join(out)
 
 failures: list[str] = []
 
@@ -179,6 +226,45 @@ def main() -> int:
           ", ".join(sorted({r["producer_raw"] for r in unresolved})))
     check(all(not r["producer_slug"] for r in unresolved),
           "no abstaining row acquired a producer")
+
+    # ── 7. index.html is public too ──────────────────────────────────────────
+    print("\n7. Internal identifiers in index.html")
+    if not PUBLIC_HTML.exists():
+        check(False, "index.html is present", str(PUBLIC_HTML))
+    else:
+        html_all = PUBLIC_HTML.read_text(encoding="utf-8")
+        comments = html_comment_lines(html_all)
+        print(f"        {len(html_all):,} bytes · {len(comments.splitlines()):,} comment lines")
+
+        whole = Counter()
+        for name in sorted(HTML_IDENTIFIER_KEYS):
+            n = len(re.findall(BANNED[name], html_all))
+            if n:
+                whole[name] += n
+        check(not whole, "no internal artifact named anywhere in index.html",
+              f"{dict(whole)}" if whole else ", ".join(sorted(HTML_IDENTIFIER_KEYS)))
+
+        in_comments = Counter()
+        for name in sorted(HTML_IDENTIFIER_KEYS | HTML_COMMENT_EXTRA_KEYS):
+            n = len(re.findall(BANNED[name], comments))
+            if n:
+                in_comments[name] += n
+        check(not in_comments, "no internal vocabulary in a source comment",
+              f"{dict(in_comments)}" if in_comments
+              else "comments describe behaviour, not the pipeline that produced it")
+
+        # The gate that stops the deployed page asking for an authoring-only file.
+        # Its absence is what put a 404 and a console error on every live page view.
+        check("FDNA_LOCAL_AVAILABLE" in html_all,
+              "the optional Flavor DNA loader is environment-gated",
+              "deployed origins never request data/flavor_dna.local.json")
+
+        # Proof the patterns are live rather than silently non-matching.
+        control = ("CDX-135 D-2026-08-09-06 REGISTER.md research/adapter/build_obp_v1.py "
+                   "proposed_canonical_cuvee_id db_wine_canonical.json")
+        fired = {n for n in HTML_IDENTIFIER_KEYS if re.search(BANNED[n], control)}
+        check(len(fired) >= 5, "control string trips the index.html patterns",
+              f"{len(fired)}/{len(HTML_IDENTIFIER_KEYS)} fired: {', '.join(sorted(fired))}")
 
     print()
     if failures:
