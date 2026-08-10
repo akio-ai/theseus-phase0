@@ -317,6 +317,103 @@ def md_to_html(md: str) -> str:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+#  the public boundary
+# ─────────────────────────────────────────────────────────────────────────────
+# Two artifacts, not one. The internal projection is the whole dossier and never
+# leaves Theseus_Phase0. The public projection is what gets written into the
+# deployed webroot, and it is built by subtraction.
+#
+# The boundary is the static file, not the screen. `data/research/<slug>.json` is a
+# fetchable URL on the deployed host; hiding a sidebar entry protects nothing. So
+# nothing is excluded "because the UI does not link to it".
+#
+# Two different problems, two different treatments:
+#
+#   markers      🔴 ⚠️ ✅ 📄 🏛 🏢 🔍 — 69,848 occurrences. These are the dossiers'
+#                source-layer notation. They disclose nothing on their own, and
+#                treating them as disqualifying would drop 91% of every section.
+#                They are stripped, and the sentence survives.
+#
+#   identifiers  CDX-*, D-2026-*, CC-*, REGISTER.md, repo paths, intake field
+#                names, row ids, md5 digests, and the word "canonical" itself.
+#                These name our internal architecture. A block containing one is
+#                dropped whole — no partial redaction, because a half-scrubbed
+#                sentence is how a leak survives review.
+#
+# Measured yield after that split: 80–94% of the descriptive sections survive.
+# Where a section does not survive, it does not ship, and the chunk records that it
+# was dropped rather than pretending the producer had nothing to say.
+
+PUBLIC_ALLOWLIST = ["overview", "history", "location", "farming",
+                    "winemaking", "style", "cuvees", "staff_notes"]
+
+# Confidence and Open Questions are our completeness bookkeeping in our own
+# vocabulary. Sources is 82% survivable but is a research-method artifact citing
+# archive URLs, PDF digests and internal file paths — it is excluded here as the
+# conservative default, not because it is unsalvageable. Reversing that is a
+# product decision, not a build one.
+PUBLIC_STATUS_ALLOWLIST: list[str] = []
+
+MARKERS = re.compile(
+    "[\U0001F534\U0001F7E2\U0001F535⚠✅\U0001F4C4\U0001F3DB\U0001F3E2"
+    "\U0001F50D❓\U0001F58B\U0001F512\U0001FAA6⏸️⃣"
+    "\U0001F7E0\U0001F7E1\U0001F7E3❌❗⭐\U0001F6A8]"
+)
+
+SECRET_PATTERNS = [
+    r"CDX-\d+",
+    r"D-20\d\d-\d\d-\d\d(?:-\d+)?",
+    r"CC-[A-Z0-9\-]{3,}",
+    r"REGISTER\.md",
+    r"\b(?:research|migration|intake|tenant|core|docs)/[\w/.\-]+",
+    r"db_wine_canonical\.json",
+    r"[Cc]anonical|カノニカル",
+    r"obp-beverage-2026-08:[0-9a-f]{10}",
+    r"\b(?:source_row_id|match_state|_parts|normalized_cuvee|normalized_producer|"
+    r"matcher|shell_id|source_section|source_line_no|_collision_risk|reached_70|"
+    r"estimated_completeness|proposed_canonical\w*|research_shell|review_item)\b",
+    r"\b[0-9a-f]{32}\b",
+    r"本書|本ドシエ|登録簿|昇格|escalat|THÉSEUS 内部",
+]
+SECRET_RE = re.compile("|".join(SECRET_PATTERNS))
+
+BLOCK_RE = re.compile(r"<(p|li|tr|h[2-6]|blockquote)\b[^>]*>.*?</\1>", re.S)
+
+
+def strip_tags(html: str) -> str:
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+def has_secret(html: str) -> bool:
+    return bool(SECRET_RE.search(MARKERS.sub("", strip_tags(html))))
+
+
+def public_projection(html: str) -> str:
+    """
+    Drop every block that names something internal, strip the layer markers from
+    what is left, then discard containers that no longer hold anything.
+    """
+    out = BLOCK_RE.sub(lambda m: "" if has_secret(m.group(0)) else m.group(0), html)
+    out = MARKERS.sub("", out)
+
+    # a table whose body is gone is a header with nothing under it
+    def prune_table(m: re.Match) -> str:
+        t = m.group(0)
+        return "" if not re.search(r"<tbody>\s*<tr", t) else t
+    out = re.sub(r'<div class="rl-tablewrap">.*?</div>', prune_table, out, flags=re.S)
+
+    for empty in (r"<ul>\s*</ul>", r"<ol>\s*</ol>", r"<tbody>\s*</tbody>",
+                  r"<p>\s*</p>", r"<blockquote>\s*</blockquote>"):
+        out = re.sub(empty, "", out)
+    out = re.sub(r"(?:<hr>\s*){2,}", "<hr>", out).strip()
+    out = re.sub(r"^\s*<hr>|<hr>\s*$", "", out).strip()
+
+    # Whatever survived must be prose, not punctuation left behind by the blocks
+    # that were removed.
+    return out if len(strip_tags(out).strip()) >= 80 else ""
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 #  dossier parsing
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -459,6 +556,35 @@ def parse_dossier(path: Path) -> dict:
 #  build
 # ─────────────────────────────────────────────────────────────────────────────
 
+SCHEMA_VERSION = "obp.research.v1.1"
+
+
+def git_head(repo: Path) -> str:
+    """HEAD of `repo`, with -dirty when the tree has uncommitted changes."""
+    import subprocess
+    try:
+        sha = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain"],
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        return (sha or "unknown") + ("-dirty" if dirty else "")
+    except Exception:
+        return "unknown"
+
+
+def sha256_of(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def corpus_hash(paths: list[Path]) -> str:
+    """One digest over the dossier corpus — name and content, in a fixed order."""
+    h = hashlib.sha256()
+    for p in sorted(paths):
+        h.update(p.name.encode("utf-8"))
+        h.update(p.read_bytes())
+    return h.hexdigest()[:16]
+
+
 def parse_section_path(sec: str) -> tuple[str, str, str, str]:
     """'FRANCE | RED > BURGUNDY' → (country, colour, region, subsection)."""
     country, _, rest = sec.partition("|")
@@ -566,7 +692,12 @@ def main(argv: list[str]) -> int:
 
         tally[basis] += 1
         out_rows.append({
-            "id": rid,
+            # The public id is opaque. `obp-beverage-2026-08:*` is the tenant's intake
+            # document naming and belongs to our pipeline, not to a menu; it is derived
+            # away here rather than shipped. Deterministic, so it is stable across
+            # rebuilds, and the internal projection keeps both so a row stays traceable.
+            "id": "obp:" + hashlib.sha256(rid.encode("utf-8")).hexdigest()[:12],
+            "source_row_id": rid,
             "producer": r.get("proposed_canonical_producer") or r.get("source_producer_raw"),
             "producer_raw": r.get("source_producer_raw"),
             "name": r.get("source_wine_raw") or r.get("proposed_canonical_cuvee") or "",
@@ -607,25 +738,102 @@ def main(argv: list[str]) -> int:
             if names:
                 d["name"] = max(set(names), key=names.count)
 
-    # ── per-producer chunks ───────────────────────────────────────────────────
+    # ── the public row projection ─────────────────────────────────────────────
+    # Everything the menu itself says is public: it is printed on a card a guest
+    # holds. Everything the MATCHER says about it is not — match_state, confidence
+    # and the intake's private field vocabulary describe our pipeline's opinion of
+    # the row, not the wine.
+    PUBLIC_ROW_FIELDS = [
+        "id", "producer", "producer_raw", "name", "vintage", "price",
+        "country", "region", "subregion", "colour", "indicator", "menu_section",
+        "producer_slug", "research_basis", "conflict_candidates", "register_flag",
+    ]
+    public_rows = [{k: r[k] for k in PUBLIC_ROW_FIELDS if k in r} for r in out_rows]
+
+    # ── provenance ────────────────────────────────────────────────────────────
+    provenance = {
+        "schema_version": SCHEMA_VERSION,
+        "research_commit": git_head(PHASE0),
+        "adapter_commit": git_head(PHASE0),   # same repo; kept separate by name
+        "dossier_corpus_sha256": corpus_hash(list(DOSSIER_DIR.glob("*.md"))),
+        "intake_sha256": sha256_of(INTAKE.read_bytes()),
+        "catalogue_sha256": sha256_of(CANONICAL.read_bytes()),
+        "register_sha256": sha256_of(REGISTER.read_bytes()),
+        "register_source_sha256": sha256_of(
+            (PHASE0 / "research" / "canonical_conflicts" / "REGISTER.md").read_bytes()),
+        "register_entry_ids": [e["id"] for e in register["entries"]],
+    }
+
+    # ── per-producer chunks, in two projections ───────────────────────────────
+    # public  → Theseus_Project/data/research/   (deployed; scrubbed)
+    # internal→ Theseus_Phase0/research/adapter/out/internal/  (never deployed)
     chunk_dir = out_path.parent / "research"
     chunk_dir.mkdir(parents=True, exist_ok=True)
     for stale in chunk_dir.glob("*.json"):
         stale.unlink()
+    internal_dir = HERE / "out" / "internal" / "research"
+    internal_dir.mkdir(parents=True, exist_ok=True)
+    for stale in internal_dir.glob("*.json"):
+        stale.unlink()
 
     chunk_bytes = 0
+    dropped_sections = 0
+    kept_sections = 0
+    public_empty: list[str] = []
     for d in dossiers:
-        body = {
-            "contract": "obp.research.producer.v1",
+        common = {
             "slug": d["slug"],
             "name": d["name"],
+            "provenance": provenance,
+        }
+
+        # internal: everything, untouched
+        internal = dict(common, **{
+            "contract": "obp.research.producer.internal.v1",
             "aliases": d["aliases"],
             "sections": d["sections"],
             "status": d["status"],
             "reached_70": d["reached_70"],
             "has_confidence_section": d["has_confidence_section"],
             "dossier": f"research/producers/{d['slug']}.md",
-        }
+        })
+        (internal_dir / f"{d['slug']}.json").write_text(
+            json.dumps(internal, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8")
+
+        # public: allowlisted sections only, each surviving the boundary or not at all
+        pub_sections: dict[str, str] = {}
+        sec_withheld: list[str] = []
+        for key in PUBLIC_ALLOWLIST:
+            src = d["sections"].get(key)
+            if not src:
+                continue
+            proj = public_projection(src)
+            if proj:
+                pub_sections[key] = proj
+                kept_sections += 1
+            else:
+                sec_withheld.append(key)
+                dropped_sections += 1
+        for key in PUBLIC_STATUS_ALLOWLIST:
+            src = d["status"].get(key)
+            if src:
+                proj = public_projection(src)
+                if proj:
+                    pub_sections[key] = proj
+
+        body = dict(common, **{
+            "contract": "obp.research.producer.v1",
+            "sections": pub_sections,
+            # named so the UI can say "we have research but it is not publishable yet"
+            # rather than implying the producer was never researched
+            "sections_withheld": sec_withheld,
+        })
+        body["content_sha256"] = sha256_of(
+            json.dumps(body["sections"], ensure_ascii=False, sort_keys=True).encode("utf-8"))
+        if not pub_sections:
+            public_empty.append(d["slug"])
+
         p = chunk_dir / f"{d['slug']}.json"
         p.write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")),
                      encoding="utf-8")
@@ -635,14 +843,19 @@ def main(argv: list[str]) -> int:
     used = {r["producer_slug"] for r in out_rows if r["producer_slug"]}
     payload = {
         "contract": CONTRACT,
-        "generated_by": "research/adapter/build_obp_v1.py",
+        "generated_by": "build_obp_v1.py",
         "chunk_path": "data/research/",
+        "provenance": provenance,
+        # V1 ships the OBP list only. The producer-name overlay onto the 928 canonical
+        # wines works and reaches 381 of them, but it is a second feature riding on an
+        # OBP integration, and it widens the blast radius of a bad name match to the
+        # whole catalogue. Off unless someone turns it on deliberately.
+        "catalogue_overlay_enabled": False,
         "inputs": {
             "dossiers": len(dossiers),
             "obp_rows": len(rows),
-            "canonical_records": len(canon),
+            "catalogue_records": len(canon),
             "register_revision": register["source_revision"],
-            "intake_sha256": hashlib.sha256(INTAKE.read_bytes()).hexdigest()[:16],
         },
         "stats": {
             "rows_total": len(out_rows),
@@ -654,17 +867,20 @@ def main(argv: list[str]) -> int:
             "resolved_total": tally["row_id"] + tally["name_exact"] + tally["name_suffix"],
             "producers_reached": len(used),
             "producers_unused": len(dossiers) - len(used),
-            "canonical_flagged": len(canonical_flags),
-            "canonical_withheld": len(withheld),
+            "records_flagged": len(canonical_flags),
+            "records_withheld": len(withheld),
+            "public_sections_kept": kept_sections,
+            "public_sections_dropped": dropped_sections,
+            "producers_with_no_public_content": len(public_empty),
         },
+        # reached_70 stays out of the public index: it is our completeness bookkeeping
+        # in our own vocabulary, and it was the thing the register asked us not to
+        # publish as if it were a verdict about the wine.
         "producers": {
-            d["slug"]: {
-                "name": d["name"],
-                "reached_70": d["reached_70"],
-                "sections": sorted(d["sections"].keys()),
-            }
+            d["slug"]: {"name": d["name"]}
             for d in dossiers
         },
+        "producers_with_no_public_content": sorted(public_empty),
         # name key → slug, so the front end never has to reimplement the folding
         # rules. Keys claimed by more than one dossier are dropped rather than
         # arbitrated — an ambiguous name resolves to nothing, not to a coin flip.
@@ -679,13 +895,27 @@ def main(argv: list[str]) -> int:
                       "notice_ja": e["notice_ja"], "notice_en": e["notice_en"]}
             for e in register["entries"]
         },
-        "rows": out_rows,
-        "canonical_flags": canonical_flags,
+        "rows": public_rows,
+        "record_flags": canonical_flags,
     }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+    # The internal index keeps everything the public one gives up: the real row ids,
+    # the matcher's verdict on each row, and the id map that makes a public row
+    # traceable back to intake. It is written inside Theseus_Phase0 and never enters
+    # the deployed repository.
+    internal_index = dict(payload, **{
+        "contract": "obp.research.internal.v1",
+        "rows": out_rows,
+        "id_map": {r["id"]: r["source_row_id"] for r in out_rows},
+    })
+    (internal_dir.parent / "obp_research.internal.json").write_text(
+        json.dumps(internal_index, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
 
@@ -701,7 +931,14 @@ def main(argv: list[str]) -> int:
     print(f"  conflicted       {s['conflicted']}")
     print(f"  unresolved       {s['unresolved']}")
     print(f"  dossiers reached {s['producers_reached']} / {len(dossiers)}")
-    print(f"  canonical flagged {s['canonical_flagged']}  (withheld {s['canonical_withheld']})")
+    print(f"  records flagged  {s['records_flagged']}  (withheld {s['records_withheld']})")
+    print(f"\n  public boundary")
+    print(f"    sections kept    {s['public_sections_kept']}")
+    print(f"    sections dropped {s['public_sections_dropped']}")
+    print(f"    producers with no publishable content {s['producers_with_no_public_content']}")
+    print(f"    internal projection → {internal_dir}")
+    print(f"  catalogue overlay enabled: {payload['catalogue_overlay_enabled']}")
+    print(f"  schema {provenance['schema_version']}  research@{provenance['research_commit']}")
     return 0
 
 

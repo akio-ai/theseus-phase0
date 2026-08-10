@@ -108,12 +108,13 @@ def main() -> int:
         keys = set(body.get("sections", {})) | set(body.get("status", {}))
         leaked |= keys - {
             "overview", "history", "location", "farming", "winemaking", "style",
-            "cuvees", "staff_notes", "confidence", "open_questions", "sources",
+            "cuvees", "staff_notes",
         }
     check(not leaked, "no private section reached a chunk",
           f"leaked: {sorted(leaked)}" if leaked else "Identity / Akio's Insight / Canonical Conflict all withheld")
 
-    # 🖋 is Akio's private mark and must not survive into shipped prose.
+    # The deep boundary scan lives in verify_public_boundary.py; this is the
+    # cheap canary that the two stay in step.
     akio = [s for s in sorted(chunk_slugs)
             if "\U0001f58b" in (CHUNKS / f"{s}.json").read_text(encoding="utf-8")]
     check(not akio, "no 🖋 Akio-only line survived into a chunk",
@@ -137,7 +138,7 @@ def main() -> int:
 
     # 5 ── contradicted canonical prose is not surfaced
     print("\n5. Contradicted canonical prose is suppressed")
-    flags = idx.get("canonical_flags", {})
+    flags = idx.get("record_flags", {})
     withheld = [i for i, f in flags.items() if f["action"] == "withhold_prose"]
     canon_ids = {c["id"] for c in canon}
     check(set(flags) <= canon_ids, "every flagged id is a real canonical record",
